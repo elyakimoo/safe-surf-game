@@ -242,6 +242,15 @@ main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:20px 16px 24px}
 .tile:disabled{opacity:.35;cursor:default}
 .pwact{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:16px}
 .pwact .ghost{min-height:48px}
+.pwrules{text-align:start;margin-top:14px;background:var(--opt);border-radius:16px;padding:14px 18px}
+.pwrules h4{font-size:22px;margin-bottom:2px}
+.pwwhy{margin:0 0 10px;font-size:15px;color:var(--soft)}
+#pwr{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#pwr li{display:flex;gap:10px;align-items:center;font-weight:500;transition:color .2s}
+#pwr li svg{width:26px;height:26px;flex:none}
+#pwr li.ok{color:var(--ok);font-weight:700}
+#pwr li.no{color:var(--bad);font-weight:700}
+.pwtip{margin:12px 0 0;font-size:15px;color:var(--soft)}
 .vg{display:flex;gap:14px;align-items:center;max-width:520px;margin:16px auto 0;text-align:start}
 .vg>svg{width:90px;flex:none;animation:bob 1.2s infinite}
 .vg ol{margin:6px 0 0;padding-inline-start:20px}
@@ -559,7 +568,7 @@ const ST=[
  {id:'prize',name:'רחוב הפרסים',type:'spot',acc:'glasses',accName:'משקפי שמש',col:'#ff4d7d',ico:'gift',x:32,y:80,
   intro:'וירוסון בנה אתר מזויף! מצאו 4 מלכודות ולחצו עליהן.',vline:'איך מצאתם את כל המלכודות שלי?!'},
  {id:'tower',name:'מגדל הסיסמאות',type:'pw',acc:'headphones',accName:'אוזניות',col:'#ff9f43',ico:'lock',x:15,y:64,
-  intro:'בונים סיסמה שווירוסון לא יוכל לנחש. לחצו על קוביות כדי להוסיף אותן.',vline:'אוף! את הסיסמה הזאת אני לא מצליח לנחש!'},
+  intro:'בונים סיסמה שווירוסון לא יוכל לנחש. לחצו על קוביות כדי להוסיף אותן, ובדקו ברשימה מה עוד חסר.',vline:'אוף! את הסיסמה הזאת אני לא מצליח לנחש!'},
  {id:'priv',name:'כיכר הסודות',type:'swipe',acc:'bow',accName:'פפיון',col:'#17a865',ico:'eye',x:55,y:62,
   intro:'מה מותר לשתף ברשת ומה שומרים בסוד? גררו כל קלף לצד הנכון, או לחצו על הכפתורים.',vline:'רציתי לאסוף את כל הסודות שלכם!'},
  {id:'class',name:'קבוצת הכיתה',type:'chat',acc:'scarf',accName:'צעיף',col:'#2b6cff',ico:'group',x:84,y:44,
@@ -646,7 +655,9 @@ T.pw=s=>{
  const BD=[['השם שלי','נועה'],['שנת לידה','2015'],['קל מדי','123'],['שם הכלב','רקסי']];
  const tiles=mix([...GD.flatMap(([c,ws])=>ws.map(w=>({w,c,bad:0}))),...BD.map(([c,w])=>({w,c,bad:1}))]);
  let pw=[];const warned=new Set();
- $('#stb').innerHTML=`<div class="card pwbox"><b>הסיסמה שלכם</b><div class="pwf" id="pwf"></div><div class="meter"><i id="mtr"></i></div><p class="mlbl" id="mlbl"></p></div>
+ $('#stb').innerHTML=`<div class="card pwbox"><b>הסיסמה שלכם</b><div class="pwf" id="pwf"></div><div class="meter"><i id="mtr"></i></div><p class="mlbl" id="mlbl"></p>
+ <div class="pwrules"><h4>מה הופך סיסמה לחזקה?</h4><p class="pwwhy">ככל שהסיסמה ארוכה ומעורבבת יותר, יש לה יותר אפשרויות, וקשה מאוד לנחש אותה.</p><ul id="pwr"></ul>
+ <p class="pwtip">טיפ: חשבו על משפט מצחיק, כמו „פיל סגול רוקד 7!״. קל לזכור, וקשה לנחש.</p></div></div>
  <div class="tray" id="tray">${tiles.map((t,i)=>`<button class="tile" data-i="${i}"><b>${t.w}</b><small>${t.c}</small></button>`).join('')}</div>
  <div class="pwact"><button class="ghost" id="clr">מנקים</button><button class="big" id="lockb" disabled>נועלים את הסיסמה</button></div><div id="guess"></div>`;
  const lvl=()=>{const cats=new Set(pw.filter(t=>!t.bad).map(t=>t.c)),len=pw.map(t=>t.w).join('').length;
@@ -658,6 +669,9 @@ T.pw=s=>{
   $('#mlbl').textContent=['',bad?'קל לנחש!':'חלשה','בינונית','חזקה מאוד!'][l];
   $$('#tray .tile').forEach(b=>b.disabled=pw.includes(tiles[+b.dataset.i])||pw.length>=6);
   $('#lockb').disabled=l<3;
+  const {cats}=lvl(),len=pw.map(t=>t.w).join('').length;
+  const R=[[len>=8,`ארוכה: לפחות 8 תווים (${len}/8)`,0],[cats.size>=4,`מערבבת לפחות 4 סוגים: חיה, צבע, פעולה, מספר, סימן (${Math.min(cats.size,4)}/4)`,0],[!bad,bad?'יש בה משהו שקל לנחש! הוציאו אותו':'בלי פרטים אישיים (שם, שנת לידה) ובלי רצפים כמו 123',bad]];
+  $('#pwr').innerHTML=R.map(([ok,t,no])=>`<li class="${no?'no':ok&&pw.length?'ok':''}">${no?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e8384f"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>':ok&&pw.length?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#17a865"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#9aa3c7" stroke-width="2.5"/></svg>'}<span>${t}</span></li>`).join('');
  };
  $('#tray').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;const t=tiles[+b.dataset.i];pw.push(t);SFX.type();draw();
   if(t.bad){if(!warned.has(t.w)){warned.add(t.w);M++}oops(`„${t.w}״ קל מדי לנחש!`,t.c==='קל מדי'?'זה הדבר הראשון שכל אחד מנסה כשהוא רוצה לפרוץ.':'זה משהו שמי שמכיר אתכם, או ראה את הפרופיל שלכם, יכול לנחש בקלות.','לחצו על הקובייה האדומה בתוך הסיסמה כדי להוציא אותה, ובחרו משהו אחר.','הבנתי');say(`„${t.w}״ ${t.c==='קל מדי'?'זה הדבר הראשון שכל אחד מנסה':'זה משהו שמי שמכיר אתכם יכול לנחש'}. לחצו עליו בסיסמה כדי להוציא אותו.`,'s')}
