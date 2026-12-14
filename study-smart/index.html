@@ -100,7 +100,7 @@ details.plan summary{cursor:pointer;font-weight:800;font-size:18px}
       <tr><td>0–2</td><td>איך אתם לומדים?</td><td>כולם עונים על הסקר. שואלים: „מי בטוח שהשיטה שלו עובדת?״ ואז חושפים את תוצאות המחקר. מדגישים: קריאה חוזרת <b>מרגישה</b> טובה, אבל שוכחים מהר.</td></tr>
       <tr><td>2–4</td><td>השיטה</td><td>עוברים על 4 הצעדים. הדימוי: שביל ביער שמתחזק בכל פעם שהולכים בו.</td></tr>
       <tr><td>4–9</td><td>תרגול</td><td>כולם קוראים את הטקסט, סוגרים, וכותבים כל מה שזוכרים. אחרי הבדיקה עושים סבב שני רק על מה ששכחו, ומשווים את הציון.</td></tr>
-      <tr><td>9–13</td><td>AI כחבר ללמידה</td><td>משווים בין „תסכם לי״ ל„תבחן אותי״. כל אחד מעתיק את הפרומפט, פותח צ׳אט AI ועונה על 2–3 שאלות. מזכירים את כללי הבטיחות.</td></tr>
+      <tr><td>9–13</td><td>AI שבוחן: NotebookLM</td><td>משווים בין „תסכם לי״ ל„תבחן אותי״. כל אחד נכנס ל-NotebookLM עם חשבון בית הספר, מוסיף את הטקסט כמקור ופותח בוחן. אם אין חשבונות בית ספר: המדריך מפעיל AI על המסך והכיתה עונה ביחד. מזכירים את כללי הבטיחות.</td></tr>
       <tr><td>13–15</td><td>בדיקת יציאה</td><td>שלוש שאלות על השיעור, בלי להציץ. זה בעצמו Active Recall! מסיימים בשאלה: „על איזה מבחן תנסו את זה השבוע?״</td></tr>
     </table>
   </details>
@@ -230,35 +230,58 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:18px;padding:14px;bo
 .rules div{background:var(--opt);border-radius:16px;padding:14px;display:grid;gap:6px}
 .rules b{font-size:17px}
 .rules span{font-size:15px;color:var(--soft)}
+.nl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.nls{display:flex;gap:12px;align-items:flex-start;background:var(--opt);border-radius:18px;padding:14px}
+.nls .n{width:40px;height:40px;border-radius:50%;background:#6A3DF0;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.nls b{font-size:18px}.nls p{margin:4px 0 8px;color:var(--soft);font-size:15px}
+.nls .go{display:inline-block;background:#6A3DF0;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:8px 16px}
+.big.sm{font-size:16px;padding:8px 18px;min-height:40px}
+details.more{background:var(--opt);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+details.more summary{cursor:pointer;font-weight:800}
+details.more .pb{margin-top:12px}
+.backup{border:3px dashed var(--line);border-radius:18px;padding:14px 16px}
+.backup p{margin:4px 0 0;color:var(--soft)}
+@media(max-width:820px){.nl{grid-template-columns:1fr}}
 .copied{color:var(--ok);font-weight:800}
 @media(max-width:820px){.vs,.pb,.rules{grid-template-columns:1fr}}
 </style>
 <section id="s4" class="scr" hidden>
   <div class="card">
-    <h3>AI כחבר ללמידה</h3>
+    <h3>AI שבוחן אתכם: NotebookLM</h3>
     <p class="lead">אותו AI יכול לגרום לכם ללמוד פחות, או ללמוד יותר. הכול תלוי במה שמבקשים ממנו.</p>
     <div class="vs">
       <div class="x"><h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E8384F"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>מבקשים שיעשה במקומנו</h4><q>תסכם לי את החומר למבחן</q><p>ה-AI עושה את העבודה, ואתם רק קוראים שוב. זו בדיוק קריאה חוזרת, השיטה שהפסידה במחקר.</p></div>
-      <div class="v"><h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#14A866"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>מבקשים שיבחן אותנו</h4><q>תשאל אותי שאלות על החומר, ואל תגלה את התשובה</q><p>ה-AI שואל ואתם שולפים מהזיכרון. זה Active Recall עם מורה פרטי שתמיד זמין.</p></div>
+      <div class="v"><h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#14A866"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>מבקשים שיבחן אותנו</h4><q>תעשה לי בוחן על החומר</q><p>ה-AI שואל ואתם שולפים מהזיכרון. זה Active Recall עם מורה פרטי שתמיד זמין.</p></div>
     </div>
-    <div class="pb">
-      <div class="fields">
-        <h4 style="font-size:20px">בנו את הפרומפט שלכם</h4>
-        <label>כיתה<select id="fg"><option>ד׳</option><option>ה׳</option><option selected>ו׳</option><option>ז׳</option><option>ח׳</option></select></label>
-        <label>נושא<input id="ft" value="התמנון" maxlength="60"></label>
-        <label>כמה שאלות<select id="fn"><option>3</option><option selected>5</option><option>10</option></select></label>
-        <label class="chk"><input type="checkbox" id="fm" checked>להדביק את החומר שלי (כדי שהשאלות יהיו ממנו)</label>
+    <h4 style="font-size:20px;margin-bottom:10px">עושים את זה עכשיו, ב-4 צעדים</h4>
+    <div class="nl">
+      <div class="nls"><span class="n">1</span><div><b>נכנסים ל-NotebookLM עם חשבון בית הספר</b><p>רק עם חשבון בית הספר, לא עם חשבון פרטי.</p><a class="go" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתחו את NotebookLM</a></div></div>
+      <div class="nls"><span class="n">2</span><div><b>מחברת חדשה, ומוסיפים מקור</b><p>יוצרים מחברת חדשה, בוחרים להוסיף מקור מסוג טקסט מועתק, ומדביקים את החומר. בתרגול היום: הטקסט על התמנון.</p><button class="big sm" id="copytxt">העתיקו את הטקסט על התמנון</button> <span class="copied" id="copied1" aria-live="polite"></span></div></div>
+      <div class="nls"><span class="n">3</span><div><b>בוחרים בוחן או כרטיסיות</b><p>בכלים של המחברת לוחצים על <b>Quiz</b> (בוחן) או על <b>Flashcards</b> (כרטיסיות). השאלות נוצרות רק מהחומר שהעליתם.</p></div></div>
+      <div class="nls"><span class="n">4</span><div><b>עונים בלי להציץ, ובודקים</b><p>אחרי הבוחן חוזרים רק על השאלות שטעיתם בהן. זה צעד 4 של השיטה.</p></div></div>
+    </div>
+    <details class="more">
+      <summary>רוצים שה-AI ישאל שאלה אחרי שאלה? פרומפט מוכן לצ׳אט של NotebookLM</summary>
+      <div class="pb">
+        <div class="fields">
+          <label>כיתה<select id="fg"><option>ד׳</option><option>ה׳</option><option selected>ו׳</option><option>ז׳</option><option>ח׳</option></select></label>
+          <label>כמה שאלות<select id="fn"><option>3</option><option selected>5</option><option>10</option></select></label>
+        </div>
+        <div>
+          <pre class="out" id="out"></pre>
+          <div class="acts"><button class="big sm" id="copy">העתיקו את הפרומפט</button><span class="copied" id="copied" aria-live="polite"></span></div>
+        </div>
       </div>
-      <div>
-        <pre class="out" id="out"></pre>
-        <div class="acts"><button class="big" id="copy">העתיקו את הפרומפט</button><span class="copied" id="copied" aria-live="polite"></span></div>
-        <div class="links"><span style="align-self:center;font-weight:700">פתחו צ׳אט AI:</span><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></div>
-      </div>
+    </details>
+    <div class="backup">
+      <b>אין חשבונות בית ספר? המדריך מפעיל את ה-AI על הלוח</b>
+      <p>ChatGPT, Gemini ו-Claude לא מיועדים לילדי יסודי שעובדים לבד. במקרה כזה המדריך מדביק את הפרומפט בצ׳אט על המסך המוקרן, וכל הכיתה עונה ביחד בקול או על דף.</p>
+      <div class="links"><span style="align-self:center;font-weight:700">למדריך בלבד:</span><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></div>
     </div>
     <div class="rules">
       <div><b>ה-AI שואל, אתם עונים</b><span>לא מבקשים ממנו לעשות את העבודה. המוח שלכם צריך להתאמן.</span></div>
       <div><b>בודקים מול החומר</b><span>גם AI טועה. אם תשובה נשמעת מוזרה, בודקים בספר או במחברת.</span></div>
-      <div><b>בלי פרטים אישיים</b><span>לא כותבים שם מלא, בית ספר או כתובת. ועם ילדים משתמשים בכלי שבית הספר אישר, לפי תנאי הגיל שלו.</span></div>
+      <div><b>רק עם חשבון בית הספר</b><span>ובלי פרטים אישיים: לא כותבים שם מלא, כתובת או טלפון.</span></div>
     </div>
     <div class="next"><button class="big" data-go="s5">לבדיקת היציאה</button></div>
   </div>
@@ -384,7 +407,7 @@ function oops(title,text,hint,btn,cb){M++;SFX.bad();const f=$('#flash');f.classL
 $('#ob').addEventListener('click',()=>{$('#oops').hidden=true;SFX.click();const f=oopsCb;oopsCb=null;if(f)f()});
 
 /* nav */
-const TABS=[['s1','1 · איך לומדים'],['s2','2 · השיטה'],['s3','3 · תרגול'],['s4','4 · AI שבוחן'],['s5','5 · בדיקת יציאה'],['end','סיכום']];
+const TABS=[['s1','1 · איך לומדים'],['s2','2 · השיטה'],['s3','3 · תרגול'],['s4','4 · NotebookLM'],['s5','5 · בדיקת יציאה'],['end','סיכום']];
 const done={},INIT={};let cur='intro',timerId=null;
 function drawTabs(){$('#tabs').innerHTML=TABS.map(([id,t])=>`<button class="tab ${done[id]?'done':''}" data-s="${id}" aria-current="${id===cur}"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>${t}</button>`).join('')}
 function go(id){
@@ -476,23 +499,22 @@ function render3(){
  }
 }
 
-/* 4: AI prompt */
+/* 4: NotebookLM */
 function prompt(){
- const g=$('#fg').value,t=$('#ft').value.trim()||'הנושא שלי',n=$('#fn').value,m=$('#fm').checked;
- let p=`אני תלמיד/ה בכיתה ${g}, ואני לומד/ת למבחן על ${t}.\nאני רוצה לתרגל Active Recall.\nתשאל אותי ${n} שאלות, שאלה אחת בכל פעם.\nאל תגלה לי את התשובה לפני שאני עונה.\nאחרי כל תשובה שלי: תגיד אם צדקתי, תסביר בקצרה, ותעבור לשאלה הבאה.\nבסוף תגיד לי על מה כדאי לי לחזור.`;
- if(m)p+=`\n\nהשאלות צריכות להיות רק מתוך החומר הזה:\n[הדביקו כאן את החומר]`;
- return p;
+ const g=$('#fg').value,n=$('#fn').value;
+ return `אני תלמיד/ה בכיתה ${g}, ואני רוצה לתרגל Active Recall על המקור שהעליתי.\nתשאל אותי ${n} שאלות, שאלה אחת בכל פעם, רק מתוך המקור.\nאל תגלה לי את התשובה לפני שאני עונה.\nאחרי כל תשובה שלי: תגיד אם צדקתי, תסביר בקצרה, ותעבור לשאלה הבאה.\nבסוף תגיד לי על מה כדאי לי לחזור.`;
 }
-function renderP(){const p=prompt();$('#out').innerHTML=esc(p).replace('[הדביקו כאן את החומר]','<span class="ph">[הדביקו כאן את החומר]</span>');$('#copied').textContent=''}
-INIT.s4=()=>{renderP();say('נסו עכשיו באמת: העתיקו את הפרומפט, פתחו צ׳אט AI, הדביקו במקום הצהוב את הטקסט על התמנון, וענו על 2–3 שאלות.','n')};
-['#fg','#ft','#fn','#fm'].forEach(s=>$(s).addEventListener('input',renderP));
+function renderP(){$('#out').textContent=prompt();$('#copied').textContent=''}
+INIT.s4=()=>{renderP();say('עכשיו באמת: פתחו את NotebookLM עם חשבון בית הספר, הוסיפו את הטקסט על התמנון כמקור, ובקשו בוחן. ענו בלי להציץ!','n')};
+['#fg','#fn'].forEach(s=>$(s).addEventListener('input',renderP));
 const TXTPLAIN=TEXT.map(x=>x[0]).join('');
-$('#copy').addEventListener('click',async()=>{
- let p=prompt();const oct=$('#fm').checked&&$('#ft').value.trim()==='התמנון';if(oct)p=p.replace('[הדביקו כאן את החומר]',TXTPLAIN);
- try{await navigator.clipboard.writeText(p);$('#copied').textContent=oct?'הועתק, כולל הטקסט על התמנון! עכשיו הדביקו בצ׳אט.':'הועתק! עכשיו הדביקו בצ׳אט.';SFX.good()}
- catch(e){const r=document.createRange();r.selectNodeContents($('#out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#copied').textContent='סימנתי את הטקסט. העתיקו עם Ctrl+C.'}
+async function copyText(t,msgEl,okMsg,fallbackEl){
+ try{await navigator.clipboard.writeText(t);msgEl.textContent=okMsg;SFX.good()}
+ catch(e){if(fallbackEl){const r=document.createRange();r.selectNodeContents(fallbackEl);const s=getSelection();s.removeAllRanges();s.addRange(r)}msgEl.textContent='לא הצלחתי להעתיק אוטומטית. סמנו והעתיקו עם Ctrl+C.'}
  done.s4=1;drawTabs();
-});
+}
+$('#copytxt').addEventListener('click',()=>copyText(TXTPLAIN,$('#copied1'),'הועתק! הדביקו אותו כמקור ב-NotebookLM.'));
+$('#copy').addEventListener('click',()=>copyText(prompt(),$('#copied'),'הועתק! הדביקו בצ׳אט של NotebookLM.',$('#out')));
 
 /* 5: exit ticket */
 const QZ=[
