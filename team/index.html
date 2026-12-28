@@ -460,6 +460,28 @@ button.card:hover .ic{animation:hit .5s}
 .lite .brays,.lite .bhalo i,.lite .shots i{animation:none!important}
 /* a phone or a tall window */
 @media (max-aspect-ratio:1/1){.bd{--u:1.42vw;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"s" "h" "a" "l" "f"}.bd header{justify-content:center;padding:10px}.steps3{grid-template:none;grid-auto-flow:row;gap:5px;padding:8px 12px}.way{flex-wrap:wrap;gap:4px 14px}.way p{font-size:15px;gap:5px}.steps3 i{width:21px;height:21px;font-size:13px}.steps3 .cw{grid-area:auto;height:auto;font-size:24px!important;justify-self:start;padding:0 14px}.bd h1{font-size:9vw}.led,.solo .led{margin:10px 14px}.arena{min-height:calc(var(--u)*40)}.bd footer{flex-direction:column;padding:8px 14px;gap:8px;align-items:stretch}.goal{font-size:15px}.goal b,.goal .bnext b{font-size:18px}.blane{height:14px}.tools{justify-content:center}.rows{height:calc(var(--u)*6*var(--n,6))}.none .intro{inset:13vh 0 12vh}.intro>p{font-size:22px}.intro .how{font-size:17px;padding:0 20px}.letters b{min-width:12vw;height:16vw;font-size:12vw}.desk{bottom:92px}.desk .field{width:44%}.desk .num{width:27%}}
+/* hold and let go */
+.fin:has(+.ctl .hold){width:min(100%,calc((100dvh - 384px)*2))}
+@media (max-width:820px){.fin:has(+.ctl .hold){width:100%}}
+.hold{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(720px,94vw)}
+.loud{position:relative;width:100%;height:46px;border:4px solid var(--ink);border-radius:23px;background:#12325a;direction:rtl}
+.loud i{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:19px;background:linear-gradient(#ffe37a,#ff9a1f)}
+.loud u{position:absolute;top:-7px;bottom:-7px;border:4px solid #fff;border-radius:16px;background:rgba(47,208,111,.55);display:grid;place-items:center;text-decoration:none;box-shadow:0 0 0 4px var(--ink)}
+.loud b{font-family:var(--head);font-weight:900;font-size:21px;line-height:1;color:#fff;text-shadow:0 2px 0 var(--ink),0 0 6px var(--ink);white-space:nowrap}
+.holdw{position:relative;width:100%}
+.ctl .btn.holdb{display:block;width:100%;min-height:78px;font-size:33px;padding:10px 16px 14px;border-radius:26px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:none}
+.ctl .btn.holdb:hover{transform:none}.ctl .btn.holdb.dn{transform:translateY(5px)}
+.h-idle .holdb{background:linear-gradient(#5dc0ff,#1e86dc 55%,#1268b8);animation:breathe 1.5s ease-in-out infinite}
+.h-wait .holdb{background:linear-gradient(#ffc56b,#f0820f 55%,#c55c00)}
+.h-go .holdb,.h-yes .holdb{background:linear-gradient(#7df0a0,#22b95c 55%,#119044)}
+.ctl .h-go .btn.holdb{font-size:42px;box-shadow:0 0 0 6px #fff,0 0 46px 12px var(--lime)}
+.h-over .holdb,.h-late .holdb,.h-early .holdb,.h-tap .holdb{background:linear-gradient(#ff8b8b,#ec3446 55%,#c41c30)}
+.h-go .loud i,.h-yes .loud i{background:linear-gradient(#d8ff7a,#6fdc1f)}.h-over .loud i,.h-late .loud i{background:linear-gradient(#ff8b8b,#ec3446)}
+.h-go .loud u{animation:zgo .28s infinite alternate}@keyframes zgo{to{box-shadow:0 0 0 4px var(--ink),0 0 34px 10px var(--lime)}}
+.hand{position:absolute;left:14%;top:34%;width:62px;pointer-events:none;opacity:0;transform:translateY(16px) rotate(-14deg);transition:transform .22s,opacity .25s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.hand.see{opacity:1}.hand.dn{transform:translateY(-2px) rotate(-14deg) scale(.86)}
+.demot{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:14px;font-weight:700;font-size:18px;line-height:1;padding:5px 12px;white-space:nowrap}
+#lou{fill:#ffb02e;opacity:.38}#lou.l-go{fill:#7dff5a;opacity:.55}#lou.l-over{fill:#ff3d4f;opacity:.5}
 /* effects */
 .shout{position:fixed;left:0;right:0;top:36%;z-index:58;pointer-events:none;text-align:center;font-family:var(--head);font-weight:900;font-size:clamp(54px,11vw,150px);line-height:1;color:var(--lime);text-shadow:0 8px 0 var(--ink),6px 0 0 var(--ink),-6px 0 0 var(--ink),0 -6px 0 var(--ink),4px 6px 0 var(--ink),-4px 6px 0 var(--ink);animation:shout 1.15s forwards}
 @keyframes shout{0%{transform:scale(.1) rotate(-12deg)}18%{transform:scale(1.2) rotate(-4deg)}28%,78%{transform:scale(1) rotate(-4deg);opacity:1}to{transform:scale(1.5) rotate(-4deg);opacity:0}}
@@ -493,6 +515,7 @@ button.card:hover .ic{animation:hit .5s}
   .btn.big{font-size:25px;padding:14px 30px 17px}.team,.party{height:16dvh}.team div{margin:0 -8px}.party div{margin:0 -11px}.party{height:13.5dvh!important}.dial p{font-size:15px;min-height:84px}.story{font-size:18px;padding:10px 16px}
 }
 @media (max-height:700px) and (min-width:821px){
+  .hold{gap:9px}.loud{height:36px}.ctl .btn.holdb{min-height:58px;font-size:26px;padding:5px 16px 8px}.ctl .h-go .btn.holdb{font-size:32px}.fin:has(+.ctl .hold){width:min(100%,calc((100dvh - 330px)*2))}
   .cue{font-size:19px;margin:3px 0 6px;padding:2px 18px}.ctl{margin-top:7px;min-height:52px}.ctl .btn{padding:7px 22px 9px;font-size:20px}.ctl .btn.big{padding:7px 34px 10px;font-size:24px}.fin{width:min(100%,calc((100dvh - 268px)*2))}
   h2{font-size:33px}main{padding:7px 18px}.say{margin-top:6px;min-height:48px;font-size:24px}.say span{padding-block:4px}.say span::before{width:32px;height:32px}.top p{margin-top:1px}
   .panel{padding:14px 24px}.finish{gap:6px}.finish .btn{padding:8px 22px 10px;font-size:20px}.finish .btn.big{font-size:25px;padding:9px 38px 12px}.finish .party{height:27dvh;margin-top:26px}.sign{font-size:21px}.small{font-size:15px;padding:3px 14px}.learn{font-size:16px}
@@ -1073,19 +1096,35 @@ const VIEW = {
         g.classList.remove("lit");
         Object.keys(X).forEach(n => { const e = add("button", "hot", `left:${X[n] / 10 - 6}%;top:63%;width:12%;height:37%`, "", () => { if (busy || fl || n === cur) return; busy = true; rob.to = Math.max(-210, Math.min(210, (X[n] - 500) * .9)); fly(X[n] + 48, 466, 1.2, 260, 22, () => { cur = n; if (n !== "fox") seen.add(n); sfx.step(seen.size * 2); const m = px(X[n], 420); burst(m[0], m[1], 14, {k: "o"}); cnt(); busy = false; if (seen.size === 3) { g.classList.add("lit"); say("עכשיו לשער, מהר!", "ok"); } }); }); e.setAttribute("aria-label", `מסירה אל ${NAMES[n]}`); });
         hintFn = () => say("מסרו לצד הרחוק מהרובוט, ומיד לחצו על השער.", "hint"); },
-      /* 4: speaking up, firm and calm */
-      () => { cue("ינשוף כבר לא שותק! החזיקו את הכפתור, ועזבו כשהקול באזור הירוק."); rob.v = .5; rob.to = 0; $("#act").innerHTML = man("owl", 330, 130) + man("rabbit", 480, 112); place(560, 460);
-        const SAYS = ["די, זה לא בסדר!","מפסיקים עם החרם!","כולם משחקים!"]; let k = 0, v = 0, on = false, lo = 55, hi = 86, miss = 0, bubble;
-        ct.innerHTML = `<b>קול</b><div class="voice"><u id="zn"></u><i id="vo"></i></div><button class="btn green" id="hold" style="touch-action:none;user-select:none">לחצו והחזיקו</button>`;
-        const zone = () => { $("#zn").style.left = lo + "%"; $("#zn").style.width = hi - lo + "%"; }; zone();
-        let t0; const grow = now => { if (!on || !$("#vo")) return; v = Math.min(100, (now - t0) / 15); $("#vo").style.width = v + "%"; requestAnimationFrame(grow); };
-        const down = () => { if (on || k > 2) return; on = true; t0 = performance.now(); v = 0; requestAnimationFrame(grow); };
-        const up = () => { if (!on) return; on = false; v = Math.min(100, (performance.now() - t0) / 15); if (bubble) bubble.remove();
-          if (v < lo || v > hi) { miss++; wrong(); if (miss > 1) { lo = Math.max(35, lo - 8); hi = Math.min(97, hi + 4); zone(); } say(v < lo ? "כמעט לא שמעו. קצת יותר חזק!" : "לא צריך לצרוח. מדברים ברור ורגוע.", "no"); return later(() => { if (!on && $("#vo")) $("#vo").style.width = 0; }, 350); }
-          bubble = add("div", "bub", "left:13%;top:44%", SAYS[k]); k++; sfx.good(); const m = px(330, 330); [0,1,2].forEach(i => later(() => ring(m[0], m[1], ["#c6ff3d","#ffd23f","#fff"][i], 380), i * 110)); shake(); right(ct, 15); rob.to = [140, 280, 440][k - 1]; say(["הרובוט זז!","עוד פעם אחת!","הרובוט ברח מהשער!"][k - 1], "ok"); later(() => { if (!on && $("#vo")) $("#vo").style.width = 0; }, 350);
-          if (k === 3) { cue("השער פנוי. לחצו עליו, וארנבת בועטת!"); ct.innerHTML = ""; open("בועטים לשער", () => fly(500, 170, .9, 460, 46, () => { say("מספיק אחד שמדבר, והכול משתנה.", "ok"); goal(); })); } };
-        const h = $("#hold"); h.onpointerdown = e => { try { h.setPointerCapture(e.pointerId); } catch (x) {} down(); }; h.onpointerup = h.onpointercancel = up; h.oncontextmenu = e => e.preventDefault(); h.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); down(); } }; h.onkeyup = up; h.onblur = up;
-        hintFn = () => say("החזיקו בערך שנייה, ועזבו כשהפס נכנס לאזור הירוק.", "hint"); },
+      /* 4: speaking up, firm and calm. Hold the button, let go when it turns green. */
+      () => { cue("עזרו לינשוף להגיד די לחרם! מחזיקים את הכפתור, ועוזבים כשהוא נהיה ירוק."); rob.v = .5; rob.to = 0;
+        $("#act").innerHTML = `<circle id="lou" cx="330" cy="395" r="0"/>` + man("owl", 330, 130) + man("rabbit", 480, 112); place(560, 460);
+        const SAYS = ["די, זה לא בסדר!","מפסיקים עם החרם!","כולם משחקים!"], FULL = 2600; let k = 0, v = 0, on = false, lo = 50, hi = 88, miss = 0, bubble, t0 = 0, st = "", demo = performance.now() + 500, tick = 0, note = 0;
+        ct.innerHTML = `<div class="hold" id="hb"><div class="loud" id="lm"><i id="vo"></i><u id="zn"><b>כאן עוזבים</b></u></div><div class="holdw"><button class="btn holdb" id="hold">לחצו והחזיקו</button><svg class="hand" id="hd" viewBox="0 0 60 76" aria-hidden="true"><path d="M20 8c0-7 11-7 11 0v24l17 5c6 2 8 6 7 12l-3 15c-1 6-4 9-10 9H29c-5 0-8-2-11-6L6 50c-4-6 3-11 8-7l6 6z" fill="#fff" stroke="#04101f" stroke-width="4" stroke-linejoin="round"/></svg></div></div>`;
+        const h = $("#hold"), hb = $("#hb"), lm = $("#lm"), vo = $("#vo"), hd = $("#hd"), zn = $("#zn"), lou = $("#lou");
+        const zone = () => { zn.style.right = lo + "%"; zn.style.width = hi - lo + "%"; }; zone();
+        const TXT = {idle: "לחצו והחזיקו", wait: "ממשיכים להחזיק...", go: "עכשיו לעזוב!", over: "חזק מדי, לעזוב!", early: "עזבתם מוקדם מדי", late: "עזבתם מאוחר מדי", tap: "לא לוחצים מהר. מחזיקים!", yes: "בדיוק בזמן!"};
+        const set = s => { if (s === st) return; st = s; hb.className = "hold h-" + s; h.textContent = TXT[s]; };
+        const draw = x => { v = x; vo.style.width = x + "%"; lou.setAttribute("r", x ? 60 + x * 1.5 : 0); lou.setAttribute("class", x < lo ? "" : x > hi ? "l-over" : "l-go"); };
+        const phase = x => x < lo ? "wait" : x > hi ? "over" : "go";
+        const at = now => Math.max(0, Math.min(100, (now - t0) / FULL * 100));
+        const tag = t => { let e = $("#dm"); if (!t) return e && e.remove(); if (!e) { e = document.createElement("span"); e.id = "dm"; e.className = "demot"; lm.append(e); } e.textContent = t; };
+        /* a hand shows how, until someone presses */
+        const show = now => { const d = (now - demo) % 4700, top = (lo + hi) / 2, end = 700 + top / 100 * FULL; if (d < 0) return; hd.classList.add("see"); tag("ככה עושים");
+          if (d < 700) { hd.classList.remove("dn"); h.classList.remove("dn"); set("idle"); draw(0); }
+          else if (d < end) { hd.classList.add("dn"); h.classList.add("dn"); draw((d - 700) / FULL * 100); set(phase(v)); }
+          else if (d < end + 1100) { hd.classList.remove("dn"); h.classList.remove("dn"); draw(top); set("yes"); }
+          else { draw(0); set("idle"); hd.classList.remove("see"); tag("עכשיו אתם!"); } };
+        const run = now => { if (!hb.isConnected) return; if (on) { const x = at(now), was = st; draw(x); set(phase(x)); if (st === "go" && was !== "go") { sfx.star(); const m = mid(h); ring(m[0], m[1], "#c6ff3d", 260); } const q = x / 8 | 0; if (q > tick && x < lo) { tick = q; sfx.step(q); } } else if (demo && now >= demo) show(now); requestAnimationFrame(run); };
+        const down = () => { if (on || k > 2) return; on = true; demo = 0; tick = 0; note++; tag(""); hd.classList.remove("see","dn"); h.classList.add("dn"); t0 = performance.now(); say(""); draw(0); set("wait"); };
+        const up = () => { if (!on) return; on = false; h.classList.remove("dn"); draw(at(performance.now())); if (bubble) bubble.remove(); const me = ++note, rest = (ms, f) => later(() => { if (note === me && hb.isConnected) { draw(0); set("idle"); if (f) f(); } }, ms);
+          if (v < lo || v > hi) { miss++; wrong(); set(v < 12 ? "tap" : v < lo ? "early" : "late"); lo = Math.max(38, lo - 5); hi = Math.min(96, hi + 4); zone();
+            say(v < lo + 5 ? "כמעט לא שמעו את ינשוף. מחזיקים עד שהכפתור ירוק!" : "ינשוף צרח. מדברים ברור ורגוע, ועוזבים כשירוק!", "no"); return rest(1700, () => demo = performance.now() + (miss > 1 ? 300 : 2500)); }
+          set("yes"); bubble = add("div", "bub", "left:13%;top:44%", SAYS[k]); k++; sfx.good(); const m = px(330, 330); [0,1,2].forEach(i => later(() => ring(m[0], m[1], ["#c6ff3d","#ffd23f","#fff"][i], 380), i * 110)); shake(); right(ct, 15); rob.to = [140, 280, 440][k - 1]; say(["הרובוט זז! עוד פעמיים.","עוד פעם אחת!","הרובוט ברח מהשער!"][k - 1], "ok"); rest(1000);
+          if (k === 3) { cue("השער פנוי. לחצו עליו, וארנבת בועטת!"); ct.innerHTML = ""; lou.remove(); open("בועטים לשער", () => fly(500, 170, .9, 460, 46, () => { say("מספיק אחד שמדבר, והכול משתנה.", "ok"); goal(); })); } };
+        h.onpointerdown = e => { try { h.setPointerCapture(e.pointerId); } catch (x) {} down(); }; h.onpointerup = h.onpointercancel = up; h.oncontextmenu = e => e.preventDefault(); h.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) down(); } }; h.onkeyup = up; h.onblur = up;
+        requestAnimationFrame(run);
+        hintFn = () => say("לוחצים, לא עוזבים, ומחכים. כשהכפתור נהיה ירוק וכתוב בו \"עכשיו לעזוב!\", עוזבים.", "hint"); },
       /* 5: everyone adds power, and nobody is left out, not even the robot */
       () => { cue("בעיטה של כולם! לחצו על השחקן שמואר, וכל אחד יוסיף כוח לכדור."); rob.v = .3; rob.sway = 1; const X = {owl: 80, frog: 215, fox: 345, bear: 655, rabbit: 785, hog: 920}; place(500, 440, 1);
         $("#act").innerHTML = Object.keys(X).map(n => man(n, X[n], 112)).join(""); const Q = [...shuffle(["owl","frog","fox","bear","rabbit"]), "hog"]; let k = 0;
