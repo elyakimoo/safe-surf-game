@@ -278,7 +278,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .field::placeholder{color:#66758f;font-weight:500}.field:focus{outline:4px solid var(--lime);outline-offset:2px}
 .field.nope{animation:shake .4s;border-color:var(--red)}
 .result{display:flex;align-items:center;gap:18px;background:var(--ink);border:4px solid var(--sun);border-radius:20px;padding:5px 26px;font-family:var(--head);font-weight:900;font-size:30px;line-height:1.2}
-.result small{font-size:17px;opacity:.85}.result b{color:var(--sun);font-size:38px;direction:ltr}.place{border-color:var(--lime);gap:10px}.place svg{height:42px;width:auto}
+.result small{font-size:17px;opacity:.85}.result b{color:var(--sun);font-size:38px;direction:ltr}
 .rmv{background:none;border:0;padding:0;font:inherit;color:inherit}.rmv:hover{text-decoration:line-through}
 .podium{position:relative;z-index:2;width:100%;max-width:1180px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:100%;justify-content:center}
 .podium h1{font-family:var(--head);font-weight:900;font-size:clamp(38px,6vw,78px);line-height:1;color:var(--sun);text-shadow:0 5px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink),3px 4px 0 var(--ink),-3px 4px 0 var(--ink)}
@@ -316,7 +316,6 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .brief .row{justify-content:flex-start;margin-top:18px}
 .sign{font-family:var(--head);font-weight:900;font-size:25px;color:var(--lime);background:rgba(4,16,31,.85);border-radius:14px;padding:4px 22px}
 
-#lb{position:absolute;z-index:5;top:14px;left:14px;display:flex;align-items:center;gap:8px;text-decoration:none}#lb svg{width:30px;height:30px}
 /* the final */
 .fin{width:min(100%,calc((100dvh - 262px)*2))}
 .cue{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:4px 22px;font-size:21px;font-weight:600;text-align:center;margin:6px 0 9px;box-shadow:0 4px 0 var(--ink)}
@@ -352,7 +351,6 @@ button.bub:hover{background:#fff3a6}
 .wipe i:nth-child(1){background:var(--lime)}.wipe i:nth-child(2){background:var(--orange)}.wipe i:nth-child(3){background:var(--night)}
 
 @media (max-width:820px){
-  #lb{top:auto;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}
   .cue{font-size:17px;padding:4px 10px}.fin{width:100%}.vals span{font-size:14px;padding:1px 7px}.bub{padding:3px 8px;border-width:3px;border-radius:12px;max-width:38%}.brick{border-width:2px}
   .cap{font-size:19px;padding:10px 14px}.cell .team div{margin:0 -5px}.steps{gap:6px}.steps div{border-radius:12px;padding:4px;border-width:3px}.brief .panel{grid-template-columns:minmax(0,1fr);gap:10px}.brief .who{width:110px;margin:auto}.brief p{font-size:18px}.steps div{font-size:14px}
   body{font-size:17px}h2{font-size:29px}
@@ -464,7 +462,7 @@ const stadium = () => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax
   <rect y="612" width="1600" height="288" fill="url(#gGrass)"/>${Array.from({length:8}, (_, i) => `<path d="M${800+(i-4)*150} 612L${800+(i-4)*330} 900H${800+(i-3.5)*330}L${800+(i-3.5)*150} 612Z" fill="#fff" opacity=".09"/>`).join("")}<ellipse cx="800" cy="770" rx="330" ry="80" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/><path d="M0 660H1600" stroke="#fff" stroke-width="6" opacity=".6"/></svg>`;
 
 /* ---------- state ---------- */
-const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, place: 0, kick: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, t0: 0, time: 0, name: "", run: 1, score: 200, hinted: "", view: "start"});
+const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, kick: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, t0: 0, time: 0, name: "", run: 1, score: 200, hinted: "", view: "start"});
 let S = fresh(), snd = true, ac, combo = 0;
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
 const save = () => {
@@ -496,11 +494,10 @@ const scoreOf = x => x.r >= 100 ? Math.floor(x.r / 100) : null;
 /* one final mark: the points, plus one for every second under half an hour. A tie goes to the faster */
 const bonus = t => Math.max(0, 1800 - Math.floor(t / 1000)), mark = x => (scoreOf(x) || 0) + bonus(x.t);
 const ahead = (a, b) => mark(b) - mark(a) || a.t - b.t;
-/* send the result once, and learn the place in the class */
+/* send the result once */
 const talk = async body => { const q = await fetch(RESULTS, body ? {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)} : {}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!Array.isArray(j)) throw Error("bad reply"); return clean(j); };
 async function report() { if (!RESULTS || S.sent || !S.time) return; const me = S, body = {id: S.id, n: S.name, t: S.time, r: points() * 100 + Math.min(S.run, 99)};
-  for (let i = 0; i < 6 && !me.sent; i++) { try { const l = await talk(body); me.sent = 1; me.place = 1 + l.filter(x => ahead(x, body) < 0).length; if (S === me) { save(); showPlace(1); } } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
-function showPlace(live) { const e = $("#place"); if (!e || !S.place) return; const top = S.place <= 3; e.hidden = false; e.innerHTML = top ? `${CUP(CUPS[S.place - 1])}<span>${PLACES[S.place - 1]} כרגע!</span>` : `<span>מקום ${S.place} כרגע</span>`; if (live && top) { sfx.cheer(); confetti(); } }
+  for (let i = 0; i < 6 && !me.sent; i++) { try { await talk(body); me.sent = 1; if (S === me) save(); } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
 
 /* ---------- sound ---------- */
 const audio = () => { if (!snd) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch (e) { return null; } };
@@ -723,7 +720,7 @@ const VIEW = {
   start() {
     const old = S.pieces.length > 0 || Object.keys(S.done).length;
     main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-    <a class="btn sm" id="lb" href="#board" target="_blank" rel="noopener">${CUP(CUPS[0])}<span>לוח המנצחים</span></a><div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
+    <div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
       <div class="team">${["owl","frog","fox"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35}s">${figure(n)}</div>`).join("")}<div class="qm"><div class="gone">${figure("hog")}</div></div>${["bear","rabbit"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35+1}s">${figure(n)}</div>`).join("")}</div>
       <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול. <b>השעון רץ!</b></div>
       ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>${RESULTS ? `<p style="font-size:16px;font-weight:600;text-shadow:0 1px 4px #04101f">השם, הזמן והניקוד יופיעו על לוח התוצאות של הכיתה</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}${speakBtn("#story")}</div></div>`;
@@ -990,16 +987,16 @@ const VIEW = {
 
   end() {
     main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-    <div class="finish"><h2>ניצחתם, וכולם יחד!</h2><div class="row" style="gap:12px"><div class="result"><span>${esc(S.name)}</span><small>ציון סופי</small><b>${mark({t: S.time, r: points() * 100})}</b></div><div class="result place" id="place" hidden></div><div class="stats"><span>זמן <b>${fmt(S.time)}</b></span><span>ניקוד <b>${points()}</b></span><span>בונוס מהירות <b>${bonus(S.time)}</b></span><span>רמזים <b>${S.hints}</b></span>${S.run > 1 ? `<span>ניסיון <b>${S.run}</b></span>` : ""}</div></div>
+    <div class="finish"><h2>ניצחתם, וכולם יחד!</h2><div class="row" style="gap:12px"><div class="result"><span>${esc(S.name)}</span><small>ציון סופי</small><b>${mark({t: S.time, r: points() * 100})}</b></div><div class="stats"><span>זמן <b>${fmt(S.time)}</b></span><span>ניקוד <b>${points()}</b></span><span>בונוס מהירות <b>${bonus(S.time)}</b></span><span>רמזים <b>${S.hints}</b></span>${S.run > 1 ? `<span>ניסיון <b>${S.run}</b></span>` : ""}</div></div>
       <div class="party">${["owl","frog","fox","hog","bear","rabbit"].map((n, i) => `<div class="${n === "hog" ? "mid " : ""}jump" style="animation-delay:-${i * .23}s">${figure(n, true)}</div>`).join("")}<div class="jump" style="animation-delay:-.5s"><svg viewBox="-125 -95 250 250" aria-hidden="true">${ROBOT("#c6ff3d", LOVE)}</svg></div></div>
       <ul class="learn"><li>מי שנשאר בחוץ לא תמיד אומר את זה</li><li>גם "סתם בצחוק" יכול לפגוע</li><li>מי ששותק יכול לבחור לדבר</li><li>סליחה טובה באה בלי "אבל"</li><li>תמיד יש מקום לעוד אחד</li></ul>
       <p class="sign">עכשיו תורכם: חתמו על האמנה נגד חרמות</p><div class="row" style="margin:0 0 6px"><a class="btn big" href="${PLEDGE}" target="_blank" rel="noopener">חותמים על האמנה</a><button class="btn green" id="pen">פנדלים חופשיים</button><button class="btn sm blue" id="again">מתחילים מהתחלה</button></div>
       <p class="small">קורה לכם או לחבר משהו כזה? ספרו להורה, למורה או למבוגר אחר שאתם סומכים עליו. על פגיעה ברשת אפשר גם להתקשר ל-105.</p></div>`;
     $("#pen").onclick = () => go("bonus"); $("#again").onclick = () => { const n = S.run + 1; S = fresh(); S.run = n; go("start"); };
-    if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1; showPlace(); report();
+    if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1; report();
   },
 
-  /* the teacher's board: the button on the opening screen, or #board at the end of the address, only shows it */
+  /* the teacher's board: opens only from the teacher's link */
   podium() {
     const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, boss = bossKey(), man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
     const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort(ahead); };
@@ -1048,7 +1045,7 @@ const VIEW = {
 };
 
 addEventListener("pagehide", save);
-const home = () => { const key = /^#board-(\w+)$/.exec(location.hash); if (key) return unlock(key[1]); stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
+const home = () => { const key = /^#board-(\w+)$/.exec(location.hash); if (key) return unlock(key[1]); if (location.hash === "#board" && !bossKey()) history.replaceState(null, "", location.pathname + location.search); stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
 addEventListener("hashchange", home); home(); setTimeout(gauge, 1500);
 </script>
 </body>
