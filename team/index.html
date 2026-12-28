@@ -294,24 +294,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .field.nope{animation:shake .4s;border-color:var(--red)}
 .result{display:flex;align-items:center;gap:18px;background:var(--ink);border:4px solid var(--sun);border-radius:20px;padding:5px 26px;font-family:var(--head);font-weight:900;font-size:30px;line-height:1.2}
 .result small{font-size:17px;opacity:.85}.result b{color:var(--sun);font-size:38px;direction:ltr}
-.rmv{background:#c41c30;color:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 12px;font:inherit;font-size:16px;font-weight:800;line-height:1.3;cursor:pointer}.rmv:hover{background:#ec3446}.rmv.sure{background:#fff;color:#a80f22;border-color:#ec3446;box-shadow:0 0 0 3px #ec3446}
-.block .rmv{display:block;margin:7px auto 0}.others .rmv{margin-inline-start:8px;padding:1px 9px;font-size:15px}
-.stand.adm .p2 .block{height:max(45%,214px)}.stand.adm .p3 .block{height:max(36%,196px)}
-.podium{position:relative;z-index:2;width:100%;max-width:1180px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:100%;justify-content:safe center}
-.podium h1{font-family:var(--head);font-weight:900;font-size:clamp(38px,6vw,78px);line-height:1;color:var(--sun);text-shadow:0 5px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink),3px 4px 0 var(--ink),-3px 4px 0 var(--ink)}
-.stand{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;direction:ltr;height:min(56dvh,500px)}
-.stand>div{width:min(300px,31%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
-.stand .cup{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.stand .cup svg{height:min(100%,170px);max-width:80%}.stand .p1 .cup svg{height:min(100%,220px)}
-.stand .full .cup{animation:won .7s cubic-bezier(.2,1.5,.4,1)}.stand .p1.full .cup svg{animation:breathe 1.6s infinite}
-.block{width:100%;border:5px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:9px 8px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 5px 0 rgba(255,255,255,.5);color:var(--ink);direction:rtl;font-family:var(--head);font-weight:900}
-.block .nm{font-size:clamp(18px,2.4vw,31px);line-height:1.12;overflow-wrap:anywhere}.block .tm{font-size:clamp(20px,2.9vw,38px);line-height:1.1;direction:ltr}.block .pl{font-size:19px;opacity:.75}
-.p1 .block{height:58%;background:linear-gradient(#fff0a0,#ffc21e 60%,#e08e00)}.p2 .block{height:max(45%,178px);background:linear-gradient(#fff,#c4d0e2 60%,#8b9ab5)}.p3 .block{height:max(36%,156px);background:linear-gradient(#ffd9b0,#d98a4a 60%,#a85a1e)}
-.block .sc{display:flex;flex-wrap:wrap;justify-content:center;align-self:center;align-items:center;gap:5px;font-size:clamp(16px,1.8vw,24px);line-height:1.1}.block .sc svg{width:1.1em;height:1.1em}
-.others{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:600}
-.others span,.rm{background:rgba(4,16,31,.88);border:2px solid #4b6a92;border-radius:12px;padding:4px 14px;color:#fff}
-.entry{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:rgba(4,16,31,.88);border-radius:20px;padding:10px 18px;font-weight:600}
-.entry .field{width:220px;font-size:20px;padding:6px 10px}.entry .num{width:76px}
+.wcue{font-size:17px;max-width:92vw}.wcue.bad{background:#c41c30;color:#fff}.onb{width:fit-content;font-size:18px;font-weight:800;color:var(--ink);background:var(--lime);border:3px solid var(--ink);border-radius:999px;padding:1px 16px;margin:0 auto 5px}.wf label{background:rgba(4,16,31,.88);color:#fff;border-radius:12px;padding:4px 14px}.finish:has(.wf) .party{height:min(24dvh,170px)}.wf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 6px;font-weight:700;font-size:19px}.wf .field{width:180px;font-size:19px;padding:4px 10px}
 
 /* story and briefings */
 .tale{position:relative;z-index:2;width:100%;max-width:1060px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -413,6 +396,70 @@ button.card:hover .ic{animation:hit .5s}
 .lock{position:relative}.lock .btn{filter:saturate(.35) brightness(.8)}
 .open1{animation:hit .6s 3}
 
+/* the board on the classroom screen */
+.bd{--u:min(1vw,1.7778dvh);position:fixed;inset:0;z-index:2;overflow:hidden;display:grid;grid-template:calc(var(--u)*7) calc(var(--u)*5.6) minmax(0,1fr) calc(var(--u)*5.2)/calc(var(--u)*33) minmax(0,1fr);grid-template-areas:"s s" "h h" "l a" "f f";color:#fff;font-family:var(--head);font-weight:900}
+.bd *{box-sizing:border-box}.bd p{margin:0}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 62% 74% at 40% 62%,transparent 20%,rgba(4,10,28,.5) 70%,rgba(4,10,28,.86)),linear-gradient(rgba(4,12,34,.62),transparent 34%)}
+.bd.solo .shade{background:radial-gradient(ellipse 62% 74% at 50% 62%,transparent 20%,rgba(4,10,28,.5) 70%,rgba(4,10,28,.86)),linear-gradient(rgba(4,12,34,.62),transparent 34%)}
+.shots i{position:absolute;width:calc(var(--u)*.7);height:calc(var(--u)*.7);border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--u)*1.6) calc(var(--u)*.7) rgba(255,255,255,.75);opacity:0;animation:shot 6s infinite}@keyframes shot{0%,95%,to{opacity:0;transform:scale(.3)}97%{opacity:1;transform:scale(1.3)}}
+.bd header{grid-area:h;position:relative;display:flex;align-items:center;justify-content:flex-start;padding:0 calc(var(--u)*2.4);z-index:3}
+.bd h1{font-size:calc(var(--u)*4.6);line-height:1;color:var(--sun);-webkit-text-stroke:calc(var(--u)*.9) var(--ink);paint-order:stroke fill;filter:drop-shadow(0 calc(var(--u)*.35) 0 var(--ink))}
+.steps3{grid-area:s;position:relative;z-index:21;margin:0;padding:0 calc(var(--u)*1.6);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*1.2);background:#fff;color:var(--ink);border-bottom:calc(var(--u)*.4) solid var(--ink);white-space:nowrap}
+.steps3 li{display:flex;align-items:center;gap:calc(var(--u)*.9)}.steps3 p{display:flex;flex-direction:column;align-items:flex-start;line-height:1.12}.steps3 span{font-size:calc(var(--u)*1.75)}.steps3 b{font-size:calc(var(--u)*2.9)}
+.steps3 i{flex:none;display:grid;place-items:center;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:#d0350a;color:#fff;font-style:normal;font-size:calc(var(--u)*2.7)}
+.steps3 .addr{font-family:var(--body);font-weight:700;font-size:calc(var(--u)*2.45);color:#0b4fa8}.steps3 .cw{line-height:1.15;background:var(--sun);border:calc(var(--u)*.3) solid var(--ink);border-radius:calc(var(--u)*1);padding:0 calc(var(--u)*1.2)}
+.arena{grid-area:a;position:relative;direction:ltr}.bd.solo .arena{grid-column:1/-1}
+.ped,.pod{--w:21;--h:13.5;--x:-21.6;position:absolute;bottom:0;left:50%;width:calc(var(--u)*var(--w));margin-left:calc(var(--u)*var(--w)/-2);transform:translateX(calc(var(--u)*var(--x)))}
+.r1{--h:17;--x:0;--w:22.4!important}.r2{--h:13.2;--x:-21.9}.r3{--h:11.2;--x:21.9}
+.ped{height:calc(var(--u)*var(--h));border:calc(var(--u)*.4) solid var(--ink);border-bottom:0;border-radius:calc(var(--u)*1.5) calc(var(--u)*1.5) 0 0;box-shadow:inset 0 calc(var(--u)*.9) 0 rgba(255,255,255,.55),inset calc(var(--u)*-1.4) 0 0 rgba(4,16,31,.12)}
+.ped.r1{background:linear-gradient(#ffe98a,#ffc21e 45%,#e08e00);z-index:1}.ped.r2{background:linear-gradient(#fff,#cdd8e8 45%,#8b9ab5)}.ped.r3{background:linear-gradient(#ffd3a3,#d98a4a 45%,#a0541a)}
+.ped i{position:absolute;inset:auto 0 calc(var(--u)*.6);text-align:center;font-style:normal;font-size:calc(var(--u)*9);line-height:1;color:rgba(4,16,31,.16)}
+.pod{height:0;z-index:2;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}.pod.r1{z-index:3}
+.bup{position:absolute;left:0;right:0;bottom:calc(var(--u)*(var(--h) - .9));height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:bottom .9s cubic-bezier(.3,1.3,.5,1)}
+.bup .body{height:calc(var(--u)*11.8);animation:hopx .85s cubic-bezier(.3,0,.5,1) infinite alternate}.pod.r1 .body{height:calc(var(--u)*13.4);animation-duration:.6s}.pod.r2 .body{animation-delay:-.3s}
+.bd .body svg,.bd .cupx svg{height:100%;display:block;overflow:visible;margin:auto}@keyframes hopx{0%{transform:scale(1.05,.94)}30%{transform:none}to{transform:translateY(-7%)}}.bup .body{transform-origin:50% 100%}
+.bup .cupx{height:calc(var(--u)*5);margin-bottom:calc(var(--u)*-.6);animation:floaty 2.2s ease-in-out infinite}.pod.r1 .cupx{height:calc(var(--u)*6.2);filter:drop-shadow(0 0 calc(var(--u)*1.2) #ffd23f)}@keyframes floaty{50%{transform:translateY(-9%) rotate(5deg)}}
+.plate{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*var(--h));padding-top:calc(var(--u)*1.5);display:flex;flex-direction:column;align-items:center;color:var(--ink);direction:rtl;transition:height .9s;line-height:1.08;text-align:center;white-space:nowrap}
+.plate .sc{font-size:calc(var(--u)*4.3);direction:ltr}.pod.r1 .sc{font-size:calc(var(--u)*5.6)}.plate .tm2{font-size:calc(var(--u)*1.75);opacity:.8;direction:ltr}
+.pod.come .bup{animation:drop .85s cubic-bezier(.3,1.5,.5,1)}.pod.come .plate{animation:pop2 .5s .25s backwards}@keyframes drop{from{transform:translateY(calc(var(--u)*-50))}}@keyframes pop2{from{transform:scale(0)}}
+.pod.bye,.row2.bye{opacity:0!important;transition:opacity .4s}.hitx .sc{animation:hitx .7s}@keyframes hitx{30%{transform:scale(1.35);color:#d0350a}}
+.bhalo{position:absolute;left:50%;bottom:calc(var(--u)*24);width:0;height:0}.bhalo i{position:absolute;width:calc(var(--u)*70);height:calc(var(--u)*70);left:calc(var(--u)*-35);top:calc(var(--u)*-35);border-radius:50%;background:repeating-conic-gradient(rgba(255,226,120,.42) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 66%);mask:radial-gradient(circle,#000 12%,transparent 66%);animation:turn 26s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+/* the stadium screen with places 4 and down */
+.led{grid-area:l;position:relative;z-index:3;margin:calc(var(--u)*.6) calc(var(--u)*2) calc(var(--u)*1.2) 0;align-self:center;background:#050d1f;border:calc(var(--u)*.45) solid #1d3f6d;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1);box-shadow:0 0 0 calc(var(--u)*.35) var(--ink),0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.5);transition:transform .8s cubic-bezier(.3,1.2,.5,1)}.solo .led{transform:translateX(120%);position:absolute;visibility:hidden}
+.rows{position:relative;height:calc(var(--u)*5.05*var(--n,6));overflow:hidden}
+.row2{position:absolute;inset:0 0 auto;height:calc(var(--u)*4.75);display:flex;align-items:center;gap:calc(var(--u)*.7);padding:0 calc(var(--u)*1) 0 calc(var(--u)*1);background:#12305a;border-radius:calc(var(--u)*1.1);transform:translateY(calc(var(--u)*5.05*var(--y)));transition:transform .7s cubic-bezier(.3,1.2,.5,1),opacity .35s;white-space:nowrap}
+.row2.boff{opacity:0;pointer-events:none;transition:opacity .25s}.row2 .bno{font-style:normal;font-size:calc(var(--u)*2);min-width:calc(var(--u)*2.7);text-align:center;color:#9cc4f5}.row2 .hd{flex:none;width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;background:color-mix(in srgb,var(--c) 45%,#fff);display:grid;place-items:center;overflow:hidden}.row2 .hd svg{width:92%;margin-top:8%}
+.row2 .nm{flex:1;min-width:0;overflow:hidden;line-height:1.25}.row2 .sc{font-size:calc(var(--u)*2.5);color:var(--sun);direction:ltr}.row2.come{animation:slidein .6s cubic-bezier(.2,1.3,.4,1)}@keyframes slidein{from{opacity:0;translate:60% 0}}.row2.hitx{animation:glowb 1.1s}@keyframes glowb{20%{background:#2f7be0}}
+.bdots{display:flex;gap:calc(var(--u)*.7);justify-content:center}.bdots i{width:calc(var(--u)*.9);height:calc(var(--u)*.9);margin-top:calc(var(--u)*.6);border-radius:50%;background:#35588a}.bdots .bon{background:var(--sun)}
+/* the goal of the whole class */
+.bd footer{grid-area:f;position:relative;z-index:4;display:flex;align-items:center;gap:calc(var(--u)*2);padding:0 calc(var(--u)*2.4);background:var(--ink)}
+.goal{flex:1;display:flex;align-items:center;gap:calc(var(--u)*1.3);font-size:calc(var(--u)*2.1);white-space:nowrap}.goal b{color:var(--lime);font-size:calc(var(--u)*3);display:inline-block;direction:ltr}.goal .bnext b{font-size:calc(var(--u)*2.3);color:var(--sun)}
+.blane{position:relative;flex:1;margin:0 calc(var(--u)*1.2);height:calc(var(--u)*2);border-radius:99px;background:#17386a}.blane u{position:absolute;inset:0 0 0 auto;border-radius:99px;background:linear-gradient(270deg,#2fae2a,var(--lime));transition:width 1.2s cubic-bezier(.3,.9,.4,1)}.blane em{position:absolute;top:50%;right:calc(var(--k,0)*100%);width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);margin:calc(var(--u)*-1.7);transition:right 1.2s cubic-bezier(.3,.9,.4,1)}.blane em svg{display:block;width:100%;transform:rotate(calc(var(--k,0)*-1080deg));transition:transform 1.2s}
+.tools{display:flex;gap:calc(var(--u)*.6)}.tools button{font:700 max(13px,calc(var(--u)*1.25)) var(--body);color:#dbe9ff;background:#17386a;border:2px solid #3b63a0;border-radius:10px;padding:.35em .8em;cursor:pointer}.tools button:hover,.tools button:focus-visible{background:#2459a3;color:#fff}.tools .ask{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+/* managing: only while the teacher asks for it */
+.bd .rmv{display:none}.manage .rmv{display:block;font:800 max(13px,calc(var(--u)*1.25)) var(--body);background:#c41c30;color:#fff;border:2px solid var(--ink);border-radius:10px;padding:.15em .7em;margin-top:calc(var(--u)*.3);cursor:pointer}.manage .row2 .rmv{margin:0}.manage .rmv:hover{background:#ec3446}.manage .rmv.sure{background:#fff;color:#a80f22;border-color:#ec3446}
+.manage .rows{height:calc(var(--u)*5.05*min(var(--n,6),6));overflow-y:auto}.manage .plate .tm2,.manage .row2 .hd{display:none}.manage .row2 .sc{font-size:calc(var(--u)*1.9)}.ped.bon i{display:none}.manage .plate{padding-top:calc(var(--u)*.9)}.manage .plate .rmv{margin-top:0}
+.desk{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--u)*6);display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px 20px;background:rgba(4,16,31,.94)}.manage .desk{display:flex}.desk .field{width:200px;font:600 18px var(--body);padding:5px 10px}.desk .num{width:88px}.desk i{width:24px}.manage .arena,.manage .led{margin-bottom:74px}
+.note2{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*7);background:#c41c30;border-radius:12px;padding:4px 18px;font:700 18px var(--body)}
+/* before the first result: the word is the whole show */
+.intro{display:none}.none .intro{position:absolute;inset:calc(var(--u)*11.5) 0 calc(var(--u)*5.6);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}.none .arena,.none .led{visibility:hidden}
+.intro>p{font-size:calc(var(--u)*3.4);line-height:1.2;text-shadow:0 calc(var(--u)*.25) 0 var(--ink)}.intro .how{font-size:calc(var(--u)*2.5)}.intro .how b{color:var(--sun)}
+.letters{display:flex;gap:calc(var(--u)*.9)}.letters b{min-width:calc(var(--u)*8.6);padding:0 calc(var(--u)*1);height:calc(var(--u)*11.5);display:grid;place-items:center;font-size:calc(var(--u)*9);line-height:1;color:var(--ink);background:linear-gradient(#fff3b0,#ffc21e 60%,#f0a000);border:calc(var(--u)*.4) solid var(--ink);border-radius:calc(var(--u)*1.6);box-shadow:inset 0 calc(var(--u)*.6) 0 rgba(255,255,255,.6),0 calc(var(--u)*.7) 0 var(--ink);animation:tile 1.7s ease-in-out infinite}@keyframes tile{40%{transform:translateY(-9%) rotate(-2deg)}}
+.crew{display:flex;justify-content:center;direction:ltr;height:calc(var(--u)*11.5)}.crew div{height:100%;aspect-ratio:160/250}.crew svg{height:100%;display:block;overflow:visible}
+/* scenes */
+.moment{position:absolute;inset:0;padding-top:calc(var(--u)*7);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;animation:fadein .25s}.moment.bout{opacity:0;transform:scale(1.15);transition:.4s ease-in}@keyframes fadein{from{opacity:0}}
+.lead{background:radial-gradient(circle,#ff9a1f,#d0350a 55%,#5c0f08)}.lead .brays{position:absolute;left:50%;top:50%;width:calc(var(--u)*130);height:calc(var(--u)*130);margin:calc(var(--u)*-65);background:repeating-conic-gradient(rgba(255,225,110,.55) 0 8deg,transparent 8deg 20deg);animation:turn 9s linear infinite}
+.moment .nm,.moment .t1,.moment .t2,.moment .sc{position:relative;-webkit-text-stroke:calc(var(--u)*1) var(--ink);paint-order:stroke fill;line-height:1.1;white-space:nowrap}
+.lead .t1{font-size:calc(var(--u)*5);animation:drumx .12s linear 8 alternate}@keyframes drumx{from{transform:translateX(-.6%)}to{transform:translateX(.6%)}}
+.lead .hero2{position:relative;height:calc(var(--u)*20.5);display:flex;align-items:flex-end;animation:slamin .5s .95s cubic-bezier(.2,1.5,.4,1) backwards}.lead .hero2 .body{height:100%;animation:hopx .42s cubic-bezier(.3,0,.5,1) infinite alternate;transform-origin:50% 100%}.lead .hero2 .cupx{height:62%;margin-inline-end:calc(var(--u)*-1);animation:floaty 1.2s ease-in-out infinite}@keyframes slamin{from{transform:scale(5);opacity:0}}
+.lead .nm{color:var(--sun);animation:slamin .45s 1s cubic-bezier(.2,1.4,.4,1) backwards}.lead .sc{font-size:calc(var(--u)*7);direction:ltr;animation:pop2 .3s 1.25s backwards}
+.join{align-items:stretch}.strip{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);height:calc(var(--u)*17);background:linear-gradient(90deg,#1568c9,#2f8bff);border-block:calc(var(--u)*.6) solid var(--ink);box-shadow:0 0 0 calc(var(--u)*.6) #fff,0 0 calc(var(--u)*8) rgba(0,0,0,.6);animation:strip .5s cubic-bezier(.2,1.2,.4,1)}.medal .strip{background:linear-gradient(90deg,#d0350a,#ff9a1f)}@keyframes strip{from{transform:translateX(110%)}}
+.strip .body{height:calc(var(--u)*21);margin-top:calc(var(--u)*-6);animation:hopx .42s cubic-bezier(.3,0,.5,1) infinite alternate;transform-origin:50% 100%}.strip .cupx{height:calc(var(--u)*14);animation:floaty 1.2s ease-in-out infinite}.strip .tx{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.4)}.strip .tx span{font-size:calc(var(--u)*3.6);line-height:1.1}.strip .nm{font-size:calc(var(--u)*7)}.strip .sc{font-size:calc(var(--u)*6);color:var(--sun);direction:ltr}.hds{display:flex;gap:calc(var(--u)*.6)}.hds svg{height:calc(var(--u)*6)}
+.goalx{background:radial-gradient(circle,rgba(20,120,60,.96),rgba(4,40,32,.97))}.goalx .crew{height:calc(var(--u)*20)}.goalx .t1{font-size:calc(var(--u)*7.4);color:var(--lime);margin-top:calc(var(--u)*2)}.goalx .t2{font-size:calc(var(--u)*3.4)}
+.gainx{font-size:calc(min(1vw,1.7778dvh)*4)!important;color:var(--lime)!important;animation-duration:1.7s!important}
+.lite .brays,.lite .bhalo i,.lite .shots i{animation:none!important}
+/* a phone or a tall window */
+@media (max-aspect-ratio:1/1){.bd{--u:1.42vw;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"s" "h" "a" "l" "f"}.bd header{justify-content:center;padding:10px}.steps3{flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px}.steps3 span{font-size:13px}.steps3 b{font-size:17px}.steps3 .addr{font-size:14px}.steps3 .cw{font-size:22px!important}.steps3 i{width:26px;height:26px;font-size:16px}.steps3 li{gap:7px}.bd h1{font-size:9vw}.led,.solo .led{margin:10px 14px}.arena{min-height:calc(var(--u)*40)}.bd footer{flex-direction:column;padding:8px 14px;gap:8px;align-items:stretch}.goal{font-size:15px}.goal b,.goal .bnext b{font-size:18px}.blane{height:14px}.tools{justify-content:center}.rows{height:calc(var(--u)*6*var(--n,6))}.none .intro{inset:13vh 0 12vh}.intro>p{font-size:22px}.intro .how{font-size:17px;padding:0 20px}.letters b{min-width:12vw;height:16vw;font-size:12vw}.desk{bottom:92px}.desk .field{width:44%}.desk .num{width:27%}}
 /* effects */
 .shout{position:fixed;left:0;right:0;top:36%;z-index:58;pointer-events:none;text-align:center;font-family:var(--head);font-weight:900;font-size:clamp(54px,11vw,150px);line-height:1;color:var(--lime);text-shadow:0 8px 0 var(--ink),6px 0 0 var(--ink),-6px 0 0 var(--ink),0 -6px 0 var(--ink),4px 6px 0 var(--ink),-4px 6px 0 var(--ink);animation:shout 1.15s forwards}
 @keyframes shout{0%{transform:scale(.1) rotate(-12deg)}18%{transform:scale(1.2) rotate(-4deg)}28%,78%{transform:scale(1) rotate(-4deg);opacity:1}to{transform:scale(1.5) rotate(-4deg);opacity:0}}
@@ -433,7 +480,7 @@ button.card:hover .ic{animation:hit .5s}
   .cap{font-size:19px;padding:10px 14px}.cell .team div{margin:0 -5px}.steps{gap:6px}.steps div{border-radius:12px;padding:4px;border-width:3px}.brief .panel{grid-template-columns:minmax(0,1fr);gap:10px}.brief .who{width:110px;margin:auto}.brief p{font-size:18px}.steps div{font-size:14px}
   body{font-size:17px}h2{font-size:29px}
   .bar{flex-wrap:wrap;padding:6px 8px;gap:7px}.task{order:9;flex-basis:100%;font-size:17px}.shirts{flex:1}.shirts svg{width:28px;height:28px}
-  .pill{padding:3px 9px;font-size:15px;min-height:42px}.score{min-width:70px;font-size:18px;height:42px;padding:2px 8px}.clock{min-width:62px;font-size:18px;height:42px;padding:2px 8px}.shirts svg{width:22px;height:22px}.result{font-size:21px;padding:5px 14px;gap:10px}.result b{font-size:27px}.entry .field{width:170px}.score svg{width:24px;height:24px}
+  .pill{padding:3px 9px;font-size:15px;min-height:42px}.score{min-width:70px;font-size:18px;height:42px;padding:2px 8px}.clock{min-width:62px;font-size:18px;height:42px;padding:2px 8px}.shirts svg{width:22px;height:22px}.result{font-size:21px;padding:5px 14px;gap:10px}.result b{font-size:27px}.score svg{width:24px;height:24px}
   main{padding:10px;justify-content:flex-start}
   .duo,.duo.wide,.talk{grid-template-columns:minmax(0,1fr);gap:16px}
   .talk .window{width:170px;margin:5px auto}.bubble{font-size:20px;min-height:70px}.bubble::after{display:none}
@@ -474,8 +521,7 @@ button.card:hover .ic{animation:hit .5s}
 <script>
 "use strict";
 const PLEDGE = "https://www.sisma360.com/amana";
-/* Address of the teacher's own results script (Google Apps Script). Empty: the board is filled in by hand */
-/* the teacher's Google Apps Script that keeps the results for 6 hours. Empty: the board is filled by hand */
+/* the Google Apps Script that keeps the boards. A board is deleted after 6 hours without use */
 const RESULTS = "https://script.google.com/macros/s/AKfycbwuS3BPrAHl-8etdkMFRhE3m9dEoYhdYUR6ovrxE6qit74_rqc5Y4EmvxqpKqkWDyGf/exec";
 const KEY = "locker-room-v3";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -540,9 +586,9 @@ const stadium = () => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax
   <rect y="612" width="1600" height="288" fill="url(#gGrass)"/>${Array.from({length:8}, (_, i) => `<path d="M${800+(i-4)*150} 612L${800+(i-4)*330} 900H${800+(i-3.5)*330}L${800+(i-3.5)*150} 612Z" fill="#fff" opacity=".09"/>`).join("")}<ellipse cx="800" cy="770" rx="330" ry="80" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/><path d="M0 660H1600" stroke="#fff" stroke-width="6" opacity=".6"/></svg>`;
 
 /* ---------- state ---------- */
-const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, kick: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, t0: 0, time: 0, name: "", run: 1, pledge: 0, ap: 0, best: {}, tried: {}, lap: 0, game: "", score: 200, hinted: "", view: "start"});
+const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, kick: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, word: "", lost: 0, t0: 0, time: 0, name: "", run: 1, pledge: 0, ap: 0, best: {}, tried: {}, lap: 0, game: "", score: 200, hinted: "", view: "start"});
 let S = fresh(), snd = true, ac, combo = 0;
-try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); S.busy = 0; } catch (e) {}
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 };
@@ -558,25 +604,26 @@ const TEACHER = "acedb916262f6356b3e2b2036f3d49280832ac44a5eaf703157dc9d527b3fae
 const bossKey = () => { try { return sessionStorage.getItem(BOSS) || ""; } catch (e) { return ""; } };
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
 async function unlock(key) { history.replaceState(null, "", "#board"); try { if (await sha(key) === TEACHER) sessionStorage.setItem(BOSS, key); } catch (e) {} home(); }
-/* deleting for everyone: the teacher adds a row "op-<token>" that names a result to drop, or "*" for all the results before it.
-   Tokens are a hash chain that ends in ANCHOR and are used from its end backwards, so a token that was seen cannot give the next one */
-const ANCHOR = "81963278c9ccdd371b0def60b56f5f583318", CHAIN = 500, link36 = async t => (await sha(t)).slice(0, 36), levels = new Map();
-async function level(tok) { if (!levels.has(tok)) { let h = tok, n = 0; while (n < CHAIN && h !== ANCHOR) { h = await link36(h); n++; } levels.set(tok, h === ANCHOR && n ? CHAIN - n : -1); } return levels.get(tok); }
-let nextOp = CHAIN - 1;
-async function clean(list) { const gone = new Set(); let cut = -1, low = CHAIN;
-  for (let i = 0; i < list.length; i++) { const x = list[i]; if (!String(x.id).startsWith("op-")) continue; const n = await level(x.id.slice(3)); if (n < 0 || n >= low) continue; low = n; if (x.n === "*") cut = i; else gone.add(x.n); }
-  nextOp = low - 1; const base = x => String(x.id).split("~")[0], top = new Map(); list.slice(0, cut + 1).forEach(x => gone.add(base(x)));
-  list.forEach((x, i) => { const b = base(x); if (i <= cut || gone.has(b) || b.startsWith("op-")) return; const o = top.get(b); if (!o) top.set(b, {...x, id: b}); else if (x.t === o.t && x.r > o.r) o.r = x.r; }); return [...top.values()]; }
-let ops = Promise.resolve();
-const erase = what => ops = ops.then(async () => { for (let i = 0; i < 4; i++) { try { await talk(); let h = bossKey() + "-ops"; for (let k = 0; k < nextOp; k++) h = await link36(h); await talk({id: "op-" + h, n: what, t: 60000, r: 1}); return true; } catch (e) { await new Promise(f => setTimeout(f, 1500 * (i + 1))); } } return false; });
+/* every teacher has a board, and its word is on it. Pupils type the word, and only then their result is sent, to that board alone.
+   The board belongs to the browser that opened it: "#board-<key>" always gives the same board, and "#teacher" gives one to this computer */
+const MINE = "locker-room-my-board", boardKey = () => sha(bossKey() + "-room");
+function teach() { try { let k = bossKey() || localStorage.getItem(MINE); if (!k) { k = [...crypto.getRandomValues(new Uint8Array(20))].map(b => b.toString(16).padStart(2, "0")).join(""); localStorage.setItem(MINE, k); } sessionStorage.setItem(BOSS, k); } catch (e) {} history.replaceState(null, "", "#board"); home(); }
+const WORDS = "פיצה,גלידה,דינוזאור,שוקולד,כדורגל,כדורסל,חתול,ארנב,פנדה,אריה,נמר,דולפין,כריש,פינגווין,תוכי,פרפר,סוס,רובוט,חללית,כוכב,ירח,שמש,קשת,רכבת,מטוס,אופניים,קורקינט,בלון,עוגה,סוכריה,ופל,פנקייק,המבורגר,פלאפל,שניצל,תות,בננה,אבטיח,תפוח,ענבים,מנגו,אננס,פופקורן,גיטרה,תופים,מלכה,נסיך,דרקון,פיראט,קוסם,אוצר,טירה,סופגניה,שלגון,מסטיק,קרמבו,טרמפולינה,נדנדה,מגלשה,בריכה,ציפור,צפרדע,ינשוף,קיפוד,שועל,ליצן,מסיבה,מתנה,ספינה,צוללת,מסוק,אסטרונאוט,ענן,שלולית,דבש,לימונדה,פסטה,מלפפון,תירס,כדור".split(",");
+/* the same letters whatever the spelling: no spaces, no final letters, no double vav or yod. Typing with the keyboard left on English works too */
+const plain = w => String(w).toLowerCase().replace(/[a-z,.;']/g, c => "שנבגקכעיןחלךצמםפ/רדאוה'סטז"["abcdefghijklmnopqrstuvwxyz".indexOf(c)] || {",": "ת", ".": "ץ", ";": "ף"}[c] || "").replace(/[^א-ת]/g, "").replace(/[םןץףך]/g, c => ({"ם": "מ", "ן": "נ", "ץ": "צ", "ף": "פ", "ך": "כ"}[c])).replace(/וו+/g, "ו").replace(/יי+/g, "י");
+const nap = ms => new Promise(f => setTimeout(f, ms));
+async function talk(body, wait = 20000) { const c = new AbortController(), t = setTimeout(() => c.abort(), wait); try { const q = await fetch(RESULTS, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body), signal: c.signal}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!j || !(j.ok || j.gone)) throw Error("bad reply"); return j; } finally { clearTimeout(t); } }
+/* 1: there is such a board, 0: there is none, -1: no answer. Without an answer the game starts anyway */
+async function find(w) { for (let i = 0; i < 2; i++) { try { return (await talk({do: "find", word: plain(w)}, 6000)).ok ? 1 : 0; } catch (e) { await nap(600 + Math.random() * 900); } } return -1; }
 const scoreOf = x => x.r >= 100 ? Math.floor(x.r / 100) : null;
 /* one final mark: the points, plus one for every second under half an hour. A tie goes to the faster */
 const bonus = t => Math.max(0, 1800 - Math.floor(t / 1000)), mark = x => (scoreOf(x) || 0) + bonus(x.t);
 const ahead = (a, b) => mark(b) - mark(a) || a.t - b.t;
-/* send the result once */
-const talk = async body => { const q = await fetch(RESULTS, body ? {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)} : {}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!Array.isArray(j)) throw Error("bad reply"); return clean(j); };
-async function report() { if (!RESULTS || S.sent || !S.time) return; const me = S, body = {id: S.id, n: S.name, t: S.time, r: points() * 100 + Math.min(S.run, 99)};
-  for (let i = 0; i < 6 && !me.sent; i++) { try { await talk(body); me.sent = 1; me.sentR = body.r; if (S === me) save(); } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
+/* the first result is sent after the final, and a higher score is sent again while the player goes on */
+async function report() { if (!RESULTS || S.sent || !S.time || !S.word || S.lost || S.busy) return; const me = S; me.busy = 1;
+  for (let i = 0; i < 7 && !me.sent && !me.lost; i++) { try { const v = points() * 100 + Math.min(me.run, 99), a = await talk({do: "add", word: me.word, id: me.id, n: me.name, t: me.time, r: v}); if (a.ok) { me.sent = 1; me.sentR = v; } else me.lost = 1; } catch (e) { await nap(1200 + 2200 * i + Math.random() * 1800); } }
+  me.busy = 0; if (S === me) { save(); if (S.view === "end" && drawCode) drawCode(); } }
+let drawCode = null;
 
 /* ---------- sound ---------- */
 const audio = () => { if (!snd) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch (e) { return null; } };
@@ -793,11 +840,12 @@ const VIEW = {
     <div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
       <div class="team">${["owl","frog","fox"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35}s">${figure(n)}</div>`).join("")}<div class="qm"><div class="gone">${figure("hog")}</div></div>${["bear","rabbit"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35+1}s">${figure(n)}</div>`).join("")}</div>
       <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול. <b>השעון רץ!</b></div>
-      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>${RESULTS ? `<p style="font-size:16px;font-weight:600;text-shadow:0 1px 4px #04101f">השם, הזמן והניקוד יופיעו על לוח התוצאות של הכיתה</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}</div></div>`;
+      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה">${RESULTS ? `<input class="field" id="wd" maxlength="16" autocomplete="off" placeholder="מילת הקוד מהלוח" aria-label="מילת הקוד מהלוח">` : ""}</label>${RESULTS ? `<p class="cue wcue" id="wq" aria-live="polite">יש מילת קוד על הלוח בכיתה? כתבו אותה, והשם והניקוד שלכם יופיעו שם. אין? משחקים בלי.</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}</div></div>`;
     const begin = () => { if (moving) return; if (old) { const n = S.run; S = fresh(); S.run = n + (n0 ? 1 : 0); save(); return go("start"); }
       const f = $("#nm"), v = f.value.trim(); if (!v) { sfx.bad(); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); f.placeholder = "קודם כותבים שם"; return f.focus(); }
-      const n = S.run; S = fresh(); S.run = n; S.name = v; sfx.good(); go("tale"); };
-    const n0 = S.done.letter; $("#new").onclick = begin; if (!old) $("#nm").onkeydown = e => { if (e.key === "Enter") begin(); };
+      const w = $("#wd"), word = w ? w.value.trim() : "", start = x => { const n = S.run; S = fresh(); S.run = n; S.name = v; S.word = x; sfx.good(); go("tale"); }; if (!word) return start("");
+      const b = $("#new"); if (b.disabled) return; b.disabled = true; b.textContent = "בודקים..."; find(word).then(k => { if (S.view !== "start" || !$("#wd")) return; if (k) return start(plain(word)); b.disabled = false; b.textContent = "מתחילים!"; sfx.bad(); const q = $("#wq"); q.textContent = `אין לוח עם המילה "${word}". בדקו שוב מה כתוב על הלוח`; q.className = "cue wcue bad"; w.classList.remove("nope"); void w.offsetWidth; w.classList.add("nope"); w.focus(); w.select(); }); };
+    const n0 = S.done.letter; $("#new").onclick = begin; if (!old) { $("#nm").onkeydown = e => { if (e.key === "Enter") { const w = $("#wd"); if (w && $("#nm").value.trim() && !w.value) return w.focus(); begin(); } }; if ($("#wd")) $("#wd").onkeydown = e => { if (e.key === "Enter") begin(); }; }
     if (old) $("#cont").onclick = () => { sfx.click(); go(S.time ? "end" : S.done.door ? "final" : S.done.letter ? "room" : S.pieces.length === 6 ? "letter" : "dark"); };
   },
 
@@ -1057,40 +1105,127 @@ const VIEW = {
     <div class="finish"><h2>ניצחתם, וכולם יחד!</h2><div class="row" style="gap:12px"><div class="result"><span>${esc(S.name)}</span><small>ציון סופי</small><b>${num(mark({t: S.time, r: points() * 100}))}</b></div><div class="stats"><span>זמן <b>${fmt(S.time)}</b></span><span>ניקוד <b>${num(points())}</b></span><span>בונוס מהירות <b>${bonus(S.time)}</b></span><span>רמזים <b>${S.hints}</b></span>${S.run > 1 ? `<span>ניסיון <b>${S.run}</b></span>` : ""}</div></div>
       <div class="party">${["owl","frog","fox","hog","bear","rabbit"].map((n, i) => `<div class="${n === "hog" ? "mid " : ""}jump" style="animation-delay:-${i * .23}s">${figure(n, true)}</div>`).join("")}<div class="jump" style="animation-delay:-.5s"><svg viewBox="-125 -95 250 250" aria-hidden="true">${ROBOT("#c6ff3d", LOVE)}</svg></div></div>
       <ul class="learn"><li>מי שנשאר בחוץ לא תמיד אומר את זה</li><li>גם "סתם בצחוק" יכול לפגוע</li><li>מי ששותק יכול לבחור לדבר</li><li>סליחה טובה באה בלי "אבל"</li><li>תמיד יש מקום לעוד אחד</li></ul>
-      <p class="sign">${S.pledge ? `מגרש המשחקים פתוח: ${Object.keys(ARC).length} משחקים, וניקוד בלי סוף!` : `עכשיו תורכם: חתמו על האמנה, ו-${Object.keys(ARC).length} משחקים ייפתחו!`}</p><div class="row" style="margin:0 0 6px">${S.pledge ? `<button class="btn big" id="pen">למגרש המשחקים</button><a class="btn green" href="${PLEDGE}" target="_blank" rel="noopener" id="pl1">האמנה</a>` : `<a class="btn big" href="${PLEDGE}" target="_blank" rel="noopener" id="pl1">חותמים על האמנה</a><span class="lock"><button class="btn green" id="pen">🔒 מגרש המשחקים</button></span>`}<button class="btn sm blue" id="again">מתחילים מהתחלה</button></div>
+      <div id="wl"></div><p class="sign">${S.pledge ? `מגרש המשחקים פתוח: ${Object.keys(ARC).length} משחקים, וניקוד בלי סוף!` : `עכשיו תורכם: חתמו על האמנה, ו-${Object.keys(ARC).length} משחקים ייפתחו!`}</p><div class="row" style="margin:0 0 6px">${S.pledge ? `<button class="btn big" id="pen">למגרש המשחקים</button><a class="btn green" href="${PLEDGE}" target="_blank" rel="noopener" id="pl1">האמנה</a>` : `<a class="btn big" href="${PLEDGE}" target="_blank" rel="noopener" id="pl1">חותמים על האמנה</a><span class="lock"><button class="btn green" id="pen">🔒 מגרש המשחקים</button></span>`}<button class="btn sm blue" id="again">מתחילים מהתחלה</button></div>
       <p class="small">קורה לכם או לחבר משהו כזה? ספרו להורה, למורה או למבוגר אחר שאתם סומכים עליו. על פגיעה ברשת אפשר גם להתקשר ל-105.</p></div>`;
-    $("#pen").onclick = () => { if (S.pledge) return go("arcade"); sfx.bad(); const e = $("#pl1"); e.classList.remove("nope"); void e.offsetWidth; e.classList.add("nope"); $(".sign").textContent = "קודם חותמים על האמנה, ואז המשחקים נפתחים."; };
+    drawCode = () => { const e = $("#wl"); if (!e || !RESULTS) return; if (S.word && !S.lost) { e.innerHTML = S.sent ? `<p class="onb">✓ אתם על הלוח של הכיתה</p>` : ""; return; }
+      if ($("#wf")) return; e.innerHTML = `<form class="wf" id="wf"><label for="we">${S.lost ? "הלוח הזה נסגר. יש מילה חדשה?" : "יש מילת קוד על הלוח בכיתה?"}</label><input class="field" id="we" maxlength="16" autocomplete="off" placeholder="מילת הקוד"><button class="btn sm">שולחים ללוח</button></form>`;
+      $("#wf").onsubmit = async ev => { ev.preventDefault(); const w = $("#we"), b = $("#wf .btn"), v = w.value.trim(); if (!v || b.disabled) return w.focus(); b.disabled = true; b.textContent = "בודקים..."; const k = await find(v); if (!$("#wf")) return; if (k > 0) { S.word = plain(v); S.lost = S.sent = S.sentR = 0; save(); sfx.good(); confetti(); e.innerHTML = ""; return report(); }
+        b.disabled = false; b.textContent = "שולחים ללוח"; sfx.bad(); $("#wf label").textContent = k ? "אין חיבור כרגע. נסו שוב" : `אין לוח עם המילה "${v}"`; w.classList.remove("nope"); void w.offsetWidth; w.classList.add("nope"); w.select(); }; };
+    drawCode(); $("#pen").onclick = () => { if (S.pledge) return go("arcade"); sfx.bad(); const e = $("#pl1"); e.classList.remove("nope"); void e.offsetWidth; e.classList.add("nope"); $(".sign").textContent = "קודם חותמים על האמנה, ואז המשחקים נפתחים."; };
     /* the pledge opens in its own tab, and the games are open when the player comes back */
     $("#pl1").onclick = () => { if (S.pledge) return; S.pledge = 1; save(); const back = () => { if (document.hidden) return; document.removeEventListener("visibilitychange", back); clearTimeout(t); if (S.view !== "end" || !S.pledge) return; S.party = 1; swap("end"); $("#pen").classList.add("open1"); sfx.cheer(); flash(); confetti(); banner("המגרש נפתח!", "תודה שאתם שומרים שאף אחד לא יישאר לבד"); }; const t = setTimeout(back, 2500); document.addEventListener("visibilitychange", back); }; $("#again").onclick = () => { const n = S.run + 1; S = fresh(); S.run = n; go("start"); };
     if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1; report(); sync();
   },
 
   /* the teacher's board: opens only from the teacher's link */
-  podium() {
-    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, arm = "", armT = 0, boss = bossKey(), man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
-    const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort(ahead); };
-    const cheer = k => { sfx.cheer(); confetti(); shout(["גביע זהב!","גביע כסף!","גביע ארד!"][k]); for (let i = 0; i < 4; i++) later(firework, 300 + i * 350); };
-    const keep = () => { try { localStorage.setItem(BK, JSON.stringify(B)); } catch (e) {} };
-    const name = x => esc(x.n), del = x => boss ? `<button type="button" class="rmv${arm === x.id ? " sure" : ""}" data-x="${esc(x.id)}" aria-label="${arm === x.id ? "בטוחים? לחצו שוב למחיקת" : "מחיקת"} ${esc(x.n)}">${arm === x.id ? "למחוק?" : "✕ מחיקה"}</button>` : "";
-    const draw = () => { merge(); const vals = ["#bn","#bm","#bs","#bp"].map(q => $(q) ? $(q).value : ""), foc = document.activeElement && document.activeElement.id;
-      main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-      <div class="podium"><h1>אלופי הבריחה</h1><div class="stand ${boss ? "adm" : ""}">${[1, 0, 2].map(i => { const x = L[i]; return `<div class="p${i + 1} ${x ? "full" : ""}"><div class="cup" ${x ? "" : `style="opacity:.28"`}>${CUP(CUPS[i])}</div><div class="block"><span class="pl">${PLACES[i]}</span><span class="nm">${x ? name(x) : "?"}</span><span class="tm">${x ? num(mark(x)) : 0}</span>${x ? `<span class="sc"><bdi>${fmt(x.t)}</bdi>${scoreOf(x) !== null ? `${STAR}${num(scoreOf(x))}` : ""}</span>${del(x)}` : ""}</div></div>`; }).join("")}</div>
-      <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. ${name(x)} <b>${num(mark(x))}</b> <small>(<bdi>${fmt(x.t)}</bdi>)</small>${del(x)}</span>`).join("")}</div>
-      ${boss ? `<form class="entry" id="en">${man ? `<input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><input class="field num" id="bp" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="ניקוד" aria-label="ניקוד"><button class="btn sm">מוסיפים ללוח</button>` : `<button type="button" class="btn sm blue" id="mn">הוספה ידנית</button>`}${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>` : ""}${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח..."}</p>` : ""}</div>`;
-      ["#bn","#bm","#bs","#bp"].forEach((q, i) => { if (!$(q)) return; $(q).value = vals[i]; if (foc === q.slice(1)) $(q).focus(); });
-      const wipe = async what => { if (RESULTS && !await erase(what) && $("#ln")) $("#ln").textContent = "אין חיבור: המחיקה חלה רק במחשב הזה"; };
-      $$("[data-x]").forEach(b => b.onclick = () => { clearTimeout(armT); if (arm !== b.dataset.x) { arm = b.dataset.x; armT = setTimeout(() => { arm = ""; if ($("#en")) draw(); }, 4000); return draw(); } arm = ""; if (R.some(x => x.id === b.dataset.x)) wipe(b.dataset.x); B.hide.push(b.dataset.x); B.l = B.l.filter(x => x.id !== b.dataset.x); keep(); draw(); });
-      if ($("#mn")) $("#mn").onclick = () => { man = 1; draw(); $("#bn").focus(); };
-      if (boss) $("#en").onsubmit = e => { e.preventDefault(); if (!man) return; const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", v = $("#bp").value.trim(), t = (+m * 60 + +c) * 1000;
-        const bad = !n ? "#bn" : !/^\d+$/.test(m) ? "#bm" : !/^\d+$/.test(c) || +c > 59 || !t ? "#bs" : !/^\d+$/.test(v) ? "#bp" : ""; if (bad) { sfx.bad(); const f = $(bad); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); return f.focus(); }
-        const x = {n, t, r: +v * 100 + 1, a: Date.now(), id: "m" + Date.now()}; B.l.push(x); keep(); ["#bn","#bm","#bs","#bp"].forEach(q => $(q).value = ""); draw(); if (known) known.add(x.id); const k = L.findIndex(y => y.id === x.id); if (k >= 0 && k < 3) cheer(k); else sfx.good(); $("#bn").focus(); };
-      if (boss && L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; wipe("*"); B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
-    const poll = async () => { try { R = await talk(); const was = link; link = 1; const before = L.map(x => x.id + x.r).join(), lead = L[0] && L[0].id; merge(); if (before !== L.map(x => x.id + x.r).join() || !was) draw(); const k = known ? L.findIndex(x => !known.has(x.id)) : -1; known = new Set([...(known || []), ...L.map(x => x.id)]); if (k >= 0 && k < 3) cheer(k); else if (lead && L[0] && L[0].id !== lead && L.some(x => x.id === lead)) { sfx.cheer(); confetti(); shout("מוביל חדש!"); } } catch (e) { if (link && $("#ln")) $("#ln").textContent = "אין חיבור כרגע, מנסה שוב"; link = 0; }
-      if (location.hash === "#board") later(poll, 5000); };
-    if (RESULTS) poll();
-    draw();
-  }
+  podium() { board(); }
 };
+
+/* ---------- the board on the classroom screen ----------
+   --u is one hundredth of a 16:9 screen, so everything keeps its size and place on any projector.
+   Nothing here is rebuilt when a result comes in: players keep their element, and it moves to its new place */
+function board() {
+  let L = [], V = [], word = "", link = 0, sure = "", sureT = 0, busy = 0, last = 0, first = true, showing = false, manage = false, page = 0, waveT = 0, total = 0, crowned = 0;
+  const alive = () => location.hash === "#board" && $("#bd"), here = f => (...a) => { if (alive()) return f(...a); };
+  const PER = 6, pods = new Map(), rows = new Map(), beast = new Map(), root = document.createElement("div");
+
+  main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>`;
+  root.id = "bd"; root.className = "bd none";
+  root.innerHTML = `<div class="shade"></div><div class="shots" aria-hidden="true">${Array.from({length: 16}, (_, i) => `<i style="left:${(i * 37 + 5) % 97}%;top:${28 + (i * 23) % 26}%;animation-delay:-${(i * 1.37) % 6}s"></i>`).join("")}</div>
+    <header><h1>אלופי הבריחה</h1></header>
+    <ol class="steps3" aria-label="איך נכנסים למשחק"><li><i>1</i><p><span>נכנסים לכתובת</span><b class="addr" dir="ltr">${location.protocol === "https:" && !window.DEMO ? esc(location.host + location.pathname.replace(/\/(index\.html)?$/, "")) : "elyakimoo.github.io/safe-surf-game/team"}</b></p></li><li><i>2</i><p><span>כותבים</span><b>שם</b></p></li><li id="cd"><i>3</i><p><span>כותבים את<br>מילת הקוד</span></p><b class="cw"></b></li></ol>
+    <section class="arena"><div class="bhalo"><i></i></div>${[2, 1, 3].map(k => `<div class="ped r${k}"><i>${k}</i></div>`).join("")}</section>
+    <section class="led" aria-label="שאר המשתתפים"><div class="rows" id="rw"></div><div class="bdots" id="dt"></div></section>
+    <footer><div class="goal"><span>ביחד צברתם</span><b id="tt">0</b><div class="blane"><u id="ln2"></u><em id="gb"><svg viewBox="-23 -23 46 46" aria-hidden="true">${BALLG}</svg></em></div><span class="bnext">היעד: <b id="gn"></b></span></div>
+      <div class="tools"><button type="button" id="mg">ניהול</button><button type="button" id="sd2"></button><button type="button" id="fs">מסך מלא</button></div></footer>
+    <form class="desk" id="en"><input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם" aria-label="שם"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><input class="field num" id="bp" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="ניקוד" aria-label="ניקוד"><button class="btn sm">מוסיפים ללוח</button><i></i><button type="button" class="btn sm redb" id="cl"></button><button type="button" class="btn sm green" id="nw"></button></form>
+    <div class="intro"><p>מי נכנס ראשון ללוח?</p><div class="letters" id="lt"></div><p class="how">זאת <b>מילת הקוד</b> של הלוח שלנו</p><div class="crew">${["owl","frog","fox","hog","bear","rabbit"].map((n, i) => `<div class="jump" style="animation-delay:-${i * .23}s">${figure(n, true)}</div>`).join("")}</div></div>
+    <p class="note2" id="ln" role="status" hidden></p>`;
+  main.append(root);
+  const arena = $(".arena"), led = $("#rw");
+  stops.push(() => { root.remove(); clearTimeout(sureT); clearTimeout(waveT); });
+
+  /* ---- small helpers ---- */
+  const say = t => { const e = $("#ln"); if (e) { e.textContent = t || ""; e.hidden = !t; } };
+  /* every player gets one of the six friends, as different as possible from the others */
+  const who = id => { if (!beast.has(id)) { const n = ALL6.map(a => [...beast.values()].filter(x => x === a).length), least = Math.min(...n); beast.set(id, pick(ALL6.filter((a, i) => n[i] === least))); } return beast.get(id); };
+  const roll = (e, to, ms = 1100) => { const from = e.val || 0; e.val = to; if (from === to || calm) { e.textContent = num(to); return; } const t0 = performance.now(), my = e.run = {}; const f = now => { if (e.run !== my) return; const k = Math.min(1, (now - t0) / ms); e.textContent = num(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const size = (n, big, wide) => `calc(var(--u)*${Math.min(big, wide / Math.max(4, n.length) / .6).toFixed(2)})`;
+  const cross = x => `<button type="button" class="rmv" data-x="${esc(x.id)}"></button>`;
+  const goals = [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1e6], goalOf = n => { const g = goals.find(g => g > n); if (g) return g; let k = 1e6; while (k <= n) k *= 2; return k; };
+  const under = n => [0, ...goals].filter(g => g <= n).pop();
+
+  /* ---- drawing: V is what the class sees now ---- */
+  function render() {
+    total = V.reduce((s, x) => s + mark(x), 0); root.classList.toggle("none", !V.length); root.classList.toggle("solo", V.length < 4); root.classList.toggle("manage", manage);
+    const seen = new Set();
+    V.slice(0, 3).forEach((x, i) => { seen.add(x.id); let p = pods.get(x.id), n = who(x.id);
+      if (!p) { p = document.createElement("div"); p.innerHTML = `<div class="bup"><div class="cupx"></div><div class="body">${figure(n, true)}</div></div><div class="plate"><b class="nm"></b><b class="sc"></b><span class="tm2"></span>${cross(x)}</div>`; p.className = `pod r${i + 1} come`; arena.append(p); pods.set(x.id, p); setTimeout(() => p.classList.remove("come"), 900); }
+      if (p.k !== i) { p.k = i; p.className = p.className.replace(/r\d/, "r" + (i + 1)); $$i(p, ".cupx").innerHTML = CUP(CUPS[i]); }
+      const nm = $$i(p, ".nm"); nm.textContent = x.n; nm.style.fontSize = size(x.n, i ? 2.7 : 3.2, i ? 18.5 : 21); bump(p, x, $$i(p, ".sc")); $$i(p, ".tm2").textContent = fmt(x.t); });
+    pods.forEach((p, id) => { if (!seen.has(id)) { pods.delete(id); p.classList.add("bye"); setTimeout(() => p.remove(), 450); } });
+    const rest = V.slice(3), pages = Math.max(1, Math.ceil(rest.length / PER)); if (page >= pages) page = 0; const live = new Set();
+    rest.forEach((x, i) => { live.add(x.id); let r = rows.get(x.id), n = who(x.id);
+      if (!r) { r = document.createElement("div"); r.className = "row2 come"; r.style.setProperty("--c", SKIN[n]); r.innerHTML = `<i class="bno"></i><span class="hd">${head(n)}</span><b class="nm"></b><b class="sc"></b>${cross(x)}`; led.append(r); rows.set(x.id, r); setTimeout(() => r.classList.remove("come"), 700); }
+      const off = manage ? 0 : (i / PER | 0) - page; r.classList.toggle("boff", !!off); r.style.setProperty("--y", manage ? i : i % PER); $$i(r, ".bno").textContent = i + 4; const nm = $$i(r, ".nm"); nm.textContent = x.n; nm.style.fontSize = size(x.n, 2.2, 13.2); bump(r, x, $$i(r, ".sc")); });
+    rows.forEach((r, id) => { if (!live.has(id)) { rows.delete(id); r.classList.add("bye"); setTimeout(() => r.remove(), 450); } });
+    $$("#bd .ped").forEach(e => e.classList.toggle("bon", !!V[+e.className.match(/r(\d)/)[1] - 1])); led.style.setProperty("--n", manage ? rest.length : PER); $("#dt").innerHTML = !manage && pages > 1 ? Array.from({length: pages}, (_, i) => `<i class="${i === page ? "bon" : ""}"></i>`).join("") : "";
+    $("#cd .cw").textContent = word || "..."; $("#cd .cw").style.fontSize = size(word || "...", 3.8, 12.6); if (root.dataset.w !== word) { root.dataset.w = word; $("#lt").innerHTML = [...(word || "...")].map((c, i) => `<b style="animation-delay:-${i * .16}s">${esc(c)}</b>`).join(""); }
+    roll($("#tt"), total); const g = goalOf(total), u = under(total), k = Math.max(0, Math.min(1, (total - u) / (g - u))); $("#gn").textContent = num(g); $("#ln2").style.width = k * 100 + "%"; $("#gb").style.setProperty("--k", k); marks(); }
+  const $$i = (e, q) => e.querySelector(q);
+  /* the number runs up, and what was added flies over it */
+  function bump(e, x, sc) { const m = mark(x), old = sc.val; roll(sc, m); if (old && m > old && !first) { e.classList.remove("hitx"); void e.offsetWidth; e.classList.add("hitx"); setTimeout(() => { if (!e.isConnected || e.classList.contains("boff")) return; const [a, b] = mid(sc); put("plus gainx", "+" + num(m - old), 1700, `left:${a}px;top:${b}px`); burst(a, b, 26); sfx.star(); }, 120); } }
+  /* the teacher's buttons. Anything that cannot be undone takes two presses */
+  function marks() { $$("#bd .rmv").forEach(b => { const s = sure === b.dataset.x; b.className = "rmv" + (s ? " sure" : ""); b.textContent = s ? "למחוק?" : "✕ מחיקה"; b.setAttribute("aria-label", s ? "בטוחים? לחצו שוב למחיקה" : "מחיקה מהלוח"); });
+    $("#cl").textContent = sure === "*" ? "בטוחים? לחצו שוב" : "מנקים הכול"; $("#cl").hidden = !V.length; $("#nw").textContent = sure === "new" ? "הלוח הזה יימחק. לחצו שוב" : "לוח חדש, מילה חדשה"; $("#mg").textContent = manage ? "סיום ניהול" : "ניהול"; const on = snd && ac && ac.state === "running"; $("#sd2").textContent = on ? "השתקה" : "הפעלת צליל"; $("#sd2").classList.toggle("ask", !on); }
+  const twice = (id, f) => { clearTimeout(sureT); if (sure === id) { sure = ""; marks(); return f(); } sure = id; sureT = setTimeout(here(() => { sure = ""; marks(); }), 4000); marks(); };
+
+  /* ---- the show ---- */
+  const scene = (cls, html, ms) => { const e = document.createElement("div"); e.className = "moment " + cls; e.setAttribute("aria-hidden", "true"); e.innerHTML = html; root.append(e); setTimeout(() => e.classList.add("bout"), ms - 420); return nap(ms).then(() => e.remove()); };
+  /* a new leader stops the whole stadium */
+  async function leader(x, again) { for (let i = 0; i < 11; i++) later(() => noise(.09, 240, .16 + i * .018), i * 85); sfx.whoosh();
+    later(() => { sfx.slam(); sfx.cheer(); flash(); confetti(); for (let i = 0; i < 9; i++) later(() => { firework(); if (i % 2) sfx.boom(); }, 200 + i * 330); }, 1000); later(() => { const e = $(".lead .sc"); if (e) roll(e, mark(x), 1500); }, 1250);
+    later(here(() => { V = L; render(); }), 1500);
+    await scene("lead", `<div class="brays"></div><p class="t1">${again ? "מקום ראשון חדש!" : "המקום הראשון!"}</p><div class="hero2"><div class="cupx">${CUP(CUPS[0])}</div><div class="body">${figure(who(x.id), true)}</div></div><b class="nm" style="font-size:${size(x.n, 11, 76)}">${esc(x.n)}</b><b class="sc">0</b>`, 5400); }
+  const join = (x, k, quick) => { sfx.whoosh(); later(() => { k < 3 ? sfx.cheer() : sfx.good(); if (k < 3) confetti(); firework(); }, 300);
+    return scene("join" + (k < 3 ? " medal" : ""), `<div class="strip"><div class="body">${figure(who(x.id), true)}</div><div class="tx"><b class="nm" style="font-size:${size(x.n, 7, 44)}">${esc(x.n)}</b><span>${k < 3 ? `${PLACES[k]}!` : `על הלוח! מקום ${k + 1}`}</span></div>${k < 3 ? `<div class="cupx">${CUP(CUPS[k])}</div>` : `<b class="sc">${num(mark(x))}</b>`}</div>`, quick ? 1700 : 2700); };
+  const many = xs => { sfx.whoosh(); later(() => { sfx.cheer(); confetti(); firework(); }, 300); return scene("join medal", `<div class="strip"><div class="tx"><b class="nm">${xs.length} חדשים על הלוח!</b><span class="hds">${xs.slice(0, 8).map(x => head(who(x.id))).join("")}</span></div></div>`, 3000); };
+  const party = g => { sfx.cheer(); confetti(); for (let i = 0; i < 6; i++) later(firework, 200 + i * 260); return scene("goalx", `<div class="crew">${ALL6.map((n, i) => `<div class="jump" style="animation-delay:-${i * .13}s">${figure(n, true)}</div>`).join("")}</div><p class="t1">ביחד עברתם ${num(g)}!</p><p class="t2">כל נקודה של כל אחד נחשבת</p>`, 3900); };
+
+  /* compares what is on the screen with the new results, and plays what happened, one thing at a time */
+  async function show() { if (showing || !alive()) return; showing = true;
+    try { while (alive() && (first || L !== V)) { const next = L, before = new Map(V.map((x, i) => [x.id, i])), old = V.reduce((s, x) => s + mark(x), 0), fresh1 = next.filter(x => !before.has(x.id)), lead = next[0];
+      if (first) { V = next; render(); first = false; continue; }
+      const crown = lead && (!V.length || V[0].id !== lead.id) && mark(lead) > (V[0] && next.some(x => x.id === V[0].id) ? mark(next.find(x => x.id === V[0].id)) - 1 : -1) && (!before.has(lead.id) || next.some(x => x.id === V[0].id)); page = 0;
+      if (crown) { if (Date.now() - crowned < 25000) await join(lead, 0); else await leader(lead, V.length > 0); crowned = Date.now(); } if (!alive()) return; if (V !== next) { V = next; render(); }
+      const come = fresh1.filter(x => x !== lead || !crown); if (come.length > 3) await many(come); else for (const x of come) { await join(x, next.indexOf(x), come.length > 1); if (!alive()) return; }
+      const g = under(total); if (g > under(old) && g > 0) await party(g); if (next.length === L.length && next === L) break; } } finally { showing = false; } }
+  /* when nothing happens: the pages of the list change, and a wave goes through the podium */
+  const idle = () => { waveT = setTimeout(here(() => { if (!showing && !manage) { const n = Math.ceil(Math.max(0, V.length - 3) / PER); if (n > 1) { page = (page + 1) % n; render(); } else if (V.length) { ["2", "1", "3"].forEach((k, i) => later(() => { const p = $(`.pod.r${k} .body`); if (p) p.animate([{transform: "none"}, {transform: "translateY(-22%) rotate(-6deg)"}, {transform: "none"}], {duration: 620, easing: "ease-out"}); }, i * 190)); if (Math.random() < .5) firework(); } } idle(); }), 7000); };
+
+  /* ---- talking to the results script ---- */
+  const take = a => { const l = a.list.sort(ahead); word = a.word; if (l.length !== L.length || l.some((x, i) => x.id !== L[i].id || x.r !== L[i].r)) L = l; link = 1; say(""); };
+  /* an answer to an older question never covers a newer one */
+  const act = async (body, quiet) => { const n = ++last; busy++; try { for (let i = 0; i < 4; i++) { try { const a = await talk({key: await boardKey(), ...body}); if (a.ok && n === last) take(a); return a; } catch (e) { await nap(1000 * (i + 1)); } } if (!quiet) say("אין חיבור. נסו שוב בעוד רגע"); return null; } finally { busy--; } };
+  const open = (again, w) => act({do: "open", fresh: again, words: [...(w ? [w] : []), ...shuffle(WORDS)]});
+  const settle = here(() => { if (first) return show(); render(); show(); });
+  const drop = id => { L = id === "*" ? [] : L.filter(x => x.id !== id); V = V.filter(x => id !== "*" && x.id !== id); if (V.length === L.length) V = L; render(); act({do: "del", id}).then(settle); };
+  const poll = async () => { const n = last, w = word, keep = [...L];
+    try { if (!busy) { const a = await talk({do: "view", key: await boardKey()}); if (n === last && !busy) { if (a.ok) take(a); else { if (!await open(0, w)) throw Error(); if (w) for (const x of keep) await act({do: "add", ...x}, 1); } settle(); } } }
+    catch (e) { if (alive()) say(link ? "אין חיבור כרגע, מנסה שוב" : "אין חיבור ללוח, מנסה שוב"); }
+    if (location.hash === "#board") later(poll, 4500 + Math.random() * 1000); };
+
+  root.addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (b) twice(b.dataset.x, () => drop(b.dataset.x)); audio(); setTimeout(here(marks), 150); });
+  $("#mg").onclick = () => { manage = !manage; sure = ""; page = 0; render(); };
+  $("#sd2").onclick = () => { const on = snd && ac && ac.state === "running"; snd = !on; if (snd) sfx.cheer(); };
+  $("#fs").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); };
+  $("#cl").onclick = () => twice("*", () => drop("*"));
+  $("#nw").onclick = () => twice("new", async () => { say("פותחים לוח..."); if (!await open(1)) return; if (!alive()) return; V = L = []; manage = false; render(); sfx.good(); confetti(); });
+  $("#en").onsubmit = e => { e.preventDefault(); const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", v = $("#bp").value.trim(), t = (+m * 60 + +c) * 1000;
+    const bad = !n ? "#bn" : !/^\d+$/.test(m) ? "#bm" : !/^\d+$/.test(c) || +c > 59 || !t ? "#bs" : !/^\d+$/.test(v) ? "#bp" : ""; if (bad) { sfx.bad(); const f = $(bad); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); return f.focus(); }
+    const x = {n, t, r: +v * 100 + 1, a: Date.now(), id: "m" + Date.now()}; L = [...L, x].sort(ahead); act({do: "add", ...x}).then(settle); ["#bn","#bm","#bs","#bp"].forEach(q => $(q).value = ""); $("#bn").focus(); show(); };
+  render(); poll(); idle();
+}
 
 /* ---------- the playground: opens after the pledge button, and has no end ---------- */
 const MULTC = ["#ffffff","#ffffff","#c6ff3d","#ffd23f","#ffb01f","#ff7a1a","#ff5a4f","#ff6fb1","#c58bff","#7fd4ff","#ffffff"];
@@ -1115,13 +1250,11 @@ function gain(n, at, m = 1) { const old = points(), l0 = rankOf(S.ap); S.score =
 function drawRank() { const e = $("#rank"); if (!e) return; const l = rankOf(S.ap), a = need(l), b = need(l + 1); e.innerHTML = `<span>דרגה ${l + 1}</span><b>${rankName(l)}</b><i><u style="width:${(S.ap - a) / (b - a) * 100}%"></u></i><small>עוד ${num(b - S.ap)}</small>`; }
 
 /* the board hears about new points at the end of a round, and at most every half a minute */
-let lastSync = 0, syncing = false;
-async function sync(force) { if (!RESULTS || !S.time) return; if (!S.sent) return report(); const me = S, r = points() * 100 + Math.min(S.run, 99); if (syncing || r <= (me.sentR || 0) || !force && Date.now() - lastSync < 28000 + Math.random() * 6000) return; syncing = true; lastSync = Date.now();
-  try { const mine = l => l.find(x => x.id === me.id), one = mine(await talk({id: me.id, n: me.name, t: me.time, r}));
-    /* an older results script keeps only the first result of each player, so it gets a few extra rows instead */
-    if (!one || one.r >= r) me.sentR = r;
-    else if ((me.extra || 0) < 6 && Date.now() - (me.extraAt || 0) > 100000) { me.extra = (me.extra || 0) + 1; me.extraAt = Date.now(); await talk({id: me.id + "~" + me.extra, n: me.name, t: me.time, r}); me.sentR = r; }
-    if (S === me) save(); } catch (e) {} syncing = false; }
+let lastSync = 0, syncing = false, syncT = 0, slow = 0;
+async function sync() { if (!RESULTS || !S.time || !S.word || S.lost) return; if (!S.sent) return report(); const me = S, v = points() * 100 + Math.min(S.run, 99); if (v <= (me.sentR || 0)) return;
+  /* at most once in about 45 seconds for each player, and less when the answers are slow, so several classes can play together. What waited is sent at the end of the wait */
+  const wait = lastSync + 40000 + slow * 10 + Math.random() * 10000 - Date.now(); if (syncing || lastSync && wait > 0) { if (!syncT) syncT = setTimeout(() => { syncT = 0; sync(); }, Math.max(wait, 3000)); return; }
+  syncing = true; lastSync = Date.now(); try { const a = await talk({do: "add", word: me.word, id: me.id, n: me.name, t: me.time, r: v}); slow = Date.now() - lastSync; if (a.ok) me.sentR = v; else me.lost = 1; if (S === me) save(); } catch (e) {} syncing = false; }
 
 const KIND = ["בואו לשחק!","אתם איתנו","כל הכבוד!","שמרתי לך מקום","רוצה לשבת לידי?","סליחה","תודה על העזרה","איזה כיף שבאת","יחד ננצח","אני מקשיב לך","טוב שיש אותך","בוא, אלמד אותך","מה שלומך?","תורך עכשיו!"];
 const MEAN = ["לך מפה!","אתה לא בקבוצה","לא משחקים איתה","אין לך מקום","אל תדברו איתו","בלי קיפוד!","לא הזמנו אותך","חחח, איזה מוזר","תמצא חברים אחרים","מי בכלל ביקש ממך"];
@@ -1243,7 +1376,7 @@ VIEW.play = () => { const id = ARC[S.game] ? S.game : "pen", g = ARC[id], skip =
   sg.innerHTML = `<div class="overc"><div class="panel"><span class="ic">${g.icon()}</span><h2>${g.name}</h2><p>${g.how}</p><button class="btn big" id="st1">מתחילים!</button></div></div>`; $("#st1").onclick = () => { sfx.good(); begin(); }; $("#st1").focus({preventScroll: true}); };
 
 addEventListener("pagehide", save);
-const home = () => { const key = /^#board-(\w+)$/.exec(location.hash); if (key) return unlock(key[1]); if (location.hash === "#board" && !bossKey()) history.replaceState(null, "", location.pathname + location.search); stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
+const home = () => { if (location.hash === "#teacher") return teach(); const key = /^#board-(\w+)$/.exec(location.hash); if (key) return unlock(key[1]); if (location.hash === "#board" && !bossKey()) history.replaceState(null, "", location.pathname + location.search); stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
 addEventListener("hashchange", home); home(); setTimeout(gauge, 1500);
 </script>
 </body>
