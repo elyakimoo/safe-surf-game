@@ -482,6 +482,17 @@ button.card:hover .ic{animation:hit .5s}
 .hand.see{opacity:1}.hand.dn{transform:translateY(-2px) rotate(-14deg) scale(.86)}
 .demot{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:14px;font-weight:700;font-size:18px;line-height:1;padding:5px 12px;white-space:nowrap}
 #lou{fill:#ffb02e;opacity:.38}#lou.l-go{fill:#7dff5a;opacity:.55}#lou.l-over{fill:#ff3d4f;opacity:.5}
+/* time to read */
+.clock.still{color:var(--sun);gap:9px}.clock.still::before{content:"";width:13px;height:17px;border:solid var(--sun);border-width:0 5px}
+.readl{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:980px;text-align:center}
+.lett{position:relative;width:100%;background:linear-gradient(#fffdf2,#f5e8c2);color:#1c2b4a;border:5px solid var(--ink);border-radius:20px;box-shadow:0 14px 34px rgba(0,0,0,.5);padding:18px 170px 18px 34px;text-align:start;display:flex;flex-direction:column;gap:12px}
+.lett p{font-size:27px;font-weight:600;line-height:1.3;animation:lin .5s both}@keyframes lin{from{opacity:0;transform:translateY(12px)}}
+.lett mark{background:#ffd23f;color:#04101f;border-radius:7px;padding:0 6px}
+.lface{position:absolute;right:22px;top:50%;width:128px;transform:translateY(-50%)}.lface svg{width:100%;display:block;overflow:visible}
+.calmc{font-size:20px;font-weight:600;color:var(--sun)}
+.readl .btn{min-height:70px}.readl .btn[hidden]{display:inline-block!important;visibility:hidden}
+@media (max-width:820px){.lett{padding:104px 18px 16px}.lett p{font-size:22px}.lface{top:10px;right:50%;width:84px;transform:translateX(50%)}}
+@media (max-height:700px) and (min-width:821px){.lett{gap:8px;padding-block:12px}.lett p{font-size:25px}.readl{gap:8px}.readl .btn{min-height:0}}
 /* effects */
 .shout{position:fixed;left:0;right:0;top:36%;z-index:58;pointer-events:none;text-align:center;font-family:var(--head);font-weight:900;font-size:clamp(54px,11vw,150px);line-height:1;color:var(--lime);text-shadow:0 8px 0 var(--ink),6px 0 0 var(--ink),-6px 0 0 var(--ink),0 -6px 0 var(--ink),4px 6px 0 var(--ink),-4px 6px 0 var(--ink);animation:shout 1.15s forwards}
 @keyframes shout{0%{transform:scale(.1) rotate(-12deg)}18%{transform:scale(1.2) rotate(-4deg)}28%,78%{transform:scale(1) rotate(-4deg);opacity:1}to{transform:scale(1.5) rotate(-4deg);opacity:0}}
@@ -619,8 +630,10 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const fmt = ms => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
-const elapsed = () => S.time || (S.t0 ? Math.max(0, Date.now() - S.t0) : 0);
-const showClock = () => { const c = $("#clock"); if (c) c.textContent = fmt(elapsed()); };
+const elapsed = () => S.time || (S.t0 ? Math.max(0, (S.hold || Date.now()) - S.t0) : 0);
+const waitClock = () => { if (S.t0 && !S.time && !S.hold) { S.hold = Date.now(); save(); showClock(); } };
+const runClock = () => { if (S.hold) { S.t0 += Date.now() - S.hold; S.hold = 0; save(); showClock(); } };
+const showClock = () => { const c = $("#clock"); if (c) { c.textContent = fmt(elapsed()); c.classList.toggle("still", !!S.hold && !S.time); } };
 setInterval(showClock, 500);
 /* the teacher's link carries a key, and only its SHA-256 is kept here. The key leaves the address bar at once, so it is not projected, and the permission lasts for that tab */
 const TEACHER = "acedb916262f6356b3e2b2036f3d49280832ac44a5eaf703157dc9d527b3fae6", BOSS = "locker-room-teacher";
@@ -729,7 +742,7 @@ function frame() {
 let hintFn = () => {}, stops = [], moving = false;
 const later = (f, ms) => { const t = setTimeout(f, ms); stops.push(() => clearTimeout(t)); };
 function swap(v) { stops.forEach(f => f()); stops = [];
-  save(); S.view = v; hintFn = () => {}; VIEW[v](); brief(v); frame(); save(); scrollTo(0, 0); }
+  runClock(); save(); S.view = v; hintFn = () => {}; VIEW[v](); brief(v); frame(); save(); scrollTo(0, 0); }
 function go(v) { if (moving) return; stops.forEach(f => f()); stops = [];
   if (calm) return swap(v); moving = true; sfx.whoosh(); const w = $("#wipe"); w.style.visibility = "visible";
   const bars = $$("#wipe i"), K = x => `translateX(${x}%) skewX(-14deg)`;
@@ -745,7 +758,7 @@ $("#sound").onclick = e => { snd = !snd; e.currentTarget.setAttribute("aria-pres
 const CRATE = `<svg viewBox="0 0 240 220" aria-hidden="true"><ellipse cx="120" cy="208" rx="105" ry="12" fill="#000" opacity=".4"/><g ${G}><path d="M26 92H214V196Q214 204 206 204H34Q26 204 26 196Z" fill="url(#gLock)"/><path d="M16 60Q16 26 50 22H190Q224 26 224 60V96H16Z" fill="url(#gJer)"/><path d="M52 24V204M188 24V204" stroke="url(#gGold)" stroke-width="18"/><path d="M43 24V204M61 24V204M179 24V204M197 24V204"/><path d="M16 96H224" stroke-width="6"/><rect x="92" y="72" width="56" height="58" rx="12" fill="url(#gGold)"/><circle cx="120" cy="96" r="9" fill="${O}"/><path d="M120 98V114" stroke-width="8"/></g><path d="M34 52Q36 36 52 34H100" stroke="#fff" stroke-width="7" fill="none" opacity=".6" stroke-linecap="round"/></svg>`;
 function prize(id, text) {
   stops.forEach(f => f()); stops = [];
-  S.done[id] = 1; hintFn = () => {}; save(); const i = SHIRT.findIndex(s => s[2] === id);
+  waitClock(); S.done[id] = 1; hintFn = () => {}; save(); const i = SHIRT.findIndex(s => s[2] === id);
   main.innerHTML = `<div class="rays"></div><div class="prize"><h2>פתרתם! פתחו את התיבה</h2><button class="crate" id="crate" aria-label="פותחים את התיבה" style="margin-top:20px">${CRATE}</button></div>`;
   $("#hint").hidden = $("#back").hidden = true; confetti(); sfx.cheer(); $("#crate").focus({preventScroll: true});
   $("#crate").onclick = () => { const [x, y] = mid($("#crate")); sfx.boom(); flash(); shake(); burst(x, y, 110, {v: 15, d: .011, s: 13}); ring(x, y, "#ffd23f", 340);
@@ -853,8 +866,8 @@ const BRIEF = {
 function brief(id) { if (!BRIEF[id] || S.seen[id]) return; const [n, m, t, a, b] = BRIEF[id];
   const e = document.createElement("div"); e.className = "brief"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", t);
   e.innerHTML = `<div class="panel"><div class="who bob">${head(n, m)}</div><div><h2>${t}</h2><div id="br"><p>${a}</p><p class="do">${b}</p></div><div class="row"><button class="btn" id="go">הבנתי, מתחילים</button></div></div></div>`;
-  main.append(e); setTimeout(() => { const g = $("#go"); if (g) g.focus({preventScroll: true}); }, 420);
-  $("#go").onclick = () => { S.seen[id] = 1; save(); sfx.good(); e.remove(); }; }
+  waitClock(); main.append(e); setTimeout(() => { const g = $("#go"); if (g) g.focus({preventScroll: true}); }, 420);
+  $("#go").onclick = () => { S.seen[id] = 1; runClock(); save(); sfx.good(); e.remove(); }; }
 
 const VIEW = {
   start() {
@@ -916,7 +929,9 @@ const VIEW = {
       if (v !== k) { miss++; sfx.bad(); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); if (miss > 1) pap(k).classList.add("shine"); return say(`זה ${DAY[v]}. עכשיו מחפשים את ${DAY[k]}.`, "no"); }
       busy = true; miss = 0; const a = b.getBoundingClientRect(), z = slot(v).getBoundingClientRect(); sfx.pick(); b.classList.remove("shine"); b.style.zIndex = 5;
       const land = () => { b.style.visibility = "hidden"; const li = slot(v); li.className = "full won2"; li.innerHTML = show(STRIPS[v]); sfx.step(v * 2); const m = mid(li); burst(m[0], m[1], 24); k++; busy = false;
-        if (k < 5) return ask(); sfx.good(); say("זה המכתב של קיפוד. קראו אותו!", "ok"); right($("#sh"), 60); later(() => prize("letter", "עכשיו אתם יודעים למה קיפוד לא בא. הוא לא איחר. הוא הרגיש שאין לו מקום בקבוצה. חפשו בחדר מה עוד קרה."), 2600); };
+        if (k < 5) return ask(); sfx.good(); right($("#sh"), 60); waitClock(); later(read, 900); };
+    const read = () => { $("#hint").hidden = $("#back").hidden = true; main.innerHTML = `<div class="readl"><h2>המכתב של קיפוד</h2><div class="lett"><div class="lface">${head("hog", "sad")}</div>${STRIPS.map((t, v) => `<p style="animation-delay:${v * .45}s">${show(t)}</p>`).join("")}</div><p class="calmc">השעון עצר. קראו בנחת.</p><button class="btn big" id="rd" hidden>קראתי, ממשיכים</button></div>`;
+      later(() => { const b = $("#rd"); b.hidden = false; b.focus({preventScroll: true}); }, 3500); $("#rd").onclick = () => { sfx.click(); prize("letter", "עכשיו אתם יודעים למה קיפוד לא בא. הוא לא איחר. הוא הרגיש שאין לו מקום בקבוצה. חפשו בחדר מה עוד קרה."); }; };
       b.style.transition = "transform .3s"; b.style.transform = `translate(${z.x + z.width / 2 - a.x - a.width / 2}px,${z.y + z.height / 2 - a.y - a.height / 2}px)`; later(land, calm ? 20 : 300); });
     ask(); hintFn = () => { if (k > 4) return; pap(k).classList.add("shine"); say(`חפשו את הפתק שכתוב בו: ${DAY[k]}. הוא מהבהב.`, "hint"); };
   },
@@ -937,14 +952,14 @@ const VIEW = {
     const line = (m, tag, fr) => `<div class="msg ${fr ? "fresh" : ""}"><span class="f">${head(m[0])}</span><div class="t"><b>${NAMES[m[0]]}</b>${m[1]}</div>${tag ? `<span class="tag ${m[2]}">${m[2] === "out" ? "משאירה בחוץ" : "מכניסה"}</span>` : ""}</div>`;
     main.innerHTML = `<div class="duo"><div class="phone"><h3>אימונים, בלי קיפוד (5 חברים)</h3><div class="chat" id="ch" tabindex="0">${CHAT.slice(0, S.chat).map(m => line(m, 1)).join("")}</div></div><div class="side" id="sd"></div></div>${SAY}`;
     const ch = $("#ch"), down = () => ch.scrollTo({top: 1e6, behavior: calm ? "auto" : "smooth"});
-    const ask = () => { const m = CHAT[S.chat]; wait = false;
+    const ask = () => { const m = CHAT[S.chat]; wait = false; if (!$(".brief")) runClock();
       if (!m) return lock();
       ch.insertAdjacentHTML("beforeend", line(m, 0, 1)); down(); sfx.pick();
       $("#sd").innerHTML = `<div class="face bob" id="fc">${head("hog", S.chat && CHAT[S.chat-1][2] === "in" ? "" : "sad")}</div><h2>מה ההודעה עושה לקיפוד?</h2><p style="font-weight:600;margin-top:4px">הודעה ${S.chat + 1} מתוך ${CHAT.length}</p><div class="sort"><button class="btn redb" data-a="out">משאירה אותו בחוץ</button><button class="btn green" data-a="in">מכניסה אותו לקבוצה</button></div>`;
       $$("[data-a]").forEach(b => b.onclick = () => { if (wait) return; if (b.dataset.a !== m[2]) { wrong(); return say("חשבו שוב: איך קיפוד ירגיש כשיקרא את זה?", "no"); }
-        wait = true; S.chat++; save(); right(b, 15); sfx.step(S.chat); $("#fc").innerHTML = head("hog", m[2] === "in" ? "" : "sad"); ch.lastElementChild.insertAdjacentHTML("beforeend", `<span class="tag ${m[2]}">${m[2] === "out" ? "משאירה בחוץ" : "מכניסה"}</span>`); say(m[3], "ok"); $$("[data-a]").forEach(x => x.disabled = true);
-        later(() => { if (S.chat < CHAT.length) { ch.insertAdjacentHTML("beforeend", `<div class="msg" id="ty"><span class="f">${head(CHAT[S.chat][0])}</span><div class="t"><span class="dots"><i></i><i></i><i></i></span></div></div>`); down(); } }, 700);
-        later(() => { const t = $("#ty"); if (t) t.remove(); ask(); }, 1500); }); };
+        wait = true; S.chat++; save(); waitClock(); right(b, 15); sfx.step(S.chat); $("#fc").innerHTML = head("hog", m[2] === "in" ? "" : "sad"); ch.lastElementChild.insertAdjacentHTML("beforeend", `<span class="tag ${m[2]}">${m[2] === "out" ? "משאירה בחוץ" : "מכניסה"}</span>`); say(m[3], "ok"); $$("[data-a]").forEach(x => x.disabled = true);
+        later(() => { if (S.chat < CHAT.length) { ch.insertAdjacentHTML("beforeend", `<div class="msg" id="ty"><span class="f">${head(CHAT[S.chat][0])}</span><div class="t"><span class="dots"><i></i><i></i><i></i></span></div></div>`); down(); } }, 1800);
+        later(() => { const t = $("#ty"); if (t) t.remove(); ask(); }, 2700); }); };
     const lock = () => { ch.insertAdjacentHTML("beforeend", `<div class="who5"><h4>מי קרא, ומי הגיב?</h4>${[["fox","הגיב",1],["bear","הגיבה",1],["rabbit","הגיבה",1],["owl","קרא ולא הגיב",0],["frog","קראה ולא הגיבה",0]].map(([n, t, w]) => `<div class="${w ? "wrote" : "quiet"}"><span class="f">${head(n, w ? "" : "sad")}</span><b>${NAMES[n]}</b><em>${w ? "✓" : "✗"} ${t}</em></div>`).join("")}</div>`); down();
       $("#sd").innerHTML = `<h2>פצחו את הקוד</h2><div class="dials">${["כמה הודעות משאירות את קיפוד בחוץ?","כמה הודעות מכניסות אותו?","כמה חברים קראו ולא הגיבו?"].map((q, k) => `<div class="dial"><p>${q}</p><button class="pill" data-d="${k},1" aria-label="יותר">▲</button><div class="wheel"><span id="d${k}" aria-live="polite">0</span></div><button class="pill" data-d="${k},-1" aria-label="פחות">▼</button></div>`).join("")}</div><button class="btn" id="open">פותחים את המנעול</button>`;
       $$("[data-d]").forEach(b => b.onclick = () => { const [k, v] = b.dataset.d.split(",").map(Number), e = $("#d" + k); d[k] = (d[k] + v + 10) % 10; e.textContent = d[k]; e.className = ""; void e.offsetWidth; e.className = v > 0 ? "u" : "d"; sfx.tick(); });
@@ -1059,7 +1074,7 @@ const VIEW = {
       if (rob.sway) { rob.ph += dt * .0019; rob.x = Math.sin(rob.ph) * 190; } else rob.x += Math.sign(rob.to - rob.x) * Math.min(Math.abs(rob.to - rob.x), dt * rob.v);
       if (fl) { const f = fl; f.t = Math.min(1, f.t + dt / f.d); b.x = f.x0 + (f.x - f.x0) * f.t; b.y = f.y0 + (f.y - f.y0) * f.t - Math.sin(f.t * 3.14) * f.arc; b.s = f.s0 + (f.s - f.s0) * f.t; b.r += dt * .9; if (f.t === 1) { fl = null; f.cb(); } }
       const k = $("#kp"); if (k) { k.setAttribute("transform", `translate(${500 + rob.x} 166)`); $("#bl").setAttribute("transform", `translate(${b.x} ${b.y}) scale(${b.s}) rotate(${b.r})`); } id = requestAnimationFrame(loop); };
-    const goal = (word = "גוווול!", wait = 1700) => { const n = $("#net"), [x, y] = px(b.x, b.y); n.classList.remove("netgo"); void n.getBoundingClientRect(); n.classList.add("netgo"); sfx.cheer(); shake(); shout(word); burst(x, y, 70, {v: 13}); confetti(); award(80, [x, y]); S.kick++; save(); vals(); ct.innerHTML = ""; ov.innerHTML = ""; later(next, wait); };
+    const goal = (word = "גוווול!", wait = 3200) => { waitClock(); const n = $("#net"), [x, y] = px(b.x, b.y); n.classList.remove("netgo"); void n.getBoundingClientRect(); n.classList.add("netgo"); sfx.cheer(); shake(); shout(word); burst(x, y, 70, {v: 13}); confetti(); award(80, [x, y]); S.kick++; save(); vals(); ct.innerHTML = ""; ov.innerHTML = ""; later(next, wait); };
     const vals = () => $("#vl").innerHTML = V.map((v, i) => `<span class="${i < S.kick ? "won1" : i === S.kick ? "now" : ""}">${v}</span>`).join("");
     const open = (label, f) => { const e = add("button", "hot lit", "left:21%;top:13%;width:58%;height:46%", "", () => { if (busy) return; busy = true; e.classList.remove("lit"); f(); }); e.setAttribute("aria-label", label); return e; };
 
@@ -1132,10 +1147,10 @@ const VIEW = {
           if (k < 6) return H[Q[k]].classList.add("lit"); ov.innerHTML = ""; cue("כל השישה נתנו כוח. עכשיו יחד!"); ct.innerHTML = `<button class="btn big" id="mega">בעיטה של כולם!</button>`; $("#mega").focus({preventScroll: true}); $("#mega").onclick = mega; }); H[n].setAttribute("aria-label", NAMES[n]); });
         H[Q[0]].classList.add("lit");
         const mega = () => { ct.innerHTML = ""; rob.sway = 0; rob.to = 0; rob.v = .8; sfx.whoosh(); fly(500, 180, 2.2, 620, 20, () => { flash(); sfx.boom(); shake(); const [x, y] = px(500, 180); burst(x, y, 140, {v: 17, d: .01, s: 14}); ring(x, y, "#ffd23f", 420); ring(x, y, "#fff", 260); $("#aura").setAttribute("r", 0); place(700, 280, .9); bot("#ffd23f", "<g></g>"); $("#rb").classList.add("dizzy"); sfx.cheer(); shout("שברתם את החרם!"); award(150, [x, y]);
-          later(() => { cue("אבל רגע, הרובוט נשאר לבד..."); add("div", "bub", "left:50%;top:9%", "גם אני רק רציתי שישחקו איתי"); ct.innerHTML = `<button class="btn green big" id="inv">בוא לשחק איתנו!</button>`; $("#inv").focus({preventScroll: true}); $("#inv").onclick = () => { S.time = Math.max(1000, Date.now() - S.t0); S.kick = 5; S.done.final = 1; save(); showClock(); vals(); ov.innerHTML = ct.innerHTML = ""; bot("#c6ff3d", LOVE); const q = px(500, 190); burst(q[0], q[1], 60, {k: "o", c: ["#ff3d4f","#ff9d94","#fff"], g: -.05, s: 16}); sfx.cheer(); shout("כולם בפנים!"); cue("אין חרם, גם לא על רובוט."); confetti(); later(() => go("end"), 1900); }; }, 1500); }); };
+          later(() => { cue("אבל רגע, הרובוט נשאר לבד..."); add("div", "bub", "left:50%;top:9%", "גם אני רק רציתי שישחקו איתי"); ct.innerHTML = `<button class="btn green big" id="inv">בוא לשחק איתנו!</button>`; $("#inv").focus({preventScroll: true}); $("#inv").onclick = () => { runClock(); S.time = Math.max(1000, elapsed()); S.kick = 5; S.done.final = 1; save(); showClock(); vals(); ov.innerHTML = ct.innerHTML = ""; bot("#c6ff3d", LOVE); const q = px(500, 190); burst(q[0], q[1], 60, {k: "o", c: ["#ff3d4f","#ff9d94","#fff"], g: -.05, s: 16}); sfx.cheer(); shout("כולם בפנים!"); cue("אין חרם, גם לא על רובוט."); confetti(); later(() => go("end"), 3000); }; }, 1500); }); };
         hintFn = () => say("לחצו על מי שזוהר עכשיו.", "hint"); }
     ];
-    const next = () => { if (S.kick > 4) S.kick = 4; busy = false; fl = null; Object.assign(rob, {sway: 0, v: .3}); ov.innerHTML = ct.innerHTML = ""; $("#aura").setAttribute("r", 0); bot(); $("#ti").textContent = `בעיטה ${S.kick + 1} מתוך 5`; vals(); say(""); KICKS[S.kick](); };
+    const next = () => { if (!$(".brief")) runClock(); if (S.kick > 4) S.kick = 4; busy = false; fl = null; Object.assign(rob, {sway: 0, v: .3}); ov.innerHTML = ct.innerHTML = ""; $("#aura").setAttribute("r", 0); bot(); $("#ti").textContent = `בעיטה ${S.kick + 1} מתוך 5`; vals(); say(""); KICKS[S.kick](); };
     next(); id = requestAnimationFrame(loop); stops.push(() => cancelAnimationFrame(id));
   },
 
