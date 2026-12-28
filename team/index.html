@@ -132,14 +132,16 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 @keyframes glow{from{transform:scale(.2)}30%{transform:scale(1)}to{opacity:0}}
 
 /* letter */
-.sheet{position:relative;width:min(100%,760px);height:408px;margin:12px auto 0}
-.strip{position:absolute;inset:0 0 auto;height:62px;display:flex;align-items:center;gap:8px;padding:2px 20px 2px 10px;color:#1c2b4a;font-size:21px;font-weight:500;line-height:1.2;background:linear-gradient(#fffdf2,#f5e8c2);box-shadow:0 5px 12px rgba(0,0,0,.45);touch-action:none;cursor:grab;user-select:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .3s;
-  clip-path:polygon(0 6%,3% 0,9% 7%,16% 1%,27% 6%,38% 0,51% 5%,63% 0,74% 6%,86% 1%,95% 6%,100% 0,99.4% 50%,100% 96%,92% 100%,81% 94%,70% 100%,58% 95%,44% 100%,31% 94%,19% 100%,8% 95%,0 100%,.7% 48%)}
-.strip.drag{transition:none;z-index:5;cursor:grabbing;background:#fff}
-.strip.right{background:linear-gradient(#e8ffb0,#b9f24a)}
-.strip span{flex:1}
-.strip button{width:42px;height:42px;border:3px solid var(--ink);border-radius:12px;background:linear-gradient(#5dc0ff,#1e86dc);color:#fff;font-size:18px;line-height:1}
-.strip button:disabled{opacity:.2}
+.mend{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;width:100%;max-width:1160px;margin-top:14px;align-items:center}
+.mend .note{list-style:none;margin:0;padding:16px 18px;background:linear-gradient(#fffdf2,#f5e8c2);border:5px solid var(--ink);border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:7px;color:#1c2b4a}
+.mend .note li{min-height:52px;display:flex;align-items:center;flex-wrap:wrap;gap:0 .28em;padding:3px 14px;border:3px dashed #b8a67a;border-radius:12px;font-size:20px;font-weight:600;line-height:1.2;color:#9a8a61}
+.mend .note .full{border-color:transparent;color:#1c2b4a;display:block;align-content:center}.mend .note .won2{animation:won2 1s}@keyframes won2{from{background:#b9f24a}}
+.mend .note .next{border:4px solid #f04e00;color:#c23e00;background:#fff3a6;font-size:23px;animation:nxt .6s infinite alternate}@keyframes nxt{to{box-shadow:0 0 0 5px rgba(255,122,26,.45)}}
+.mend .note mark,.pap mark{background:#ffd23f;color:#04101f;border-radius:7px;padding:0 6px;font-weight:700}
+.pile{display:flex;flex-direction:column;gap:14px}
+.pap{position:relative;font:600 21px/1.25 var(--body);text-align:start;color:#1c2b4a;background:linear-gradient(#fff,#f8edcd);border:4px solid var(--ink);border-radius:8px 16px 10px 14px;padding:12px 18px;box-shadow:0 6px 0 var(--ink);transform:rotate(var(--r));transition:transform .15s,box-shadow .15s}
+.pap:hover,.pap:focus-visible{transform:scale(1.05);box-shadow:0 6px 0 var(--ink),0 0 24px #ffd23f}
+.shine{animation:lit .55s infinite alternate}
 .top{text-align:center}.top p{font-size:20px;font-weight:500;margin-top:5px}
 
 /* phone */
@@ -366,7 +368,7 @@ button.bub:hover{background:#fff3a6}
   .scene{width:100%}.obj b,.mark{display:none}
   .spotlist{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:18px}.spotlist .btn{padding:8px 6px 10px}
   .phone{height:auto;max-height:42dvh;border-radius:28px}.face{width:84px}
-  .pitch,.goalbox{width:100%}.strip{font-size:17px;padding:2px 12px 2px 6px}
+  .pitch,.goalbox{width:100%}.mend{grid-template-columns:1fr;gap:14px;margin-top:8px}.mend .note{padding:8px;gap:3px}.mend .note li{min-height:38px;font-size:16px;padding:2px 9px}.mend .note .next{font-size:18px}.pile{gap:9px}.pap{font-size:17px;padding:8px 12px}
   .seats{gap:3px}.seat{height:88px;min-width:0;padding:1px;border-width:3px}.seat svg{width:48px;height:48px}.ch svg{width:46px;height:46px}.pool{gap:7px}
   .hooks,.tray{gap:5px;min-height:64px}.vault{padding:14px 8px}.hook,.tray button{width:18%;height:auto;aspect-ratio:1;border-width:3px;border-radius:12px}
   .btn.big{font-size:25px;padding:14px 30px 17px}.team,.party{height:16dvh}.team div{margin:0 -8px}.party div{margin:0 -11px}.party{height:13.5dvh!important}.dial p{font-size:15px;min-height:84px}.story{font-size:18px;padding:10px 16px}
@@ -374,7 +376,7 @@ button.bub:hover{background:#fff3a6}
 @media (max-height:700px) and (min-width:821px){
   .cue{font-size:19px;margin:3px 0 6px;padding:2px 18px}.ctl{margin-top:7px;min-height:52px}.ctl .btn{padding:7px 22px 9px;font-size:20px}.ctl .btn.big{padding:7px 34px 10px;font-size:24px}.fin{width:min(100%,calc((100dvh - 268px)*2))}
   h2{font-size:33px}main{padding:7px 18px}.say{margin-top:6px;min-height:48px}.top p{margin-top:1px}
-  .sheet{height:372px;margin-top:6px}.strip{height:56px}.panel{padding:14px 24px}.finish{gap:6px}.finish .btn{padding:8px 22px 10px;font-size:20px}.finish .btn.big{font-size:25px;padding:9px 38px 12px}.finish .party{height:27dvh;margin-top:26px}.sign{font-size:21px}.small{font-size:15px;padding:3px 14px}.learn{font-size:16px}
+  .panel{padding:14px 24px}.finish{gap:6px}.finish .btn{padding:8px 22px 10px;font-size:20px}.finish .btn.big{font-size:25px;padding:9px 38px 12px}.finish .party{height:27dvh;margin-top:26px}.sign{font-size:21px}.small{font-size:15px;padding:3px 14px}.learn{font-size:16px}
   .story{font-size:18px;padding:8px 22px}.btn.big{font-size:27px;padding:12px 40px 15px}.team{height:25dvh}.logo{max-height:30dvh}.start{gap:5px}.start .field{padding:5px 14px;font-size:21px}.prize .panel{margin:6px 0 14px;font-size:20px}
 }
 .lite *,.lite::after,.lite::before{animation-iteration-count:1!important}
@@ -770,23 +772,18 @@ const VIEW = {
     hintFn = () => { const i = PIECES.findIndex((_, i) => !S.pieces.includes(i)); if (i < 0) return; const g = document.createElement("div"); g.className = "glow"; g.style.cssText = `left:${PIECES[i][0]}%;top:${PIECES[i][1]}%`; sc.append(g); setTimeout(() => g.remove(), 2200); say("ראיתם את האור הירוק? חפשו שם.", "hint"); };
   },
 
+  /* the greeting and the signature are already in place. One click puts the paper of the next day in the letter */
   letter() {
-    let o; do o = shuffle([0,1,2,3,4,5]); while (o.filter((v, i) => v === i).length > 1);
-    main.innerHTML = `<div class="top"><h2>מה קיפוד כתב?</h2><p>גררו את השורות לסדר הנכון, או לחצו על החצים.</p></div><div class="sheet" id="sh">${STRIPS.map((t, v) => `<div class="strip" data-v="${v}"><span>${t}</span><button data-m="-1" aria-label="למעלה">▲</button><button data-m="1" aria-label="למטה">▼</button></div>`).join("")}</div>
-      <div class="row"><button class="btn" id="chk">בודקים את המכתב</button></div>${SAY}`;
-    const el = v => $(`.strip[data-v="${v}"]`), H = $("#sh").clientHeight / 6;
-    const lay = skip => o.forEach((v, i) => { const e = el(v); if (v !== skip) e.style.transform = `translateY(${i * H}px)`; const b = e.querySelectorAll("button"); b[0].disabled = i === 0; b[1].disabled = i === 5; });
-    const clear = () => $$(".strip").forEach(e => e.classList.remove("right"));
-    lay();
-    $$(".strip").forEach(e => { const v = +e.dataset.v;
-      e.querySelectorAll("button").forEach(b => b.onclick = () => { const i = o.indexOf(v), j = i + +b.dataset.m; [o[i], o[j]] = [o[j], o[i]]; clear(); sfx.click(); lay(); });
-      e.onpointerdown = d => { if (d.target.closest("button")) return; e.setPointerCapture(d.pointerId); e.classList.add("drag"); clear(); const y0 = d.clientY, i0 = o.indexOf(v);
-        e.onpointermove = m => { const y = Math.max(-10, Math.min(5 * H + 10, i0 * H + m.clientY - y0)); e.style.transform = `translateY(${y}px) rotate(-1deg) scale(1.03)`; const j = Math.max(0, Math.min(5, Math.round(y / H))), i = o.indexOf(v); if (i !== j) { o.splice(i, 1); o.splice(j, 0, v); sfx.tick(); lay(v); } };
-        e.onpointerup = e.onpointercancel = () => { e.onpointermove = null; e.classList.remove("drag"); lay(); }; }; });
-    $("#chk").onclick = () => { const n = o.filter((v, i) => v === i).length; o.forEach((v, i) => el(v).classList.toggle("right", v === i));
-      if (n === 6) { $("#chk").disabled = true; sfx.good(); right($("#sh"), 60); return later(() => prize("letter", "עכשיו אתם יודעים למה קיפוד לא בא. הוא לא איחר. הוא הרגיש שאין לו מקום בקבוצה. חפשו בחדר מה עוד קרה."), 900); }
-      wrong(); say(n ? `${n === 1 ? "שורה אחת" : n + " שורות"} במקום הנכון, בירוק. שימו לב לימים בשבוע.` : "עוד לא. שימו לב לימים בשבוע.", "no"); };
-    hintFn = () => { const i = o.findIndex((v, i) => v !== i); say(i < 0 ? "המכתב כבר מסודר. לחצו על הכפתור." : i === 0 ? "מכתב מתחיל בפנייה: למי הוא כתוב?" : i === 5 ? "בסוף המכתב חותמים בשם." : `בשורה ${i + 1} צריך להיות: ${STRIPS[i]}`, "hint"); };
+    const DAY = ["", "יום ראשון", "יום שני", "יום שלישי", "יום רביעי", ""], show = t => t.replace(/יום (ראשון|שני|שלישי|רביעי)/, "<mark>$&</mark>"); let k = 1, busy = false, miss = 0;
+    main.innerHTML = `<div class="top"><h2>מה קיפוד כתב?</h2><p>המכתב נקרע. לחצו על הפתקים לפי סדר הימים.</p></div><div class="mend"><ol class="note" id="sh">${STRIPS.map((t, v) => `<li data-s="${v}" class="${DAY[v] ? "" : "full"}">${DAY[v] || t}</li>`).join("")}</ol><div class="pile" id="pl">${shuffle([1,2,3,4]).map((v, n) => `<button class="pap" data-v="${v}" style="--r:${[-1.5,1,-1,1.5][n]}deg">${show(STRIPS[v])}</button>`).join("")}</div></div>${SAY}`;
+    const slot = v => $(`[data-s="${v}"]`), pap = v => $(`.pap[data-v="${v}"]`), ask = () => { slot(k).classList.add("next"); say(`מה קרה ב${DAY[k]}? לחצו על הפתק.`); };
+    $$(".pap").forEach(b => b.onclick = () => { const v = +b.dataset.v; if (busy) return;
+      if (v !== k) { miss++; sfx.bad(); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope"); if (miss > 1) pap(k).classList.add("shine"); return say(`זה ${DAY[v]}. עכשיו מחפשים את ${DAY[k]}.`, "no"); }
+      busy = true; miss = 0; const a = b.getBoundingClientRect(), z = slot(v).getBoundingClientRect(); sfx.pick(); b.classList.remove("shine"); b.style.zIndex = 5;
+      const land = () => { b.style.visibility = "hidden"; const li = slot(v); li.className = "full won2"; li.innerHTML = show(STRIPS[v]); sfx.step(v * 2); const m = mid(li); burst(m[0], m[1], 24); k++; busy = false;
+        if (k < 5) return ask(); sfx.good(); say("זה המכתב של קיפוד. קראו אותו!", "ok"); right($("#sh"), 60); later(() => prize("letter", "עכשיו אתם יודעים למה קיפוד לא בא. הוא לא איחר. הוא הרגיש שאין לו מקום בקבוצה. חפשו בחדר מה עוד קרה."), 2600); };
+      b.style.transition = "transform .3s"; b.style.transform = `translate(${z.x + z.width / 2 - a.x - a.width / 2}px,${z.y + z.height / 2 - a.y - a.height / 2}px)`; later(land, calm ? 20 : 300); });
+    ask(); hintFn = () => { if (k > 4) return; pap(k).classList.add("shine"); say(`חפשו את הפתק שכתוב בו: ${DAY[k]}. הוא מהבהב.`, "hint"); };
   },
 
   room() {
