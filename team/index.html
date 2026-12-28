@@ -158,6 +158,10 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .msg{display:flex;gap:8px;align-items:flex-start}
 .msg.fresh{animation:msg .4s cubic-bezier(.3,1.7,.5,1)}
 @keyframes msg{from{transform:translateX(80px) scale(.6);opacity:0}}
+.who5{background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 0 0 4px var(--sun)}
+.who5 h4{margin:0;text-align:center;font-family:var(--head);font-weight:900;font-size:20px}
+.who5 div{display:flex;align-items:center;gap:10px;border-radius:12px;padding:2px 10px;font-size:19px;background:#dcfbb0}.who5 .f{width:38px;height:38px;flex:none}.who5 b{flex:1}
+.who5 em{font-style:normal;font-weight:700;color:#0d6b33}.who5 .quiet{background:#c9ced9}.who5 .quiet em{background:#04101f;color:#ffd23f;border-radius:9px;padding:2px 12px}
 .msg .f{width:46px;height:46px;flex:none}
 .msg .t{background:#fff;border-radius:16px 4px 16px 16px;padding:5px 14px;font-size:18px;font-weight:500;box-shadow:0 2px 3px rgba(0,0,0,.2)}
 .msg .t b{display:block;font-size:15px;color:#4a5a7d}
@@ -807,14 +811,14 @@ const VIEW = {
         wait = true; S.chat++; save(); right(b, 15); sfx.step(S.chat); $("#fc").innerHTML = head("hog", m[2] === "in" ? "" : "sad"); ch.lastElementChild.insertAdjacentHTML("beforeend", `<span class="tag ${m[2]}">${m[2] === "out" ? "משאירה בחוץ" : "מכניסה"}</span>`); say(m[3], "ok"); $$("[data-a]").forEach(x => x.disabled = true);
         later(() => { if (S.chat < CHAT.length) { ch.insertAdjacentHTML("beforeend", `<div class="msg" id="ty"><span class="f">${head(CHAT[S.chat][0])}</span><div class="t"><span class="dots"><i></i><i></i><i></i></span></div></div>`); down(); } }, 700);
         later(() => { const t = $("#ty"); if (t) t.remove(); ask(); }, 1500); }); };
-    const lock = () => { ch.insertAdjacentHTML("beforeend", `<div class="read">קראו את כל ההודעות: שועל, דובה, ארנבת, ינשוף, צפרדע</div>`); down();
-      $("#sd").innerHTML = `<h2>פצחו את הקוד</h2><div class="dials">${["כמה הודעות משאירות את קיפוד בחוץ?","כמה הודעות מכניסות אותו?","כמה חברים קראו הכול ולא כתבו כלום?"].map((q, k) => `<div class="dial"><p>${q}</p><button class="pill" data-d="${k},1" aria-label="יותר">▲</button><div class="wheel"><span id="d${k}" aria-live="polite">0</span></div><button class="pill" data-d="${k},-1" aria-label="פחות">▼</button></div>`).join("")}</div><button class="btn" id="open">פותחים את המנעול</button>`;
+    const lock = () => { ch.insertAdjacentHTML("beforeend", `<div class="who5"><h4>מי קרא, ומי הגיב?</h4>${[["fox","הגיב",1],["bear","הגיבה",1],["rabbit","הגיבה",1],["owl","קרא ולא הגיב",0],["frog","קראה ולא הגיבה",0]].map(([n, t, w]) => `<div class="${w ? "wrote" : "quiet"}"><span class="f">${head(n, w ? "" : "sad")}</span><b>${NAMES[n]}</b><em>${w ? "✓" : "✗"} ${t}</em></div>`).join("")}</div>`); down();
+      $("#sd").innerHTML = `<h2>פצחו את הקוד</h2><div class="dials">${["כמה הודעות משאירות את קיפוד בחוץ?","כמה הודעות מכניסות אותו?","כמה חברים קראו ולא הגיבו?"].map((q, k) => `<div class="dial"><p>${q}</p><button class="pill" data-d="${k},1" aria-label="יותר">▲</button><div class="wheel"><span id="d${k}" aria-live="polite">0</span></div><button class="pill" data-d="${k},-1" aria-label="פחות">▼</button></div>`).join("")}</div><button class="btn" id="open">פותחים את המנעול</button>`;
       $$("[data-d]").forEach(b => b.onclick = () => { const [k, v] = b.dataset.d.split(",").map(Number), e = $("#d" + k); d[k] = (d[k] + v + 10) % 10; e.textContent = d[k]; e.className = ""; void e.offsetWidth; e.className = v > 0 ? "u" : "d"; sfx.tick(); });
       $("#open").onclick = () => { if (d.every((v, k) => v === code[k])) { $("#open").disabled = true; sfx.slam(); right($(".dials"), 60); return later(() => prize("phone", "שניים קראו הכול ושתקו: ינשוף וצפרדע. הם לא כתבו מילה רעה, אבל קיפוד נשאר לבד. מספיק חבר אחד שאומר משהו, כמו דובה, כדי להתחיל לשנות."), 700); }
         wrong(); say(`${d.filter((v, k) => v === code[k]).length} מתוך 3 מספרים נכונים. גללו בטלפון וספרו שוב.`, "no"); }; };
     ask();
     hintFn = () => { if (S.chat < CHAT.length) return say(CHAT[S.chat][3], "hint");
-      const k = d.findIndex((v, k) => v !== code[k]); say(k < 0 ? "הקוד נכון. לחצו על הכפתור." : k === 2 ? "חמישה קראו. מי מהם לא כתב אף הודעה?" : `ספרו את התוויות ${k ? "הירוקות" : "האדומות"} שליד ההודעות.`, "hint"); };
+      const k = d.findIndex((v, k) => v !== code[k]); say(k < 0 ? "הקוד נכון. לחצו על הכפתור." : k === 2 ? "ספרו בטלפון את השמות באפור, עם הסימן ✗." : `ספרו את התוויות ${k ? "הירוקות" : "האדומות"} שליד ההודעות.`, "hint"); };
   },
 
   board() {
