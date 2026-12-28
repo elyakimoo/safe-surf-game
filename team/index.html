@@ -477,6 +477,10 @@ const fmt = ms => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60
 const elapsed = () => S.time || (S.t0 ? Math.max(0, Date.now() - S.t0) : 0);
 const showClock = () => { const c = $("#clock"); if (c) c.textContent = fmt(elapsed()); };
 setInterval(showClock, 500);
+/* the teacher's link carries a key, and only its SHA-256 is kept here. The key leaves the address bar at once, so it is not projected, and the permission lasts for that tab */
+const TEACHER = "acedb916262f6356b3e2b2036f3d49280832ac44a5eaf703157dc9d527b3fae6", BOSS = "locker-room-teacher";
+const isBoss = () => { try { return sessionStorage.getItem(BOSS) === "1"; } catch (e) { return false; } };
+async function unlock(key) { history.replaceState(null, "", "#board"); try { const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key))); if ([...d].map(b => b.toString(16).padStart(2, "0")).join("") === TEACHER) sessionStorage.setItem(BOSS, "1"); } catch (e) {} home(); }
 const scoreOf = x => x.r >= 100 ? Math.floor(x.r / 100) : null;
 const faster = (a, b) => a.t - b.t;
 /* send the result once, and learn the place in the class */
@@ -982,24 +986,25 @@ const VIEW = {
     if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1; showPlace(); report();
   },
 
-  /* the teacher's board: the button on the opening screen, or #board at the end of the address */
+  /* the teacher's board: the button on the opening screen, or #board at the end of the address, only shows it */
   podium() {
-    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
+    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, boss = isBoss(), man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
     const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort(faster); };
     const cheer = k => { sfx.cheer(); confetti(); shout(["גביע זהב!","גביע כסף!","גביע ארד!"][k]); for (let i = 0; i < 4; i++) later(firework, 300 + i * 350); };
     const keep = () => { try { localStorage.setItem(BK, JSON.stringify(B)); } catch (e) {} };
+    const name = x => boss ? `<button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button>` : esc(x.n);
     const draw = () => { merge(); const vals = ["#bn","#bm","#bs"].map(q => $(q) ? $(q).value : ""), foc = document.activeElement && document.activeElement.id;
       main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-      <div class="podium"><h1>אלופי הבריחה</h1><div class="stand">${[1, 0, 2].map(i => { const x = L[i]; return `<div class="p${i + 1} ${x ? "full" : ""}"><div class="cup" ${x ? "" : `style="opacity:.28"`}>${CUP(CUPS[i])}</div><div class="block"><span class="pl">${PLACES[i]}</span><span class="nm">${x ? `<button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button>` : "?"}</span><span class="tm">${x ? fmt(x.t) : "0:00"}</span>${x && scoreOf(x) !== null ? `<span class="sc">${STAR}${scoreOf(x)}</span>` : ""}</div></div>`; }).join("")}</div>
-      <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. <button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button> <bdi>${fmt(x.t)}</bdi>${scoreOf(x) !== null ? ` · ${scoreOf(x)} נק׳` : ""}</span>`).join("")}</div>
-      <form class="entry" id="en">${man ? `<input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><button class="btn sm">מוסיפים ללוח</button>` : `<button type="button" class="btn sm blue" id="mn">הוספה ידנית</button>`}${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח... אפשר להוסיף ידנית"}</p>` : ""}</div>`;
+      <div class="podium"><h1>אלופי הבריחה</h1><div class="stand">${[1, 0, 2].map(i => { const x = L[i]; return `<div class="p${i + 1} ${x ? "full" : ""}"><div class="cup" ${x ? "" : `style="opacity:.28"`}>${CUP(CUPS[i])}</div><div class="block"><span class="pl">${PLACES[i]}</span><span class="nm">${x ? name(x) : "?"}</span><span class="tm">${x ? fmt(x.t) : "0:00"}</span>${x && scoreOf(x) !== null ? `<span class="sc">${STAR}${scoreOf(x)}</span>` : ""}</div></div>`; }).join("")}</div>
+      <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. ${name(x)} <bdi>${fmt(x.t)}</bdi>${scoreOf(x) !== null ? ` · ${scoreOf(x)} נק׳` : ""}</span>`).join("")}</div>
+      ${boss ? `<form class="entry" id="en">${man ? `<input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><button class="btn sm">מוסיפים ללוח</button>` : `<button type="button" class="btn sm blue" id="mn">הוספה ידנית</button>`}${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>` : ""}${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח..."}</p>` : ""}</div>`;
       ["#bn","#bm","#bs"].forEach((q, i) => { if (!$(q)) return; $(q).value = vals[i]; if (foc === q.slice(1)) $(q).focus(); });
       $$("[data-x]").forEach(b => b.onclick = () => { B.hide.push(b.dataset.x); B.l = B.l.filter(x => x.id !== b.dataset.x); keep(); draw(); });
       if ($("#mn")) $("#mn").onclick = () => { man = 1; draw(); $("#bn").focus(); };
-      $("#en").onsubmit = e => { e.preventDefault(); if (!man) return; const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", t = (+m * 60 + +c) * 1000;
+      if (boss) $("#en").onsubmit = e => { e.preventDefault(); if (!man) return; const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", t = (+m * 60 + +c) * 1000;
         const bad = !n ? "#bn" : !/^\d+$/.test(m) ? "#bm" : !/^\d+$/.test(c) || +c > 59 || !t ? "#bs" : ""; if (bad) { sfx.bad(); const f = $(bad); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); return f.focus(); }
         const x = {n, t, a: Date.now(), id: "m" + Date.now()}; B.l.push(x); keep(); ["#bn","#bm","#bs"].forEach(q => $(q).value = ""); draw(); if (known) known.add(x.id); const k = L.findIndex(y => y.id === x.id); if (k >= 0 && k < 3) cheer(k); else sfx.good(); $("#bn").focus(); };
-      if (L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
+      if (boss && L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
     const poll = async () => { try { R = await talk(); const was = link; link = 1; const before = L.map(x => x.id).join(); merge(); if (before !== L.map(x => x.id).join() || !was) draw(); const k = known ? L.findIndex(x => !known.has(x.id)) : -1; known = new Set([...(known || []), ...L.map(x => x.id)]); if (k >= 0 && k < 3) cheer(k); } catch (e) { if (link && $("#ln")) $("#ln").textContent = "אין חיבור כרגע, מנסה שוב"; link = 0; }
       if (location.hash === "#board") later(poll, 5000); };
     if (RESULTS) poll();
@@ -1029,7 +1034,7 @@ const VIEW = {
 };
 
 addEventListener("pagehide", save);
-const home = () => { stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
+const home = () => { const key = /^#board-(\w+)$/.exec(location.hash); if (key) return unlock(key[1]); stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
 addEventListener("hashchange", home); home(); setTimeout(gauge, 1500);
 </script>
 </body>
