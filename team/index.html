@@ -479,14 +479,25 @@ const showClock = () => { const c = $("#clock"); if (c) c.textContent = fmt(elap
 setInterval(showClock, 500);
 /* the teacher's link carries a key, and only its SHA-256 is kept here. The key leaves the address bar at once, so it is not projected, and the permission lasts for that tab */
 const TEACHER = "acedb916262f6356b3e2b2036f3d49280832ac44a5eaf703157dc9d527b3fae6", BOSS = "locker-room-teacher";
-const isBoss = () => { try { return sessionStorage.getItem(BOSS) === "1"; } catch (e) { return false; } };
-async function unlock(key) { history.replaceState(null, "", "#board"); try { const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key))); if ([...d].map(b => b.toString(16).padStart(2, "0")).join("") === TEACHER) sessionStorage.setItem(BOSS, "1"); } catch (e) {} home(); }
+const bossKey = () => { try { return sessionStorage.getItem(BOSS) || ""; } catch (e) { return ""; } };
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+async function unlock(key) { history.replaceState(null, "", "#board"); try { if (await sha(key) === TEACHER) sessionStorage.setItem(BOSS, key); } catch (e) {} home(); }
+/* deleting for everyone: the teacher adds a row "op-<token>" that names a result to drop, or "*" for all the results before it.
+   Tokens are a hash chain that ends in ANCHOR and are used from its end backwards, so a token that was seen cannot give the next one */
+const ANCHOR = "81963278c9ccdd371b0def60b56f5f583318", CHAIN = 500, link36 = async t => (await sha(t)).slice(0, 36), levels = new Map();
+async function level(tok) { if (!levels.has(tok)) { let h = tok, n = 0; while (n < CHAIN && h !== ANCHOR) { h = await link36(h); n++; } levels.set(tok, h === ANCHOR && n ? CHAIN - n : -1); } return levels.get(tok); }
+let nextOp = CHAIN - 1;
+async function clean(list) { const gone = new Set(); let cut = -1, low = CHAIN;
+  for (let i = 0; i < list.length; i++) { const x = list[i]; if (!String(x.id).startsWith("op-")) continue; const n = await level(x.id.slice(3)); if (n < 0 || n >= low) continue; low = n; if (x.n === "*") cut = i; else gone.add(x.n); }
+  nextOp = low - 1; return list.filter((x, i) => i > cut && !gone.has(x.id) && !String(x.id).startsWith("op-")); }
+let ops = Promise.resolve();
+const erase = what => ops = ops.then(async () => { for (let i = 0; i < 4; i++) { try { await talk(); let h = bossKey() + "-ops"; for (let k = 0; k < nextOp; k++) h = await link36(h); await talk({id: "op-" + h, n: what, t: 60000, r: 1}); return true; } catch (e) { await new Promise(f => setTimeout(f, 1500 * (i + 1))); } } return false; });
 const scoreOf = x => x.r >= 100 ? Math.floor(x.r / 100) : null;
 /* one final mark: the points, plus one for every second under half an hour. A tie goes to the faster */
 const bonus = t => Math.max(0, 1800 - Math.floor(t / 1000)), mark = x => (scoreOf(x) || 0) + bonus(x.t);
 const ahead = (a, b) => mark(b) - mark(a) || a.t - b.t;
 /* send the result once, and learn the place in the class */
-const talk = async body => { const q = await fetch(RESULTS, body ? {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)} : {}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!Array.isArray(j)) throw Error("bad reply"); return j; };
+const talk = async body => { const q = await fetch(RESULTS, body ? {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)} : {}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!Array.isArray(j)) throw Error("bad reply"); return clean(j); };
 async function report() { if (!RESULTS || S.sent || !S.time) return; const me = S, body = {id: S.id, n: S.name, t: S.time, r: points() * 100 + Math.min(S.run, 99)};
   for (let i = 0; i < 6 && !me.sent; i++) { try { const l = await talk(body); me.sent = 1; me.place = 1 + l.filter(x => ahead(x, body) < 0).length; if (S === me) { save(); showPlace(1); } } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
 function showPlace(live) { const e = $("#place"); if (!e || !S.place) return; const top = S.place <= 3; e.hidden = false; e.innerHTML = top ? `${CUP(CUPS[S.place - 1])}<span>${PLACES[S.place - 1]} כרגע!</span>` : `<span>מקום ${S.place} כרגע</span>`; if (live && top) { sfx.cheer(); confetti(); } }
@@ -990,7 +1001,7 @@ const VIEW = {
 
   /* the teacher's board: the button on the opening screen, or #board at the end of the address, only shows it */
   podium() {
-    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, boss = isBoss(), man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
+    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, boss = bossKey(), man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
     const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort(ahead); };
     const cheer = k => { sfx.cheer(); confetti(); shout(["גביע זהב!","גביע כסף!","גביע ארד!"][k]); for (let i = 0; i < 4; i++) later(firework, 300 + i * 350); };
     const keep = () => { try { localStorage.setItem(BK, JSON.stringify(B)); } catch (e) {} };
@@ -1001,12 +1012,13 @@ const VIEW = {
       <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. ${name(x)} <b>${mark(x)}</b> <small>(<bdi>${fmt(x.t)}</bdi>)</small></span>`).join("")}</div>
       ${boss ? `<form class="entry" id="en">${man ? `<input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><input class="field num" id="bp" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="ניקוד" aria-label="ניקוד"><button class="btn sm">מוסיפים ללוח</button>` : `<button type="button" class="btn sm blue" id="mn">הוספה ידנית</button>`}${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>` : ""}${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח..."}</p>` : ""}</div>`;
       ["#bn","#bm","#bs","#bp"].forEach((q, i) => { if (!$(q)) return; $(q).value = vals[i]; if (foc === q.slice(1)) $(q).focus(); });
-      $$("[data-x]").forEach(b => b.onclick = () => { B.hide.push(b.dataset.x); B.l = B.l.filter(x => x.id !== b.dataset.x); keep(); draw(); });
+      const wipe = async what => { if (RESULTS && !await erase(what) && $("#ln")) $("#ln").textContent = "אין חיבור: המחיקה חלה רק במחשב הזה"; };
+      $$("[data-x]").forEach(b => b.onclick = () => { if (R.some(x => x.id === b.dataset.x)) wipe(b.dataset.x); B.hide.push(b.dataset.x); B.l = B.l.filter(x => x.id !== b.dataset.x); keep(); draw(); });
       if ($("#mn")) $("#mn").onclick = () => { man = 1; draw(); $("#bn").focus(); };
       if (boss) $("#en").onsubmit = e => { e.preventDefault(); if (!man) return; const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", v = $("#bp").value.trim(), t = (+m * 60 + +c) * 1000;
         const bad = !n ? "#bn" : !/^\d+$/.test(m) ? "#bm" : !/^\d+$/.test(c) || +c > 59 || !t ? "#bs" : !/^\d+$/.test(v) ? "#bp" : ""; if (bad) { sfx.bad(); const f = $(bad); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); return f.focus(); }
         const x = {n, t, r: +v * 100 + 1, a: Date.now(), id: "m" + Date.now()}; B.l.push(x); keep(); ["#bn","#bm","#bs","#bp"].forEach(q => $(q).value = ""); draw(); if (known) known.add(x.id); const k = L.findIndex(y => y.id === x.id); if (k >= 0 && k < 3) cheer(k); else sfx.good(); $("#bn").focus(); };
-      if (boss && L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
+      if (boss && L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; wipe("*"); B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
     const poll = async () => { try { R = await talk(); const was = link; link = 1; const before = L.map(x => x.id).join(); merge(); if (before !== L.map(x => x.id).join() || !was) draw(); const k = known ? L.findIndex(x => !known.has(x.id)) : -1; known = new Set([...(known || []), ...L.map(x => x.id)]); if (k >= 0 && k < 3) cheer(k); } catch (e) { if (link && $("#ln")) $("#ln").textContent = "אין חיבור כרגע, מנסה שוב"; link = 0; }
       if (location.hash === "#board") later(poll, 5000); };
     if (RESULTS) poll();
