@@ -117,13 +117,17 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 @keyframes mote{from{transform:translate(0,0);opacity:0}20%,70%{opacity:.8}to{transform:translate(60px,-190px);opacity:0}}
 .toy{position:absolute;width:5.6%;background:none;border:0;padding:0}.toy svg{display:block;width:100%}
 .spotlist{display:none}
-.dark{touch-action:none;cursor:none}
+.dark{touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M5 4L39 26 24 29 33 43 25 46 17 32 7 42Z' fill='%23fff' stroke='%2304101f' stroke-width='8' stroke-linejoin='round'/%3E%3Cpath d='M5 4L39 26 24 29 33 43 25 46 17 32 7 42Z' fill='%23ff7a1a' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 5 4,default}
 .night{position:absolute;left:-100%;top:-100%;width:300%;height:300%;pointer-events:none;transition:opacity .8s;will-change:transform}
 .peep{position:absolute;width:4.4%;pointer-events:none;animation:peep 5s infinite}
 .peep svg{display:block;width:100%}
 @keyframes peep{0%,8%,100%{opacity:0}12%,44%,52%,88%{opacity:1}48%{opacity:0}}
-.piece{position:absolute;width:6%;min-width:38px;aspect-ratio:1.2;background:none;border:0;padding:0;transform:translate(-50%,-50%);cursor:none}
+.piece{position:absolute;width:6%;min-width:38px;aspect-ratio:1.2;background:none;border:0;padding:0;transform:translate(-50%,-50%);transition:transform .15s;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M20 6c4 0 6 2 6 6v12l14 3c5 1 7 4 6 9l-2 9c-1 5-4 7-9 7H25c-4 0-6-2-8-5L8 34c-2-4 2-7 5-5l2 2V12c0-4 2-6 5-6Z' fill='%23c6ff3d' stroke='%2304101f' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E") 20 6,pointer}
+.piece::after{content:"";position:absolute;inset:-10px}
 .piece svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 8px #ffe99a)}
+.piece.hot1,.piece:focus-visible{z-index:3;outline:none;transform:translate(-50%,-50%) scale(1.75)}
+.piece.hot1 svg,.piece:focus-visible svg{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #ffd23f);animation:blinkp .42s infinite alternate}
+@keyframes blinkp{from{filter:brightness(.92) drop-shadow(0 0 3px #ffd23f)}to{filter:brightness(1.15) drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #ffd23f)}}
 .glow{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(198,255,61,.85),transparent 65%);margin:-10% 0 0 -10%;animation:glow 2.2s forwards;pointer-events:none}
 @keyframes glow{from{transform:scale(.2)}30%{transform:scale(1)}to{opacity:0}}
 
@@ -750,7 +754,9 @@ const VIEW = {
     const sc = $("#sc"), nt = $("#nt"), W = () => sc.clientWidth, H = () => sc.clientHeight;
     nt.style.background = `radial-gradient(circle ${W() * .15}px at 50% 50%,rgba(255,238,160,.2) 0,rgba(255,226,120,.12) 50%,rgba(2,6,16,.55) 78%,rgba(2,6,16,.985) 100%)`;
     const light = (x, y) => nt.style.transform = `translate(${x - W() / 2}px,${y - H() / 2}px)`;
-    const at = e => { const r = sc.getBoundingClientRect(); light(e.clientX - r.left - 5, e.clientY - r.top - 5); };
+    const at = e => { const r = sc.getBoundingClientRect(); light(e.clientX - r.left, e.clientY - r.top);
+      let hot = null, best = W() * .05; $$(".piece").forEach(b => { const d = Math.hypot(b.offsetLeft - (e.clientX - r.left - 5), b.offsetTop - (e.clientY - r.top - 5)); if (d < best) { best = d; hot = b; } });
+      $$(".piece").forEach(b => { if (b === hot && !b.classList.contains("hot1")) sfx.tick(); b.classList.toggle("hot1", b === hot); }); };
     light(W() / 2, H() / 2); sc.onpointermove = at; sc.onpointerdown = at;
     PIECES.forEach(([x, y], i) => { if (S.pieces.includes(i)) return;
       const b = document.createElement("button"); b.className = "piece"; b.style.cssText = `left:${x}%;top:${y}%`; b.setAttribute("aria-label", "חתיכת נייר");
@@ -760,7 +766,7 @@ const VIEW = {
         if (S.pieces.length === 6) { sfx.good(); nt.style.opacity = 0; $$(".peep").forEach(p => p.remove()); flash(); say("מצאתם הכול, והאור חזר!", "ok"); later(() => go("letter"), 1500); }
         else say(["חתיכה ראשונה! חפשו גם על הרצפה.", "עוד אחת! בדקו גם ליד הארוניות.", "אתם באמצע!", "כמעט שם!", "נשארה חתיכה אחת!"][S.pieces.length - 1], "ok"); };
       $("#ps").append(b); });
-    say("הזיזו את הפנס, ולחצו על חתיכות הנייר");
+    say("הזיזו את הפנס. כשפתק מהבהב, לחצו עליו!");
     hintFn = () => { const i = PIECES.findIndex((_, i) => !S.pieces.includes(i)); if (i < 0) return; const g = document.createElement("div"); g.className = "glow"; g.style.cssText = `left:${PIECES[i][0]}%;top:${PIECES[i][1]}%`; sc.append(g); setTimeout(() => g.remove(), 2200); say("ראיתם את האור הירוק? חפשו שם.", "hint"); };
   },
 
