@@ -279,7 +279,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 /* bonus */
 .goalbox{position:relative;width:min(100%,calc((100dvh - 232px)*2));aspect-ratio:2/1;border:5px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 0 0 4px #3f8ccc,0 18px 50px rgba(0,0,0,.6)}
 .goalbox>svg{width:100%;height:100%;display:block}
-.zones{position:absolute;left:20%;top:12%;width:60%;height:48%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;direction:ltr}
+.zones{position:absolute;left:50%;top:12%;height:48%;aspect-ratio:5/2;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;direction:ltr}
 .zones button{background:radial-gradient(circle,rgba(198,255,61,0) 30%,transparent);border:3px solid transparent;border-radius:16px}
 .zones button:hover{background:radial-gradient(circle,rgba(198,255,61,.65),transparent 60%);border-color:var(--lime)}
 .tally{display:flex;gap:5px;direction:ltr}.tally i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);background:#45648a}.tally .g{background:var(--lime)}.tally .s{background:var(--red)}
@@ -317,12 +317,12 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .sign{font-family:var(--head);font-weight:900;font-size:25px;color:var(--lime);background:rgba(4,16,31,.85);border-radius:14px;padding:4px 22px}
 
 /* the final */
-.fin{width:min(100%,calc((100dvh - 262px)*2))}
+.fin{width:min(100%,calc((100dvh - 326px)*2))}
 .cue{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:4px 22px;font-size:21px;font-weight:600;text-align:center;margin:6px 0 9px;box-shadow:0 4px 0 var(--ink)}
 .vals{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .vals span{border:3px solid var(--ink);border-radius:12px;background:#24466f;color:#a9c3e2;padding:2px 13px;font-weight:600;font-size:17px}
 .vals .now{background:#fff;color:var(--ink)}.vals .won1{background:var(--lime);color:var(--ink);animation:hit .5s}
-.ov{position:absolute;inset:0;direction:ltr}
+.ov{position:absolute;top:0;left:50%;height:100%;aspect-ratio:2/1;transform:translateX(-50%);direction:ltr}
 .ov>*{position:absolute;direction:rtl}
 .bub{transform:translate(-50%,-50%);background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:6px 16px;font-weight:600;font-size:clamp(12px,1.55vw,21px);line-height:1.2;box-shadow:0 5px 0 var(--ink);max-width:31%;animation:bub .35s cubic-bezier(.3,1.8,.5,1)}
 @keyframes bub{from{transform:translate(-50%,-50%) scale(.2)}}
@@ -461,8 +461,7 @@ button.card:hover .ic{animation:hit .5s}
 /* a phone or a tall window */
 @media (max-aspect-ratio:1/1){.bd{--u:1.42vw;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"s" "h" "a" "l" "f"}.bd header{justify-content:center;padding:10px}.steps3{grid-template:none;grid-auto-flow:row;gap:5px;padding:8px 12px}.way{flex-wrap:wrap;gap:4px 14px}.way p{font-size:15px;gap:5px}.steps3 i{width:21px;height:21px;font-size:13px}.steps3 .cw{grid-area:auto;height:auto;font-size:24px!important;justify-self:start;padding:0 14px}.bd h1{font-size:9vw}.led,.solo .led{margin:10px 14px}.arena{min-height:calc(var(--u)*40)}.bd footer{flex-direction:column;padding:8px 14px;gap:8px;align-items:stretch}.goal{font-size:15px}.goal b,.goal .bnext b{font-size:18px}.blane{height:14px}.tools{justify-content:center}.rows{height:calc(var(--u)*6*var(--n,6))}.none .intro{inset:13vh 0 12vh}.intro>p{font-size:22px}.intro .how{font-size:17px;padding:0 20px}.letters b{min-width:12vw;height:16vw;font-size:12vw}.desk{bottom:92px}.desk .field{width:44%}.desk .num{width:27%}}
 /* hold and let go */
-.fin:has(+.ctl .hold){width:min(100%,calc((100dvh - 384px)*2))}
-@media (max-width:820px){.fin:has(+.ctl .hold){width:100%}}
+.fin:has(+.ctl .hold){width:min(100%,calc((100dvh - 400px)*2))}
 .hold{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(720px,94vw)}
 .loud{position:relative;width:100%;height:46px;border:4px solid var(--ink);border-radius:23px;background:#12325a;direction:rtl}
 .loud i{position:absolute;right:0;top:0;bottom:0;width:0;border-radius:19px;background:linear-gradient(#ffe37a,#ff9a1f)}
@@ -508,7 +507,7 @@ button.card:hover .ic{animation:hit .5s}
   .ahud{gap:7px}.hearts2 svg{width:24px;height:24px}.mult{padding:0 8px}.mult b{font-size:20px}.mult i{width:46px}.got{font-size:14px}.got b{font-size:18px}.ahud .rank small{display:none}.rank{font-size:14px;padding:2px 9px}.rank b{font-size:15px}.rank i{width:70px}
   .acue{font-size:16px}.stage{width:100%;aspect-ratio:auto;height:calc(100dvh - 330px);min-height:340px}.stage.s-pen{aspect-ratio:2/1;height:auto;min-height:0}.stage.s-pen:has(.overc){aspect-ratio:auto;height:340px}.wb{max-width:46cqw}.overc p{font-size:18px}.holes{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}.hole span svg{max-width:70%}.pads{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.pad svg{height:20cqh}.blk svg{height:12cqh}
   .say{font-size:20px}.say span{gap:8px;padding:6px 10px 6px 14px}
-  .cue{font-size:17px;padding:4px 10px}.fin{width:100%}.vals span{font-size:14px;padding:1px 7px}.bub{padding:3px 8px;border-width:3px;border-radius:12px;max-width:38%}.brick{border-width:2px}
+  .cue{font-size:17px;padding:4px 10px}.fin{width:min(100%,max(270px,calc((100dvh - 330px)*2)))}.fin:has(+.ctl .hold){width:min(100%,max(270px,calc((100dvh - 372px)*2)))}.vals span{font-size:14px;padding:1px 7px}.bub{padding:3px 8px;border-width:3px;border-radius:12px;max-width:38%}.brick{border-width:2px}
   .cap{font-size:19px;padding:10px 14px}.cell .team div{margin:0 -5px}.steps{gap:6px}.steps div{border-radius:12px;padding:4px;border-width:3px}.brief .panel{grid-template-columns:minmax(0,1fr);gap:10px}.brief .who{width:110px;margin:auto}.brief p{font-size:18px}.steps div{font-size:14px}
   body{font-size:17px}h2{font-size:29px}
   .bar{flex-wrap:wrap;padding:6px 8px;gap:7px}.task{order:9;flex-basis:100%;font-size:17px}.shirts{flex:1}.shirts svg{width:28px;height:28px}
@@ -519,14 +518,14 @@ button.card:hover .ic{animation:hit .5s}
   .scene{width:100%}.obj b,.mark{display:none}
   .spotlist{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:18px}.spotlist .btn{padding:8px 6px 10px}
   .phone{height:auto;max-height:42dvh;border-radius:28px}.face{width:84px}
-  .pitch,.goalbox{width:100%}.mend{grid-template-columns:1fr;gap:14px;margin-top:8px}.mend .note{padding:8px;gap:3px}.mend .note li{min-height:38px;font-size:16px;padding:2px 9px}.mend .note .next{font-size:18px}.pile{gap:9px}.pap{font-size:17px;padding:8px 12px}
+  .pitch,.goalbox:not(.fin){width:100%}.mend{grid-template-columns:1fr;gap:14px;margin-top:8px}.mend .note{padding:8px;gap:3px}.mend .note li{min-height:38px;font-size:16px;padding:2px 9px}.mend .note .next{font-size:18px}.pile{gap:9px}.pap{font-size:17px;padding:8px 12px}
   .seats{gap:3px}.seat{height:88px;min-width:0;padding:1px;border-width:3px}.seat svg{width:48px;height:48px}.ch svg{width:46px;height:46px}.pool{gap:7px}
   .hooks,.tray{gap:5px;min-height:64px}.vault{padding:14px 8px}.hook,.tray button{width:18%;height:auto;aspect-ratio:1;border-width:3px;border-radius:12px}
   .btn.big{font-size:25px;padding:14px 30px 17px}.team,.party{height:16dvh}.team div{margin:0 -8px}.party div{margin:0 -11px}.party{height:13.5dvh!important}.dial p{font-size:15px;min-height:84px}.story{font-size:18px;padding:10px 16px}
 }
 @media (max-height:700px) and (min-width:821px){
-  .hold{gap:9px}.loud{height:36px}.ctl .btn.holdb{min-height:58px;font-size:26px;padding:5px 16px 8px}.ctl .h-go .btn.holdb{font-size:32px}.fin:has(+.ctl .hold){width:min(100%,calc((100dvh - 330px)*2))}
-  .cue{font-size:19px;margin:3px 0 6px;padding:2px 18px}.ctl{margin-top:7px;min-height:52px}.ctl .btn{padding:7px 22px 9px;font-size:20px}.ctl .btn.big{padding:7px 34px 10px;font-size:24px}.fin{width:min(100%,calc((100dvh - 268px)*2))}
+  .hold{gap:9px}.loud{height:36px}.ctl .btn.holdb{min-height:58px;font-size:26px;padding:5px 16px 8px}.ctl .h-go .btn.holdb{font-size:32px}.fin:has(+.ctl .hold){width:min(100%,calc((100dvh - 334px)*2))}
+  .cue{font-size:19px;margin:3px 0 6px;padding:2px 18px}.ctl{margin-top:7px;min-height:52px}.ctl .btn{padding:7px 22px 9px;font-size:20px}.ctl .btn.big{padding:7px 34px 10px;font-size:24px}.fin{width:min(100%,calc((100dvh - 284px)*2))}
   h2{font-size:33px}main{padding:7px 18px}.say{margin-top:6px;min-height:48px;font-size:24px}.say span{padding-block:4px}.say span::before{width:32px;height:32px}.top p{margin-top:1px}
   .panel{padding:14px 24px}.finish{gap:6px}.finish .btn{padding:8px 22px 10px;font-size:20px}.finish .btn.big{font-size:25px;padding:9px 38px 12px}.finish .party{height:27dvh;margin-top:26px}.sign{font-size:21px}.small{font-size:15px;padding:3px 14px}.learn{font-size:16px}
   .story{font-size:18px;padding:8px 22px}.btn.big{font-size:27px;padding:12px 40px 15px}.team{height:25dvh}.logo{max-height:30dvh}.start{gap:5px}.start .field{padding:5px 14px;font-size:21px}.prize .panel{margin:6px 0 14px;font-size:20px}
@@ -551,6 +550,10 @@ button.card:hover .ic{animation:hit .5s}
 @media (max-width:820px){.mission{--rest:300px}.mbox h2{padding:7px 14px 9px}.cue,.top p{font-size:19px;padding:4px 12px 5px}.acue{font-size:19px}}
 @media (max-height:700px) and (min-width:821px){.cue,.top p{font-size:23px;padding:2px 20px 4px}.acue{min-height:38px}.mbox{gap:9px}.mission{--rest:226px}}
 @media (max-height:520px){.mission{--rest:200px}.mbox{gap:6px}.mbox h2{font-size:24px;padding:4px 16px 6px}.brief .mst{font-size:16px}.btn.big.mgo{font-size:22px;padding:7px 24px 9px}}
+/* whose turn */
+.wt{filter:brightness(.58) saturate(.5)}.nw{animation:nwj .45s infinite alternate}@keyframes nwj{to{transform:translateY(-9px)}}
+.whot.lit{background:radial-gradient(closest-side,transparent 45%,rgba(255,226,120,.6))}
+.whot.lit::before{content:"";position:absolute;left:50%;top:-30%;width:0;height:0;border:solid transparent;border-width:22px 17px 0;border-top-color:var(--lime);transform:translateX(-50%);filter:drop-shadow(0 0 3px var(--ink)) drop-shadow(0 0 3px var(--ink));animation:arw .45s infinite alternate}@keyframes arw{to{transform:translate(-50%,8px)}}
 /* effects */
 .lite *,.lite::after,.lite::before{animation-iteration-count:1!important}
 .lite .beam,.lite .mote,.lite .rays,.lite .rain{animation:none!important}
@@ -1173,7 +1176,7 @@ const VIEW = {
     const man = (n, x, w = 120, m, cls = "", foot = 496) => `<g class="${cls}"><svg x="${x - w / 2}" y="${foot - w * 1.5625}" width="${w}" height="${w * 1.5625}" viewBox="0 0 160 250">${figure(n, false, m).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></g>`;
     const place = (x, y, s = 1.5) => { fl = null; Object.assign(b, {x, y, s, r: 0}); };
     const fly = (x, y, s, d, arc, cb) => { fl = {x0: b.x, y0: b.y, s0: b.s, x, y, s, d, arc, t: 0, cb}; sfx.kick(); };
-    const px = (x, y) => { const q = $("#gb").getBoundingClientRect(); return [q.left + x / 1000 * q.width, q.top + y / 500 * q.height]; };
+    const px = (x, y) => { const q = ov.getBoundingClientRect(); return [q.left + x / 1000 * q.width, q.top + y / 500 * q.height]; };
     const add = (tag, cls, css, html, f) => { const e = document.createElement(tag); e.className = cls; e.style.cssText = css; e.innerHTML = html; if (f) e.onclick = f; ov.append(e); return e; };
     const cue = t => $("#cu").textContent = t;
     const loop = now => { const dt = Math.max(0, Math.min(50, now - last)); last = now;
@@ -1242,10 +1245,10 @@ const VIEW = {
         hintFn = () => say("לוחצים, לא עוזבים, ומחכים. כשהכפתור נהיה ירוק וכתוב בו \"עכשיו לעזוב!\", עוזבים.", "hint"); },
       /* 5: everyone adds power, and nobody is left out, not even the robot */
       () => { cue("לחצו על מי שמואר!"); rob.v = .3; rob.sway = 1; const X = {owl: 80, frog: 215, fox: 345, bear: 655, rabbit: 785, hog: 920}; place(500, 440, 1);
-        $("#act").innerHTML = Object.keys(X).map(n => man(n, X[n], 112)).join(""); const Q = [...shuffle(["owl","frog","fox","bear","rabbit"]), "hog"]; let k = 0;
-        const H = {}; Object.keys(X).forEach(n => { H[n] = add("button", "hot", `left:${X[n] / 10 - 6}%;top:62%;width:12%;height:38%`, "", () => { if (k > 5) return; if (n !== Q[k]) return say(`עכשיו התור של ${NAMES[Q[k]]}`); H[n].classList.remove("lit"); k++; const m = px(X[n], 400), c = px(500, 420); burst(m[0], m[1], 22, {k: "o"}); ring(c[0], c[1], "#ffd23f", 60 + k * 25); sfx.step(k * 2); award(10, m); b.s = 1 + k * .33; b.y = 440 - k * 7; $("#aura").setAttribute("r", 20 + k * 2); shake();
-          if (k < 6) return H[Q[k]].classList.add("lit"); ov.innerHTML = ""; cue("כל השישה נתנו כוח. עכשיו יחד!"); ct.innerHTML = `<button class="btn big" id="mega">בעיטה של כולם!</button>`; $("#mega").focus({preventScroll: true}); $("#mega").onclick = mega; }); H[n].setAttribute("aria-label", NAMES[n]); });
-        H[Q[0]].classList.add("lit");
+        $("#act").innerHTML = Object.keys(X).map(n => man(n, X[n], 112, undefined, "wt p-" + n)).join(""); const turnOf = n => { $$("#act .nw").forEach(e => e.classList.remove("nw")); const e = $("#act .p-" + n); if (e) { e.classList.remove("wt"); e.classList.add("nw"); } H[n].classList.add("lit"); }; const Q = [...shuffle(["owl","frog","fox","bear","rabbit"]), "hog"]; let k = 0;
+        const H = {}; Object.keys(X).forEach(n => { H[n] = add("button", "hot whot", `left:${X[n] / 10 - 6}%;top:62%;width:12%;height:38%`, "", () => { if (k > 5) return; if (n !== Q[k]) return say(`עכשיו התור של ${NAMES[Q[k]]}`); H[n].classList.remove("lit"); k++; const m = px(X[n], 400), c = px(500, 420); burst(m[0], m[1], 22, {k: "o"}); ring(c[0], c[1], "#ffd23f", 60 + k * 25); sfx.step(k * 2); award(10, m); b.s = 1 + k * .33; b.y = 440 - k * 7; $("#aura").setAttribute("r", 20 + k * 2); shake();
+          if (k < 6) return turnOf(Q[k]); $$("#act .nw").forEach(e => e.classList.remove("nw")); ov.innerHTML = ""; cue("כל השישה נתנו כוח. עכשיו יחד!"); ct.innerHTML = `<button class="btn big" id="mega">בעיטה של כולם!</button>`; $("#mega").focus({preventScroll: true}); $("#mega").onclick = mega; }); H[n].setAttribute("aria-label", NAMES[n]); });
+        turnOf(Q[0]);
         const mega = () => { ct.innerHTML = ""; rob.sway = 0; rob.to = 0; rob.v = .8; sfx.whoosh(); fly(500, 180, 2.2, 620, 20, () => { flash(); sfx.boom(); shake(); const [x, y] = px(500, 180); burst(x, y, 140, {v: 17, d: .01, s: 14}); ring(x, y, "#ffd23f", 420); ring(x, y, "#fff", 260); $("#aura").setAttribute("r", 0); place(700, 280, .9); bot("#ffd23f", "<g></g>"); $("#rb").classList.add("dizzy"); sfx.cheer(); shout("שברתם את החרם!"); award(150, [x, y]);
           later(() => { cue("אבל רגע, הרובוט נשאר לבד..."); add("div", "bub", "left:50%;top:9%", "גם אני רק רציתי שישחקו איתי"); ct.innerHTML = `<button class="btn green big" id="inv">בוא לשחק איתנו!</button>`; $("#inv").focus({preventScroll: true}); $("#inv").onclick = () => { runClock(); S.time = Math.max(1000, elapsed()); S.kick = 5; S.done.final = 1; save(); showClock(); vals(); ov.innerHTML = ct.innerHTML = ""; bot("#c6ff3d", LOVE); const q = px(500, 190); burst(q[0], q[1], 60, {k: "o", c: ["#ff3d4f","#ff9d94","#fff"], g: -.05, s: 16}); sfx.cheer(); shout("כולם בפנים!"); cue("אין חרם, גם לא על רובוט."); confetti(); later(() => go("end"), 3000); }; }, 1500); }); };
         hintFn = () => say("לחצו על מי שזוהר עכשיו.", "hint"); }
