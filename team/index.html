@@ -66,7 +66,6 @@ main.shake{animation:shake .4s}
 @keyframes breathe{50%{transform:scale(1.06)}}
 .btn.sm{font-size:18px;padding:8px 20px 10px;border-radius:16px}
 .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
-.speak{background:rgba(255,255,255,.18);border:3px solid currentColor;border-radius:12px;padding:3px 14px;font-size:16px;font-weight:600;min-height:42px}
 .panel{background:linear-gradient(#1b629f,#0d3764);border:4px solid var(--ink);border-radius:26px;box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 8px 0 var(--ink),0 18px 34px rgba(0,0,0,.4);padding:22px 26px}
 
 /* characters */
@@ -560,15 +559,6 @@ function wrong() { combo = 0; sfx.bad(); shake(); }
 function say(text, kind = "") { const el = $("#say"); if (el) { el.innerHTML = text ? "<span></span>" : ""; if (text) { el.firstChild.className = kind; el.firstChild.textContent = text; } } }
 const SAY = `<div class="say" id="say" aria-live="polite"></div>`;
 
-/* read aloud, only where the computer has a Hebrew voice */
-const heb = () => "speechSynthesis" in window && speechSynthesis.getVoices().find(v => /^(he|iw)/i.test(v.lang));
-if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => $$(".speak").forEach(b => b.hidden = !heb());
-const speakBtn = sel => `<button class="speak" data-speak="${sel}" ${heb() ? "" : "hidden"}>הקראה</button>`;
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-speak]"); if (!b) return;
-  const u = new SpeechSynthesisUtterance($(b.dataset.speak).innerText); u.lang = "he-IL"; u.voice = heb(); u.rate = .9;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
-});
 /* eyes and room follow the pointer */
 let lookT = 0; addEventListener("pointermove", e => { if (lookT || lite()) return; lookT = requestAnimationFrame(() => { lookT = 0; main.style.setProperty("--lx", (e.clientX / innerWidth * 2 - 1).toFixed(2)); main.style.setProperty("--ly", (e.clientY / innerHeight * 2 - 1).toFixed(2)); }); });
 /* slow computers get fewer moving parts */
@@ -594,7 +584,7 @@ function frame() {
 }
 let hintFn = () => {}, stops = [], moving = false;
 const later = (f, ms) => { const t = setTimeout(f, ms); stops.push(() => clearTimeout(t)); };
-function swap(v) { stops.forEach(f => f()); stops = []; if ("speechSynthesis" in window) speechSynthesis.cancel();
+function swap(v) { stops.forEach(f => f()); stops = [];
   save(); S.view = v; hintFn = () => {}; VIEW[v](); brief(v); frame(); save(); scrollTo(0, 0); }
 function go(v) { if (moving) return; stops.forEach(f => f()); stops = [];
   if (calm) return swap(v); moving = true; sfx.whoosh(); const w = $("#wipe"); w.style.visibility = "visible";
@@ -615,7 +605,7 @@ function prize(id, text) {
   main.innerHTML = `<div class="rays"></div><div class="prize"><h2>פתרתם! פתחו את התיבה</h2><button class="crate" id="crate" aria-label="פותחים את התיבה" style="margin-top:20px">${CRATE}</button></div>`;
   $("#hint").hidden = $("#back").hidden = true; confetti(); sfx.cheer(); $("#crate").focus({preventScroll: true});
   $("#crate").onclick = () => { const [x, y] = mid($("#crate")); sfx.boom(); flash(); shake(); burst(x, y, 110, {v: 15, d: .011, s: 13}); ring(x, y, "#ffd23f", 340);
-    main.innerHTML = `<div class="rays"></div><div class="prize"><div class="won">${shirt(i)}</div><h2>קיבלתם חולצה!</h2><div class="panel"><p id="pz">${text}</p></div><div class="row"><button class="btn" id="ok">ממשיכים</button>${speakBtn("#pz")}</div></div>`;
+    main.innerHTML = `<div class="rays"></div><div class="prize"><div class="won">${shirt(i)}</div><h2>קיבלתם חולצה!</h2><div class="panel"><p id="pz">${text}</p></div><div class="row"><button class="btn" id="ok">ממשיכים</button></div></div>`;
     frame(); $("#hint").hidden = $("#back").hidden = true; $("#shirts").children[i].classList.add("new"); setTimeout(() => { sfx.good(); award(100, [x, y * .45]); }, 350);
     $("#ok").onclick = () => go("room"); $("#ok").focus({preventScroll: true}); };
 }
@@ -718,7 +708,7 @@ const BRIEF = {
 };
 function brief(id) { if (!BRIEF[id] || S.seen[id]) return; const [n, m, t, a, b] = BRIEF[id];
   const e = document.createElement("div"); e.className = "brief"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", t);
-  e.innerHTML = `<div class="panel"><div class="who bob">${head(n, m)}</div><div><h2>${t}</h2><div id="br"><p>${a}</p><p class="do">${b}</p></div><div class="row"><button class="btn" id="go">הבנתי, מתחילים</button>${speakBtn("#br")}</div></div></div>`;
+  e.innerHTML = `<div class="panel"><div class="who bob">${head(n, m)}</div><div><h2>${t}</h2><div id="br"><p>${a}</p><p class="do">${b}</p></div><div class="row"><button class="btn" id="go">הבנתי, מתחילים</button></div></div></div>`;
   main.append(e); setTimeout(() => { const g = $("#go"); if (g) g.focus({preventScroll: true}); }, 420);
   $("#go").onclick = () => { S.seen[id] = 1; save(); sfx.good(); e.remove(); }; }
 
@@ -729,7 +719,7 @@ const VIEW = {
     <div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
       <div class="team">${["owl","frog","fox"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35}s">${figure(n)}</div>`).join("")}<div class="qm"><div class="gone">${figure("hog")}</div></div>${["bear","rabbit"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35+1}s">${figure(n)}</div>`).join("")}</div>
       <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול. <b>השעון רץ!</b></div>
-      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>${RESULTS ? `<p style="font-size:16px;font-weight:600;text-shadow:0 1px 4px #04101f">השם, הזמן והניקוד יופיעו על לוח התוצאות של הכיתה</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}${speakBtn("#story")}</div></div>`;
+      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>${RESULTS ? `<p style="font-size:16px;font-weight:600;text-shadow:0 1px 4px #04101f">השם, הזמן והניקוד יופיעו על לוח התוצאות של הכיתה</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}</div></div>`;
     const begin = () => { if (moving) return; if (old) { const n = S.run; S = fresh(); S.run = n + (n0 ? 1 : 0); save(); return go("start"); }
       const f = $("#nm"), v = f.value.trim(); if (!v) { sfx.bad(); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); f.placeholder = "קודם כותבים שם"; return f.focus(); }
       const n = S.run; S = fresh(); S.run = n; S.name = v; sfx.good(); go("tale"); };
@@ -745,7 +735,7 @@ const VIEW = {
       [() => `<svg viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1050" height="500" fill="#020816"/><path d="M525 0L250 500H800Z" fill="#ff3d4f" opacity=".22"/><svg x="385" y="14" width="280" height="500" viewBox="0 0 280 500">${DOOR().replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></svg>`, "טראח! האור נכבה, והדלת ננעלה. כתוב עליה: <b>נפתחת רק לקבוצה שלמה</b>."],
       [() => `<div class="steps"><div>${head("hog", "sad")}<span>1. מגלים למה קיפוד לא בא</span></div><div>${shirt(0)}<span>2. פותרים 5 חידות ואוספים 5 חולצות</span></div><div>${DOOR()}<span>3. פותחים את הדלת ומנצחים בגמר</span></div></div>`, "<b>המשימה שלכם:</b> להחזיר את קיפוד לקבוצה, ולנצח בגמר! כל רמז מוריד 50 נקודות, ומהירות נותנת בונוס."]
     ]; let k = 0;
-    const draw = () => { main.innerHTML = `<div class="tale"><div class="cell">${PAGES[k][0]()}</div><div class="cap" id="cap">${PAGES[k][1]}</div><div class="row"><button class="btn big" id="nx">${k < 3 ? "ממשיכים" : "נכנסים לחדר"}</button>${speakBtn("#cap")}</div></div>`; $("#nx").focus({preventScroll: true});
+    const draw = () => { main.innerHTML = `<div class="tale"><div class="cell">${PAGES[k][0]()}</div><div class="cap" id="cap">${PAGES[k][1]}</div><div class="row"><button class="btn big" id="nx">${k < 3 ? "ממשיכים" : "נכנסים לחדר"}</button></div></div>`; $("#nx").focus({preventScroll: true});
       if (k === 0) { sfx.cheer(); confetti(); } if (k === 1) tone(300, 0, .5, "triangle", .12, 160); if (k === 2) { sfx.slam(); shake(); } if (k === 3) sfx.good();
       $("#nx").onclick = () => { if (moving) return; sfx.click(); if (++k < 4) return draw(); S.t0 = Date.now() + 700; go("dark"); }; };
     draw();
@@ -877,7 +867,7 @@ const VIEW = {
   },
 
   radio() {
-    main.innerHTML = `<div class="storm" id="st"><div class="rain"></div></div><div class="talk"><div><div class="window" id="wn"></div><div class="hearts" id="hr" role="img"></div></div><div><div class="bubble"><p id="kp"></p>${speakBtn("#kp")}</div><div class="opts" id="op"></div></div></div>${SAY}`;
+    main.innerHTML = `<div class="storm" id="st"><div class="rain"></div></div><div class="talk"><div><div class="window" id="wn"></div><div class="hearts" id="hr" role="img"></div></div><div><div class="bubble"><p id="kp"></p></div><div class="opts" id="op"></div></div></div>${SAY}`;
     const SKY = ["#3b4a63","#3f6488","#4c8fc0","#5dc0ff","#8be0ff"]; let lockd = false;
     const mood = () => { const t = S.turn; $("#wn").style.background = SKY[t]; $("#st").style.opacity = [1, .65, .3, .08, 0][t]; $("#wn").innerHTML = head("hog", t < 2 ? "sad" : "", "bob"); $("#hr").innerHTML = [0,1,2,3].map(i => HEART(i < t)).join(""); $("#hr").setAttribute("aria-label", `האמון של קיפוד: ${t} מתוך 4`); };
     const line = s => { const k = $("#kp"); k.textContent = s; k.classList.remove("in"); void k.offsetWidth; k.classList.add("in"); };
