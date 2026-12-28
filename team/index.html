@@ -554,6 +554,12 @@ button.card:hover .ic{animation:hit .5s}
 .wt{filter:brightness(.58) saturate(.5)}.nw{animation:nwj .45s infinite alternate}@keyframes nwj{to{transform:translateY(-9px)}}
 .whot.lit{background:radial-gradient(closest-side,transparent 45%,rgba(255,226,120,.6))}
 .whot.lit::before{content:"";position:absolute;left:50%;top:-30%;width:0;height:0;border:solid transparent;border-width:22px 17px 0;border-top-color:var(--lime);transform:translateX(-50%);filter:drop-shadow(0 0 3px var(--ink)) drop-shadow(0 0 3px var(--ink));animation:arw .45s infinite alternate}@keyframes arw{to{transform:translate(-50%,8px)}}
+/* the code word page */
+.wpage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:min(20px,2.6dvh);width:min(100%,760px);text-align:center;background:rgba(4,16,31,.86);border:5px solid var(--ink);border-radius:32px;box-shadow:0 0 0 4px #3f8ccc,0 22px 60px rgba(0,0,0,.6);padding:min(34px,4.4dvh) 26px min(26px,3.4dvh);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.wpage h2{font-size:clamp(34px,min(6.4vw,9dvh),64px);line-height:1.1}
+.wsub{font-size:clamp(19px,2.6vw,27px);font-weight:600;color:var(--sun)}.wsub.bad{background:#c41c30;color:#fff;border-radius:14px;padding:5px 18px}
+.wpage .wbig{width:100%;max-width:560px;font-family:var(--head);font-weight:900;font-size:clamp(38px,min(8vw,11dvh),76px);line-height:1.15;padding:8px 14px 12px;border-width:6px;border-radius:26px;background:var(--sun);color:var(--ink)}
+.nowd{background:none;border:0;color:#cfe0f5;font-weight:500;font-size:18px;text-decoration:underline;text-underline-offset:4px;padding:8px 14px}.nowd:hover,.nowd:focus-visible{color:#fff}
 /* effects */
 .lite *,.lite::after,.lite::before{animation-iteration-count:1!important}
 .lite .beam,.lite .mote,.lite .rays,.lite .rain{animation:none!important}
@@ -754,7 +760,7 @@ const TASK = {
   bench: () => "ספסל השחקנים", radio: () => "מכשיר הקשר", door: () => "הדלת הנעולה", final: () => "הגמר הגדול", end: () => "ניצחתם!", arcade: () => "מגרש המשחקים", play: () => (ARC[S.game] || ARC.pen).name
 };
 function frame() {
-  $("#bar").hidden = ["start","tale","podium"].includes(S.view);
+  $("#bar").hidden = ["start","word","tale","podium"].includes(S.view);
   $("#back").hidden = !["phone","board","bench","radio","door","arcade","play"].includes(S.view);
   $("#back").textContent = S.view === "arcade" ? "חזרה לסיום" : S.view === "play" ? "כל המשחקים" : "חזרה לחדר";
   $("#hint").hidden = ["end","arcade","play"].includes(S.view); $("#how").hidden = !filmId();
@@ -985,13 +991,22 @@ const VIEW = {
     <div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
       <div class="team">${["owl","frog","fox"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35}s">${figure(n)}</div>`).join("")}<div class="qm"><div class="gone">${figure("hog")}</div></div>${["bear","rabbit"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35+1}s">${figure(n)}</div>`).join("")}</div>
       <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול. <b>השעון רץ!</b></div>
-      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה">${RESULTS ? `<input class="field" id="wd" maxlength="16" autocomplete="off" placeholder="מילת הקוד מהלוח" aria-label="מילת הקוד מהלוח">` : ""}</label>${RESULTS ? `<p class="cue wcue" id="wq" aria-live="polite">יש מילת קוד על הלוח בכיתה? כתבו אותה, והשם והניקוד שלכם יופיעו שם. אין? משחקים בלי.</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}</div></div>`;
+      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}</div></div>`;
     const begin = () => { if (moving) return; if (old) { const n = S.run; S = fresh(); S.run = n + (n0 ? 1 : 0); save(); return go("start"); }
       const f = $("#nm"), v = f.value.trim(); if (!v) { sfx.bad(); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); f.placeholder = "קודם כותבים שם"; return f.focus(); }
-      const w = $("#wd"), word = w ? w.value.trim() : "", start = x => { const n = S.run; S = fresh(); S.run = n; S.name = v; S.word = x; sfx.good(); go("tale"); }; if (!word) return start("");
-      const b = $("#new"); if (b.disabled) return; b.disabled = true; b.textContent = "בודקים..."; find(word).then(k => { if (S.view !== "start" || !$("#wd")) return; if (k) return start(plain(word)); b.disabled = false; b.textContent = "מתחילים!"; sfx.bad(); const q = $("#wq"); q.textContent = `אין לוח עם המילה "${word}". בדקו שוב מה כתוב על הלוח`; q.className = "cue wcue bad"; w.classList.remove("nope"); void w.offsetWidth; w.classList.add("nope"); w.focus(); w.select(); }); };
-    const n0 = S.done.letter; $("#new").onclick = begin; if (!old) { $("#nm").onkeydown = e => { if (e.key === "Enter") { const w = $("#wd"); if (w && $("#nm").value.trim() && !w.value) return w.focus(); begin(); } }; if ($("#wd")) $("#wd").onkeydown = e => { if (e.key === "Enter") begin(); }; }
+      const n = S.run; S = fresh(); S.run = n; S.name = v; sfx.good(); go(RESULTS ? "word" : "tale"); };
+    const n0 = S.done.letter; $("#new").onclick = begin; if (!old) { $("#nm").value = S.name || ""; $("#nm").onkeydown = e => { if (e.key === "Enter") begin(); }; }
     if (old) $("#cont").onclick = () => { sfx.click(); go(S.time ? "end" : S.done.door ? "final" : S.done.letter ? "room" : S.pieces.length === 6 ? "letter" : "dark"); };
+  },
+
+  /* the word on the board connects the player to the class. It has a page of its own, so nobody misses it */
+  word() {
+    main.innerHTML = `<div class="hero">${stadium()}</div><form class="wpage" id="wp"><h2>מה מילת הקוד?</h2><p class="wsub" id="wq" aria-live="polite">היא כתובה בגדול על הלוח בכיתה</p><input class="field wbig" id="wd" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="מילת הקוד מהלוח"><button class="btn big" id="wgo">נכנסים למשחק!</button><button type="button" class="nowd" id="nowd">אין לי מילת קוד, ממשיכים בלי</button></form>`;
+    const w = $("#wd"), b = $("#wgo"), q = $("#wq"); let left = false; setTimeout(() => w.focus({preventScroll: true}), 60);
+    const start = x => { if (left) return; left = true; S.word = x; save(); sfx.good(); go("tale"); }, bad = t => { sfx.bad(); q.textContent = t; q.className = "wsub bad"; w.classList.remove("nope"); void w.offsetWidth; w.classList.add("nope"); w.focus(); w.select(); };
+    $("#nowd").onclick = () => start("");
+    $("#wp").onsubmit = async e => { e.preventDefault(); if (b.disabled || left || moving) return; const t = w.value.trim(); if (!plain(t)) return bad("כתבו כאן את המילה שעל הלוח"); b.disabled = true; b.textContent = "בודקים...";
+      const k = await find(t); if (left || $("#wd") !== w) return; if (k) return start(plain(t)); b.disabled = false; b.textContent = "נכנסים למשחק!"; bad(`אין לוח עם המילה "${t}". בדקו שוב מה כתוב על הלוח`); };
   },
 
   tale() {
