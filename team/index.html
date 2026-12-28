@@ -272,6 +272,29 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 
 .obj[data-go=phone] b{bottom:14%}
 .obj[data-go=bench] .mark{left:17%}
+/* race */
+.clock{font-family:var(--head);font-weight:900;font-size:25px;background:var(--ink);color:var(--lime);border-radius:14px;padding:3px 14px;height:46px;display:flex;align-items:center;direction:ltr;font-variant-numeric:tabular-nums;min-width:92px;justify-content:center}
+.field{font:inherit;font-size:23px;font-weight:600;text-align:center;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:18px;padding:9px 16px;width:300px;max-width:88vw;box-shadow:inset 0 4px 0 rgba(4,16,31,.12)}
+.field::placeholder{color:#66758f;font-weight:500}.field:focus{outline:4px solid var(--lime);outline-offset:2px}
+.field.nope{animation:shake .4s;border-color:var(--red)}
+.result{display:flex;align-items:center;gap:18px;background:var(--ink);border:4px solid var(--sun);border-radius:20px;padding:5px 26px;font-family:var(--head);font-weight:900;font-size:30px;line-height:1.2}
+.result b{color:var(--sun);font-size:38px;direction:ltr}.place{border-color:var(--lime);gap:10px}.place svg{height:42px;width:auto}
+.rmv{background:none;border:0;padding:0;font:inherit;color:inherit}.rmv:hover{text-decoration:line-through}
+.podium{position:relative;z-index:2;width:100%;max-width:1180px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:100%;justify-content:center}
+.podium h1{font-family:var(--head);font-weight:900;font-size:clamp(38px,6vw,78px);line-height:1;color:var(--sun);text-shadow:0 5px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink),3px 4px 0 var(--ink),-3px 4px 0 var(--ink)}
+.stand{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;direction:ltr;height:min(56dvh,500px)}
+.stand>div{width:min(300px,31%);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
+.stand .cup{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.stand .cup svg{height:min(100%,170px);max-width:80%}.stand .p1 .cup svg{height:min(100%,220px)}
+.stand .full .cup{animation:won .7s cubic-bezier(.2,1.5,.4,1)}.stand .p1.full .cup svg{animation:breathe 1.6s infinite}
+.block{width:100%;border:5px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:9px 8px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 5px 0 rgba(255,255,255,.5);color:var(--ink);direction:rtl;font-family:var(--head);font-weight:900}
+.block .nm{font-size:clamp(18px,2.4vw,31px);line-height:1.12;overflow-wrap:anywhere}.block .tm{font-size:clamp(20px,2.9vw,38px);line-height:1.1;direction:ltr}.block .pl{font-size:19px;opacity:.75}
+.p1 .block{height:58%;background:linear-gradient(#fff0a0,#ffc21e 60%,#e08e00)}.p2 .block{height:45%;background:linear-gradient(#fff,#c4d0e2 60%,#8b9ab5)}.p3 .block{height:36%;background:linear-gradient(#ffd9b0,#d98a4a 60%,#a85a1e)}
+.others{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:600}
+.others span,.rm{background:rgba(4,16,31,.88);border:2px solid #4b6a92;border-radius:12px;padding:4px 14px;color:#fff}
+.entry{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:rgba(4,16,31,.88);border-radius:20px;padding:10px 18px;font-weight:600}
+.entry .field{width:220px;font-size:20px;padding:6px 10px}.entry .num{width:76px}
+
 /* story and briefings */
 .tale{position:relative;z-index:2;width:100%;max-width:1060px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .cell{position:relative;width:min(100%,calc((100dvh - 250px)*2.1));aspect-ratio:2.1/1;border:6px solid #fff;outline:5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--night);animation:cell .45s cubic-bezier(.3,1.5,.5,1);box-shadow:0 18px 40px rgba(0,0,0,.6)}
@@ -307,7 +330,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
   .cap{font-size:19px;padding:10px 14px}.cell .team div{margin:0 -5px}.steps{gap:6px}.steps div{border-radius:12px;padding:4px;border-width:3px}.brief .panel{grid-template-columns:minmax(0,1fr);gap:10px}.brief .who{width:110px;margin:auto}.brief p{font-size:18px}.steps div{font-size:14px}
   body{font-size:17px}h2{font-size:29px}
   .bar{flex-wrap:wrap;padding:6px 8px;gap:7px}.task{order:9;flex-basis:100%;font-size:17px}.shirts{flex:1}.shirts svg{width:28px;height:28px}
-  .pill{padding:3px 9px;font-size:15px;min-height:42px}.score{min-width:78px;font-size:19px;height:42px;padding:2px 8px}.score svg{width:24px;height:24px}
+  .pill{padding:3px 9px;font-size:15px;min-height:42px}.score{min-width:70px;font-size:18px;height:42px;padding:2px 8px}.clock{min-width:62px;font-size:18px;height:42px;padding:2px 8px}.shirts svg{width:22px;height:22px}.result{font-size:21px;padding:5px 14px;gap:10px}.result b{font-size:27px}.entry .field{width:170px}.score svg{width:24px;height:24px}
   main{padding:10px;justify-content:flex-start}
   .duo,.duo.wide,.talk{grid-template-columns:minmax(0,1fr);gap:16px}
   .talk .window{width:170px;margin:5px auto}.bubble{font-size:20px;min-height:70px}.bubble::after{display:none}
@@ -322,7 +345,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 @media (max-height:700px) and (min-width:821px){
   h2{font-size:33px}main{padding:7px 18px}.say{margin-top:6px;min-height:48px}.top p{margin-top:1px}
   .sheet{height:372px;margin-top:6px}.strip{height:56px}.panel{padding:14px 24px}.finish{gap:6px}.finish .btn{padding:8px 22px 10px;font-size:20px}.finish .btn.big{font-size:25px;padding:9px 38px 12px}.finish .party{height:27dvh;margin-top:26px}.sign{font-size:21px}.small{font-size:15px;padding:3px 14px}.learn{font-size:16px}
-  .story{font-size:18px;padding:8px 22px}.btn.big{font-size:27px;padding:12px 40px 15px}.prize .panel{margin:6px 0 14px;font-size:20px}
+  .story{font-size:18px;padding:8px 22px}.btn.big{font-size:27px;padding:12px 40px 15px}.team{height:25dvh}.logo{max-height:30dvh}.start{gap:5px}.start .field{padding:5px 14px;font-size:21px}.prize .panel{margin:6px 0 14px;font-size:20px}
 }
 .lite *,.lite::after,.lite::before{animation-iteration-count:1!important}
 .lite .beam,.lite .mote,.lite .rays,.lite .rain{animation:none!important}
@@ -335,6 +358,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
   <button id="back" class="pill">חזרה לחדר</button>
   <div class="task" id="task" aria-live="polite"></div>
   <div class="shirts" id="shirts" role="img"></div>
+  <div class="clock" id="clock" role="timer" aria-label="זמן"></div>
   <div class="score" id="score" role="img"></div>
   <button id="sound" class="pill" aria-pressed="true">צליל: פועל</button>
   <button id="hint" class="pill hintb">רמז</button>
@@ -346,7 +370,9 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 <script>
 "use strict";
 const PLEDGE = "https://www.sisma360.com/amana";
-const KEY = "locker-room-v2";
+/* Address of the teacher's own results script (Google Apps Script). Empty: the board is filled in by hand */
+const RESULTS = "";
+const KEY = "locker-room-v3";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const main = $("#main"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -358,7 +384,7 @@ $("#defs").innerHTML = rad("gFox","#ffb25e","#ff7a1a","#c94300") + rad("gBear","
   + rad("gFrog","#b4f56a","#58c234","#22801c") + rad("gSpk","#a87c55","#6b4527","#372010") + rad("gFace","#ffe9cd","#f7cf9e","#d29a63") + rad("gCream","#ffffff","#fff1dc","#e2c39d") + rad("gSun","#fff3a6","#ffd23f","#ff9d0a")
   + rad("gBall","#ffffff","#f1f4fa","#9fadc6") + rad("gRed","#ff9d94","#f0384b","#a30f25") + rad("gGrey","#ffffff","#c4d0e2","#74839f")
   + lin("gJer","#ffb03d","#ff7a1a","#d94800") + lin("gOff","#35557f","#1c3557") + lin("gGrass","#46c95a","#1f9a43") + lin("gLock","#4fb0ef","#1f74b8","#0f4a80") + lin("gDoor","#ff6a75","#d32a3c","#8d1526") + lin("gWood","#f7b76c","#b9672a","#8a4313")
-  + lin("gWall","#0c3157","#15508a","#0d3a68") + lin("gFloor","#2a5f94","#0d2c50","#071a33") + lin("gSky","#04132b","#0d3f74","#2a86bd") + lin("gGold","#fff3a6","#ffc21e","#c97a00") + lin("gMetal","#f4f8ff","#a5b4cc","#5f6f8b") + lin("gScr","#0c5a3c","#0a3d33")
+  + lin("gWall","#0c3157","#15508a","#0d3a68") + lin("gFloor","#2a5f94","#0d2c50","#071a33") + lin("gSky","#04132b","#0d3f74","#2a86bd") + lin("gBrz","#ffd9b0","#d98a4a","#8a4313") + lin("gGold","#fff3a6","#ffc21e","#c97a00") + lin("gMetal","#f4f8ff","#a5b4cc","#5f6f8b") + lin("gScr","#0c5a3c","#0a3d33")
   + `<pattern id="crowd" width="150" height="66" patternUnits="userSpaceOnUse"><rect width="150" height="66" fill="#0c2747"/>${Array.from({length:24}, (_, i) => `<circle cx="${(i % 8) * 19 + (i >> 3) * 7 + 7}" cy="${(i >> 3) * 22 + 13}" r="7.5" fill="${["#ffd23f","#ff7a1a","#e9f2ff","#5dc0ff","#c6ff3d","#ff5b6b","#2b6aa3"][(i * 5 + (i >> 3)) % 7]}"/>`).join("")}<rect width="150" height="66" fill="#071a33" opacity=".35"/></pattern>`;
 
 /* ---------- characters ---------- */
@@ -398,6 +424,9 @@ const BALLG = `<circle r="20" fill="url(#gBall)" stroke="${O}" stroke-width="3"/
 const STAR = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5.4 11.4 12.6 1.7-9.2 8.6 2.3 12.4L20 30l-11.1 6.1 2.3-12.4L2 15.1l12.6-1.7Z" fill="url(#gGold)" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 16l6-1 2-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>`;
 const HEART = on => `<svg viewBox="0 0 40 40" class="${on ? "on" : ""}" aria-hidden="true"><path d="M20 36C6 26 3 19 3 13 3 7 8 3 12.500 3 16 3 19 5 20 9 21 5 24 3 27.500 3 32 3 37 7 37 13 37 19 34 26 20 36Z" fill="${on ? "url(#gRed)" : "#12325a"}" stroke="${O}" stroke-width="3"/>${on ? `<ellipse cx="12" cy="12" rx="4" ry="3" fill="#fff" opacity=".7"/>` : ""}</svg>`;
 
+const CUP = g => `<svg viewBox="0 0 160 180" aria-hidden="true"><g ${G}><path d="M34 26Q4 24 10 58 18 88 52 90M126 26Q156 24 150 58 142 88 108 90" fill="none" stroke-width="20"/><path d="M34 26Q4 24 10 58 18 88 52 90M126 26Q156 24 150 58 142 88 108 90" fill="none" stroke="url(#${g})" stroke-width="11"/><path d="M66 104H94V138H66Z" fill="url(#${g})"/><path d="M30 10H130Q134 104 80 112 26 104 30 10Z" fill="url(#${g})"/><path d="M40 136H120V170H40Z" fill="url(#gWood)"/><path d="M80 34l8 17 18 2-13 13 3 18-16-9-16 9 3-18-13-13 18-2Z" fill="#fff"/></g><path d="M44 24Q44 66 58 86" stroke="#fff" stroke-width="8" fill="none" opacity=".65" stroke-linecap="round"/></svg>`;
+const CUPS = ["gGold","gMetal","gBrz"], PLACES = ["מקום ראשון","מקום שני","מקום שלישי"];
+
 /* ---------- stadium ---------- */
 const stadium = () => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1600" height="900" fill="url(#gSky)"/>
   <path d="M0 330Q800 190 1600 330V600H0Z" fill="url(#crowd)" stroke="${O}" stroke-width="6"/><path d="M0 330Q800 190 1600 330" fill="none" stroke="#5dc0ff" stroke-width="10"/><path d="M0 460Q800 340 1600 460" fill="none" stroke="${O}" stroke-width="14"/><path d="M0 460Q800 340 1600 460" fill="none" stroke="#ff7a1a" stroke-width="6"/>
@@ -406,16 +435,24 @@ const stadium = () => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax
   <rect y="612" width="1600" height="288" fill="url(#gGrass)"/>${Array.from({length:8}, (_, i) => `<path d="M${800+(i-4)*150} 612L${800+(i-4)*330} 900H${800+(i-3.5)*330}L${800+(i-3.5)*150} 612Z" fill="#fff" opacity=".09"/>`).join("")}<ellipse cx="800" cy="770" rx="330" ry="80" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/><path d="M0 660H1600" stroke="#fff" stroke-width="6" opacity=".6"/></svg>`;
 
 /* ---------- state ---------- */
-const fresh = () => ({pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, ms: 0, score: 0, view: "start"});
-let S = fresh(), tick = Date.now(), snd = true, ac, combo = 0;
+const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, place: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, t0: 0, time: 0, name: "", run: 1, score: 0, view: "start"});
+let S = fresh(), snd = true, ac, combo = 0;
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
 const save = () => {
-  const now = Date.now();
-  if (S.view !== "start" && S.view !== "tale" && S.view !== "end" && S.view !== "bonus") S.ms += Math.min(now - tick, 120000);
-  tick = now;
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fmt = ms => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+const elapsed = () => S.time || (S.t0 ? Math.max(0, Date.now() - S.t0) : 0);
+const showClock = () => { const c = $("#clock"); if (c) c.textContent = fmt(elapsed()); };
+setInterval(showClock, 500);
+/* send the result once, and learn the place in the class */
+const talk = async body => { const q = await fetch(RESULTS, body ? {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)} : {}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!Array.isArray(j)) throw Error("bad reply"); return j; };
+async function report() { if (!RESULTS || S.sent || !S.time) return; const me = S, body = {id: S.id, n: S.name, t: S.time, r: S.run};
+  for (let i = 0; i < 6 && !me.sent; i++) { try { const l = await talk(body); me.sent = 1; me.place = 1 + l.filter(x => x.t < me.time).length; if (S === me) { save(); showPlace(1); } } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
+function showPlace(live) { const e = $("#place"); if (!e || !S.place) return; const top = S.place <= 3; e.hidden = false; e.innerHTML = top ? `${CUP(CUPS[S.place - 1])}<span>${PLACES[S.place - 1]} כרגע!</span>` : `<span>מקום ${S.place} כרגע</span>`; if (live && top) { sfx.cheer(); confetti(); } }
 
 /* ---------- sound ---------- */
 const audio = () => { if (!snd) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return ac; } catch (e) { return null; } };
@@ -493,14 +530,14 @@ const TASK = {
   bench: () => "ספסל השחקנים", radio: () => "מכשיר הקשר", door: () => "הדלת הנעולה", end: () => "ניצחתם!", bonus: () => "כולם בועטים"
 };
 function frame() {
-  $("#bar").hidden = S.view === "start" || S.view === "tale";
+  $("#bar").hidden = ["start","tale","podium"].includes(S.view);
   $("#back").hidden = !["phone","board","bench","radio","door","bonus"].includes(S.view);
   $("#back").textContent = S.view === "bonus" ? "חזרה לסיום" : "חזרה לחדר";
   $("#hint").hidden = ["end","bonus"].includes(S.view);
   $("#task").textContent = (TASK[S.view] || (() => ""))();
   $("#shirts").innerHTML = SHIRT.map((s, i) => shirt(i, !!S.done[s[2]])).join("");
   $("#shirts").setAttribute("aria-label", `חולצות שנמצאו: ${SHIRT.filter(s => S.done[s[2]]).length} מתוך 5`);
-  drawScore(S.score);
+  showClock(); drawScore(S.score);
 }
 let hintFn = () => {}, stops = [], moving = false;
 const later = (f, ms) => { const t = setTimeout(f, ms); stops.push(() => clearTimeout(t)); };
@@ -629,10 +666,13 @@ const VIEW = {
     main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
     <div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
       <div class="team">${["owl","frog","fox"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35}s">${figure(n)}</div>`).join("")}<div class="qm"><div class="gone">${figure("hog")}</div></div>${["bear","rabbit"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35+1}s">${figure(n)}</div>`).join("")}</div>
-      <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול!</div>
-      <div class="row" style="margin-top:8px">${old ? `<button class="btn big" id="cont">ממשיכים לשחק</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}${speakBtn("#story")}</div></div>`;
-    $("#new").onclick = () => { S = fresh(); tick = Date.now(); sfx.good(); go("tale"); };
-    if (old) $("#cont").onclick = () => { tick = Date.now(); sfx.click(); go(S.done.door ? "end" : S.done.letter ? "room" : S.pieces.length === 6 ? "letter" : "dark"); };
+      <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול. <b>השעון רץ!</b></div>
+      ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>${RESULTS ? `<p style="font-size:16px;font-weight:600;text-shadow:0 1px 4px #04101f">השם והזמן יופיעו על לוח התוצאות של הכיתה</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}${speakBtn("#story")}</div></div>`;
+    const begin = () => { if (moving) return; if (old) { const n = S.run; S = fresh(); S.run = n + (n0 ? 1 : 0); save(); return go("start"); }
+      const f = $("#nm"), v = f.value.trim(); if (!v) { sfx.bad(); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); f.placeholder = "קודם כותבים שם"; return f.focus(); }
+      const n = S.run; S = fresh(); S.run = n; S.name = v; sfx.good(); go("tale"); };
+    const n0 = S.done.letter; $("#new").onclick = begin; if (!old) $("#nm").onkeydown = e => { if (e.key === "Enter") begin(); };
+    if (old) $("#cont").onclick = () => { sfx.click(); go(S.done.door ? "end" : S.done.letter ? "room" : S.pieces.length === 6 ? "letter" : "dark"); };
   },
 
   tale() {
@@ -645,7 +685,7 @@ const VIEW = {
     ]; let k = 0;
     const draw = () => { main.innerHTML = `<div class="tale"><div class="cell">${PAGES[k][0]()}</div><div class="cap" id="cap">${PAGES[k][1]}</div><div class="row"><button class="btn big" id="nx">${k < 3 ? "ממשיכים" : "נכנסים לחדר"}</button>${speakBtn("#cap")}</div></div>`; $("#nx").focus({preventScroll: true});
       if (k === 0) { sfx.cheer(); confetti(); } if (k === 1) tone(300, 0, .5, "triangle", .12, 160); if (k === 2) { sfx.slam(); shake(); } if (k === 3) sfx.good();
-      $("#nx").onclick = () => { if (moving) return; sfx.click(); if (++k < 4) return draw(); go("dark"); }; };
+      $("#nx").onclick = () => { if (moving) return; sfx.click(); if (++k < 4) return draw(); S.t0 = Date.now() + 700; go("dark"); }; };
     draw();
   },
 
@@ -805,20 +845,42 @@ const VIEW = {
       main.innerHTML = `<div class="prize"><h2>קיפוד מושך מבחוץ. דחפו חזק מבפנים!</h2><div class="push" style="margin-top:12px"><div class="leaf l"></div><div class="leaf r"></div><div class="word">${[..."קבוצה"].map((c, i) => `<i style="animation-delay:${i * .12}s">${c}</i>`).join("")}</div></div><div class="power"><i style="width:0"></i></div><button class="btn big" id="out">לוחצים מהר!</button></div>`;
       $("#out").focus({preventScroll: true});
       $("#out").onclick = () => { if (n >= N) return; n++; sfx.step(n); sfx.kick(); shake(); $(".power i").style.width = n / N * 100 + "%"; $(".leaf.l").style.transform = `translateX(${-n * 2.4}%)`; $(".leaf.r").style.transform = `translateX(${n * 2.4}%)`; const [x, y] = mid($(".push")); burst(x, y, 14, {c: ["#fff3a6","#ffd23f","#fff"], k: "o", v: 10});
-        if (n === N) { S.done.door = 1; award(200, $("#out")); sfx.boom(); sfx.cheer(); $(".leaf.l").style.cssText = "transition:transform .6s;transform:translateX(-100%)"; $(".leaf.r").style.cssText = "transition:transform .6s;transform:translateX(100%)"; flash(); confetti(); later(() => { flash(); swap("end"); }, 900); } }; };
+        if (n === N) { S.done.door = 1; S.time = Math.max(1000, Date.now() - S.t0); showClock(); award(200, $("#out")); sfx.boom(); sfx.cheer(); $(".leaf.l").style.cssText = "transition:transform .6s;transform:translateX(-100%)"; $(".leaf.r").style.cssText = "transition:transform .6s;transform:translateX(100%)"; flash(); confetti(); later(() => { flash(); swap("end"); }, 900); } }; };
     draw(); hintFn = () => say("מתחילים מימין בחולצה מספר 1, וממשיכים עד 5.", "hint");
   },
 
   end() {
-    const m = Math.max(1, Math.round(S.ms / 60000));
     main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-    <div class="finish"><h2>יצאתם, וכולם יחד!</h2><div class="stats"><span>ניקוד <b>${S.score}</b></span><span>זמן בריחה <b>${m}</b> דק׳</span><span>רמזים <b>${S.hints}</b></span></div>
+    <div class="finish"><h2>יצאתם, וכולם יחד!</h2><div class="row" style="gap:12px"><div class="result"><span>${esc(S.name)}</span><b>${fmt(S.time)}</b></div><div class="result place" id="place" hidden></div><div class="stats"><span>ניקוד <b>${S.score}</b></span><span>רמזים <b>${S.hints}</b></span>${S.run > 1 ? `<span>ניסיון <b>${S.run}</b></span>` : ""}</div></div>
       <div class="party">${["owl","frog","fox","hog","bear","rabbit"].map((n, i) => `<div class="${n === "hog" ? "mid " : ""}jump" style="animation-delay:-${i * .23}s">${figure(n, true)}</div>`).join("")}</div>
       <ul class="learn"><li>מי שנשאר בחוץ לא תמיד אומר את זה</li><li>גם "סתם בצחוק" יכול לפגוע</li><li>מי ששותק יכול לבחור לדבר</li><li>סליחה טובה באה בלי "אבל"</li></ul>
       <p class="sign">עכשיו תורכם: חתמו על האמנה נגד חרמות</p><div class="row" style="margin:0 0 6px"><a class="btn big" href="${PLEDGE}" target="_blank" rel="noopener">חותמים על האמנה</a><button class="btn green" id="pen">בועטים פנדלים</button><button class="btn sm blue" id="again">מתחילים מהתחלה</button></div>
       <p class="small">קורה לכם או לחבר משהו כזה? ספרו להורה, למורה או למבוגר אחר שאתם סומכים עליו. על פגיעה ברשת אפשר גם להתקשר ל-105.</p></div>`;
-    $("#pen").onclick = () => go("bonus"); $("#again").onclick = () => { S = fresh(); go("start"); };
-    if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1;
+    $("#pen").onclick = () => go("bonus"); $("#again").onclick = () => { const n = S.run + 1; S = fresh(); S.run = n; go("start"); };
+    if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1; showPlace(); report();
+  },
+
+  /* the teacher's board: open the game address with #board at the end. Saved in this browser only */
+  podium() {
+    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
+    const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort((a, b) => a.t - b.t); };
+    const cheer = k => { sfx.cheer(); confetti(); shout(["גביע זהב!","גביע כסף!","גביע ארד!"][k]); for (let i = 0; i < 4; i++) later(firework, 300 + i * 350); };
+    const keep = () => { try { localStorage.setItem(BK, JSON.stringify(B)); } catch (e) {} };
+    const draw = () => { merge(); const vals = ["#bn","#bm","#bs"].map(q => $(q) ? $(q).value : ""), foc = document.activeElement && document.activeElement.id;
+      main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
+      <div class="podium"><h1>אלופי הבריחה</h1><div class="stand">${[1, 0, 2].map(i => { const x = L[i]; return `<div class="p${i + 1} ${x ? "full" : ""}"><div class="cup" ${x ? "" : `style="opacity:.28"`}>${CUP(CUPS[i])}</div><div class="block"><span class="pl">${PLACES[i]}</span><span class="nm">${x ? `<button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button>` : "?"}</span><span class="tm">${x ? fmt(x.t) : "0:00"}</span></div></div>`; }).join("")}</div>
+      <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. <button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button> <bdi>${fmt(x.t)}</bdi></span>`).join("")}</div>
+      <form class="entry" id="en"><input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><button class="btn sm">מוסיפים ללוח</button>${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח... אפשר גם להוסיף ידנית"}</p>` : ""}</div>`;
+      ["#bn","#bm","#bs"].forEach((q, i) => { $(q).value = vals[i]; if (foc === q.slice(1)) $(q).focus(); });
+      $$("[data-x]").forEach(b => b.onclick = () => { B.hide.push(b.dataset.x); B.l = B.l.filter(x => x.id !== b.dataset.x); keep(); draw(); });
+      $("#en").onsubmit = e => { e.preventDefault(); const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", t = (+m * 60 + +c) * 1000;
+        const bad = !n ? "#bn" : !/^\d+$/.test(m) ? "#bm" : !/^\d+$/.test(c) || +c > 59 || !t ? "#bs" : ""; if (bad) { sfx.bad(); const f = $(bad); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); return f.focus(); }
+        const x = {n, t, a: Date.now(), id: "m" + Date.now()}; B.l.push(x); keep(); ["#bn","#bm","#bs"].forEach(q => $(q).value = ""); draw(); if (known) known.add(x.id); const k = L.findIndex(y => y.id === x.id); if (k >= 0 && k < 3) cheer(k); else sfx.good(); $("#bn").focus(); };
+      if (L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
+    const poll = async () => { try { R = await talk(); const was = link; link = 1; const before = L.map(x => x.id).join(); merge(); if (before !== L.map(x => x.id).join() || !was) draw(); const k = known ? L.findIndex(x => !known.has(x.id)) : -1; known = new Set([...(known || []), ...L.map(x => x.id)]); if (k >= 0 && k < 3) cheer(k); } catch (e) { if (link && $("#ln")) $("#ln").textContent = "אין חיבור כרגע, מנסה שוב"; link = 0; }
+      if (location.hash === "#board") later(poll, 5000); };
+    if (RESULTS) poll();
+    draw();
   },
 
   bonus() {
@@ -845,7 +907,8 @@ const VIEW = {
 };
 
 addEventListener("pagehide", save);
-VIEW.start(); S.view = "start"; frame(); setTimeout(gauge, 1500);
+const home = () => { stops.forEach(f => f()); stops = []; if (location.hash === "#board") { VIEW.podium(); $("#bar").hidden = true; } else { S.view = "start"; VIEW.start(); frame(); } };
+addEventListener("hashchange", home); home(); setTimeout(gauge, 1500);
 </script>
 </body>
 </html>
