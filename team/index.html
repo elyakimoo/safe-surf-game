@@ -290,6 +290,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .block{width:100%;border:5px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;padding:9px 8px;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 5px 0 rgba(255,255,255,.5);color:var(--ink);direction:rtl;font-family:var(--head);font-weight:900}
 .block .nm{font-size:clamp(18px,2.4vw,31px);line-height:1.12;overflow-wrap:anywhere}.block .tm{font-size:clamp(20px,2.9vw,38px);line-height:1.1;direction:ltr}.block .pl{font-size:19px;opacity:.75}
 .p1 .block{height:58%;background:linear-gradient(#fff0a0,#ffc21e 60%,#e08e00)}.p2 .block{height:45%;background:linear-gradient(#fff,#c4d0e2 60%,#8b9ab5)}.p3 .block{height:36%;background:linear-gradient(#ffd9b0,#d98a4a 60%,#a85a1e)}
+.block .sc{display:flex;justify-content:center;align-self:center;align-items:center;gap:5px;font-size:clamp(16px,1.8vw,24px);line-height:1.1}.block .sc svg{width:1.1em;height:1.1em}
 .others{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:600}
 .others span,.rm{background:rgba(4,16,31,.88);border:2px solid #4b6a92;border-radius:12px;padding:4px 14px;color:#fff}
 .entry{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:rgba(4,16,31,.88);border-radius:20px;padding:10px 18px;font-weight:600}
@@ -315,6 +316,30 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .brief .row{justify-content:flex-start;margin-top:18px}
 .sign{font-family:var(--head);font-weight:900;font-size:25px;color:var(--lime);background:rgba(4,16,31,.85);border-radius:14px;padding:4px 22px}
 
+#lb{position:absolute;z-index:5;top:14px;left:14px;display:flex;align-items:center;gap:8px;text-decoration:none}#lb svg{width:30px;height:30px}
+/* the final */
+.fin{width:min(100%,calc((100dvh - 262px)*2))}
+.cue{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:4px 22px;font-size:21px;font-weight:600;text-align:center;margin:6px 0 9px;box-shadow:0 4px 0 var(--ink)}
+.vals{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.vals span{border:3px solid var(--ink);border-radius:12px;background:#24466f;color:#a9c3e2;padding:2px 13px;font-weight:600;font-size:17px}
+.vals .now{background:#fff;color:var(--ink)}.vals .won1{background:var(--lime);color:var(--ink);animation:hit .5s}
+.ov{position:absolute;inset:0;direction:ltr}
+.ov>*{position:absolute;direction:rtl}
+.bub{transform:translate(-50%,-50%);background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:6px 16px;font-weight:600;font-size:clamp(12px,1.55vw,21px);line-height:1.2;box-shadow:0 5px 0 var(--ink);max-width:31%;animation:bub .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bub{from{transform:translate(-50%,-50%) scale(.2)}}
+button.bub:hover{background:#fff3a6}
+.hot{background:none;border:0;border-radius:24px;padding:0}
+.hot:hover,.hot:focus-visible{background:radial-gradient(rgba(198,255,61,.5),transparent 70%)}
+.hot.lit{animation:lit .55s infinite alternate}@keyframes lit{from{box-shadow:0 0 0 4px var(--lime),0 0 12px var(--lime)}to{box-shadow:0 0 0 9px var(--sun),0 0 40px var(--sun)}}
+.brick{border:4px solid var(--ink);border-radius:12px;display:grid;place-items:center;text-align:center;padding:6px;font-family:var(--head);font-weight:900;font-size:clamp(12px,1.7vw,24px);line-height:1.2;color:#fff;text-shadow:0 2px 0 var(--ink);background:repeating-linear-gradient(0deg,transparent 0 24px,rgba(4,16,31,.35) 24px 27px),linear-gradient(#d2525f,#8d1526);transition:filter .3s}
+.brick.off{filter:brightness(.55)}.brick.on{animation:seatb .7s infinite alternate}@keyframes seatb{to{filter:brightness(1.3)}}
+.ctl{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px;min-height:56px}
+.voice{position:relative;width:min(420px,60vw);height:38px;border:4px solid var(--ink);border-radius:20px;background:#12325a;overflow:hidden;direction:ltr}
+.voice u{position:absolute;top:0;bottom:0;background:rgba(47,208,111,.75);border:solid #fff;border-width:0 3px}
+.voice i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#5dc0ff,#ffd23f);opacity:.9;border-right:5px solid #fff}
+.quake{animation:quake .16s linear infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes quake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.dizzy{animation:dizzy 1.1s cubic-bezier(.2,.7,.3,1);transform-box:fill-box;transform-origin:center}@keyframes dizzy{to{transform:rotate(1080deg)}}
+
 /* effects */
 .shout{position:fixed;left:0;right:0;top:36%;z-index:58;pointer-events:none;text-align:center;font-family:var(--head);font-weight:900;font-size:clamp(54px,11vw,150px);line-height:1;color:var(--lime);text-shadow:0 8px 0 var(--ink),6px 0 0 var(--ink),-6px 0 0 var(--ink),0 -6px 0 var(--ink),4px 6px 0 var(--ink),-4px 6px 0 var(--ink);animation:shout 1.15s forwards}
 @keyframes shout{0%{transform:scale(.1) rotate(-12deg)}18%{transform:scale(1.2) rotate(-4deg)}28%,78%{transform:scale(1) rotate(-4deg);opacity:1}to{transform:scale(1.5) rotate(-4deg);opacity:0}}
@@ -327,6 +352,8 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 .wipe i:nth-child(1){background:var(--lime)}.wipe i:nth-child(2){background:var(--orange)}.wipe i:nth-child(3){background:var(--night)}
 
 @media (max-width:820px){
+  #lb{top:auto;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}
+  .cue{font-size:17px;padding:4px 10px}.fin{width:100%}.vals span{font-size:14px;padding:1px 7px}.bub{padding:3px 8px;border-width:3px;border-radius:12px;max-width:38%}.brick{border-width:2px}
   .cap{font-size:19px;padding:10px 14px}.cell .team div{margin:0 -5px}.steps{gap:6px}.steps div{border-radius:12px;padding:4px;border-width:3px}.brief .panel{grid-template-columns:minmax(0,1fr);gap:10px}.brief .who{width:110px;margin:auto}.brief p{font-size:18px}.steps div{font-size:14px}
   body{font-size:17px}h2{font-size:29px}
   .bar{flex-wrap:wrap;padding:6px 8px;gap:7px}.task{order:9;flex-basis:100%;font-size:17px}.shirts{flex:1}.shirts svg{width:28px;height:28px}
@@ -340,9 +367,10 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
   .pitch,.goalbox{width:100%}.strip{font-size:17px;padding:2px 12px 2px 6px}
   .seats{gap:3px}.seat{height:88px;min-width:0;padding:1px;border-width:3px}.seat svg{width:48px;height:48px}.ch svg{width:46px;height:46px}.pool{gap:7px}
   .hooks,.tray{gap:5px;min-height:64px}.vault{padding:14px 8px}.hook,.tray button{width:18%;height:auto;aspect-ratio:1;border-width:3px;border-radius:12px}
-  .btn.big{font-size:25px;padding:14px 30px 17px}.team,.party{height:16dvh}.team div,.party div{margin:0 -8px}.dial p{font-size:15px;min-height:84px}.story{font-size:18px;padding:10px 16px}
+  .btn.big{font-size:25px;padding:14px 30px 17px}.team,.party{height:16dvh}.team div{margin:0 -8px}.party div{margin:0 -11px}.party{height:13.5dvh!important}.dial p{font-size:15px;min-height:84px}.story{font-size:18px;padding:10px 16px}
 }
 @media (max-height:700px) and (min-width:821px){
+  .cue{font-size:19px;margin:3px 0 6px;padding:2px 18px}.ctl{margin-top:7px;min-height:52px}.ctl .btn{padding:7px 22px 9px;font-size:20px}.ctl .btn.big{padding:7px 34px 10px;font-size:24px}.fin{width:min(100%,calc((100dvh - 268px)*2))}
   h2{font-size:33px}main{padding:7px 18px}.say{margin-top:6px;min-height:48px}.top p{margin-top:1px}
   .sheet{height:372px;margin-top:6px}.strip{height:56px}.panel{padding:14px 24px}.finish{gap:6px}.finish .btn{padding:8px 22px 10px;font-size:20px}.finish .btn.big{font-size:25px;padding:9px 38px 12px}.finish .party{height:27dvh;margin-top:26px}.sign{font-size:21px}.small{font-size:15px;padding:3px 14px}.learn{font-size:16px}
   .story{font-size:18px;padding:8px 22px}.btn.big{font-size:27px;padding:12px 40px 15px}.team{height:25dvh}.logo{max-height:30dvh}.start{gap:5px}.start .field{padding:5px 14px;font-size:21px}.prize .panel{margin:6px 0 14px;font-size:20px}
@@ -361,7 +389,7 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
   <div class="clock" id="clock" role="timer" aria-label="זמן"></div>
   <div class="score" id="score" role="img"></div>
   <button id="sound" class="pill" aria-pressed="true">צליל: פועל</button>
-  <button id="hint" class="pill hintb">רמז</button>
+  <button id="hint" class="pill hintb" aria-label="רמז, מוריד 50 נקודות">רמז <bdi dir="ltr">-50</bdi></button>
 </header>
 <main id="main"></main>
 <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -371,7 +399,8 @@ button.obj:hover{transform:scale(1.05);filter:drop-shadow(0 0 12px var(--lime))}
 "use strict";
 const PLEDGE = "https://www.sisma360.com/amana";
 /* Address of the teacher's own results script (Google Apps Script). Empty: the board is filled in by hand */
-const RESULTS = "";
+/* the teacher's Google Apps Script that keeps the results for 6 hours. Empty: the board is filled by hand */
+const RESULTS = "https://script.google.com/macros/s/AKfycbwuS3BPrAHl-8etdkMFRhE3m9dEoYhdYUR6ovrxE6qit74_rqc5Y4EmvxqpKqkWDyGf/exec";
 const KEY = "locker-room-v3";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const main = $("#main"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -435,7 +464,7 @@ const stadium = () => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax
   <rect y="612" width="1600" height="288" fill="url(#gGrass)"/>${Array.from({length:8}, (_, i) => `<path d="M${800+(i-4)*150} 612L${800+(i-4)*330} 900H${800+(i-3.5)*330}L${800+(i-3.5)*150} 612Z" fill="#fff" opacity=".09"/>`).join("")}<ellipse cx="800" cy="770" rx="330" ry="80" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/><path d="M0 660H1600" stroke="#fff" stroke-width="6" opacity=".6"/></svg>`;
 
 /* ---------- state ---------- */
-const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, place: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, t0: 0, time: 0, name: "", run: 1, score: 0, view: "start"});
+const fresh = () => ({id: Math.random().toString(36).slice(2, 10) + Date.now().toString(36), sent: 0, place: 0, kick: 0, pieces: [], done: {}, seen: {}, turn: 0, chat: 0, level: 0, hints: 0, t0: 0, time: 0, name: "", run: 1, score: 200, hinted: "", view: "start"});
 let S = fresh(), snd = true, ac, combo = 0;
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
 const save = () => {
@@ -448,10 +477,12 @@ const fmt = ms => { const t = Math.floor(ms / 1000); return `${Math.floor(t / 60
 const elapsed = () => S.time || (S.t0 ? Math.max(0, Date.now() - S.t0) : 0);
 const showClock = () => { const c = $("#clock"); if (c) c.textContent = fmt(elapsed()); };
 setInterval(showClock, 500);
+const scoreOf = x => x.r >= 100 ? Math.floor(x.r / 100) : null;
+const faster = (a, b) => a.t - b.t;
 /* send the result once, and learn the place in the class */
 const talk = async body => { const q = await fetch(RESULTS, body ? {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)} : {}); if (!q.ok) throw Error(q.status); const j = await q.json(); if (!Array.isArray(j)) throw Error("bad reply"); return j; };
-async function report() { if (!RESULTS || S.sent || !S.time) return; const me = S, body = {id: S.id, n: S.name, t: S.time, r: S.run};
-  for (let i = 0; i < 6 && !me.sent; i++) { try { const l = await talk(body); me.sent = 1; me.place = 1 + l.filter(x => x.t < me.time).length; if (S === me) { save(); showPlace(1); } } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
+async function report() { if (!RESULTS || S.sent || !S.time) return; const me = S, body = {id: S.id, n: S.name, t: S.time, r: points() * 100 + Math.min(S.run, 99)};
+  for (let i = 0; i < 6 && !me.sent; i++) { try { const l = await talk(body); me.sent = 1; me.place = 1 + l.filter(x => faster(x, body) < 0).length; if (S === me) { save(); showPlace(1); } } catch (e) { await new Promise(f => setTimeout(f, 1500 + 2500 * i)); } } }
 function showPlace(live) { const e = $("#place"); if (!e || !S.place) return; const top = S.place <= 3; e.hidden = false; e.innerHTML = top ? `${CUP(CUPS[S.place - 1])}<span>${PLACES[S.place - 1]} כרגע!</span>` : `<span>מקום ${S.place} כרגע</span>`; if (live && top) { sfx.cheer(); confetti(); } }
 
 /* ---------- sound ---------- */
@@ -493,15 +524,17 @@ const shake = () => { if (calm) return; main.classList.remove("shake"); void mai
 const flash = () => put("flash", "", 700);
 const confetti = () => { const w = innerWidth, h = innerHeight; burst(0, h * .75, 70, {a: -.95, w: .8, v: 19, d: .009, s: 13}); burst(w, h * .75, 70, {a: -2.2, w: .8, v: 19, d: .009, s: 13}); };
 const firework = () => { const x = innerWidth * (.12 + Math.random() * .76), y = innerHeight * (.1 + Math.random() * .3), c = COL[Math.random() * 5 | 0]; burst(x, y, 46, {k: "o", v: 8, g: .08, d: .014, s: 9, c: [c, "#fff", c]}); ring(x, y, c, 120); };
-function drawScore(v) { $("#score").innerHTML = STAR + `<span>${v}</span>`; $("#score").setAttribute("aria-label", `${S.score} נקודות`); }
-function award(n, from) { const old = S.score; S.score += n; save(); const [x, y] = Array.isArray(from) ? from : mid(from || main), t = mid($("#score"));
+const HINT_COST = 50, points = () => Math.max(0, S.score);
+function drawScore(v) { $("#score").innerHTML = STAR + `<span>${Math.max(0, v)}</span>`; $("#score").setAttribute("aria-label", `${points()} נקודות`); }
+/* everyone can earn the same points, so the score depends on hints. After the clock stops the score is final */
+function award(n, from) { if (S.time) return; const old = S.score; S.score += n; save(); const [x, y] = Array.isArray(from) ? from : mid(from || main), t = mid($("#score"));
   put("plus", "+" + n, 1000, `left:${x}px;top:${y}px`);
   if (calm || !$("#score").offsetParent) return drawScore(S.score);
   const k = Math.min(7, 2 + (n / 40 | 0));
   for (let i = 0; i < k; i++) { const e = put("flyer", STAR, 900 + i * 60, `left:${x}px;top:${y}px`), a = Math.random() * 6.283;
     e.animate([{transform: "scale(.2)"}, {transform: `translate(${Math.cos(a) * 80}px,${Math.sin(a) * 80}px) scale(1.2)`, offset: .35, easing: "ease-in"}, {transform: `translate(${t[0] - x}px,${t[1] - y}px) scale(.6)`}], {duration: 620 + i * 60, fill: "forwards"}).onfinish = () => { e.remove(); sfx.star(); const s = $("#score"); drawScore(Math.round(old + n * (i + 1) / k)); if (i === k - 1) drawScore(S.score); s.classList.remove("hit"); void s.offsetWidth; s.classList.add("hit"); }; } }
 const CHEER = ["", "", "יפה!", "רצף 3!", "רצף 4!", "אש!", "בלתי ניתנים לעצירה!"];
-function right(el, n = 20) { combo++; award(n + Math.min(combo, 6) * 5, el); const [x, y] = mid(el || main); burst(x, y, 26); ring(x, y, "#c6ff3d", 110); if (combo > 2 && combo < 7) put("plus", CHEER[combo], 1000, `left:50%;top:34%;font-size:52px;color:#c6ff3d`); }
+function right(el, n = 20) { combo++; award(n, el); const [x, y] = mid(el || main); burst(x, y, 26); ring(x, y, "#c6ff3d", 110); if (combo > 2 && combo < 7) put("plus", CHEER[combo], 1000, `left:50%;top:34%;font-size:52px;color:#c6ff3d`); }
 function wrong() { combo = 0; sfx.bad(); shake(); }
 
 function say(text, kind = "") { const el = $("#say"); if (el) { el.innerHTML = text ? "<span></span>" : ""; if (text) { el.firstChild.className = kind; el.firstChild.textContent = text; } } }
@@ -527,7 +560,7 @@ const TASK = {
   room: () => { const n = ["phone","board","bench"].filter(k => !S.done[k]).length;
     return n ? `גלו מה קרה לקיפוד. ${n === 1 ? "נשארה חידה אחת" : `נשארו ${n} חידות`}` : !S.done.radio ? "מישהו מדבר במכשיר הקשר!" : "כל החולצות אצלכם. לכו אל הדלת!"; },
   phone: () => "הטלפון של שועל", board: () => `לוח הטקטיקה, תרגיל ${Math.min(S.level + 1, 3)} מתוך 3`,
-  bench: () => "ספסל השחקנים", radio: () => "מכשיר הקשר", door: () => "הדלת הנעולה", end: () => "ניצחתם!", bonus: () => "כולם בועטים"
+  bench: () => "ספסל השחקנים", radio: () => "מכשיר הקשר", door: () => "הדלת הנעולה", final: () => "הגמר הגדול", end: () => "ניצחתם!", bonus: () => "כולם בועטים"
 };
 function frame() {
   $("#bar").hidden = ["start","tale","podium"].includes(S.view);
@@ -549,7 +582,9 @@ function go(v) { if (moving) return; stops.forEach(f => f()); stops = [];
   bars.forEach((b, i) => b.animate([{transform: K(130)}, {transform: K(0)}], {duration: 260, delay: i * 55, easing: "cubic-bezier(.5,0,.2,1)", fill: "both"}));
   setTimeout(() => { try { swap(v); } finally { bars.forEach((b, i) => b.animate([{transform: K(0)}, {transform: K(-130)}], {duration: 300, delay: (2 - i) * 55, easing: "cubic-bezier(.6,0,.4,1)", fill: "both"})); setTimeout(() => { w.style.visibility = "hidden"; moving = false; }, 420); } }, 390); }
 $("#back").onclick = () => go(S.view === "bonus" ? "end" : "room");
-$("#hint").onclick = () => { S.hints++; sfx.pick(); hintFn(); save(); };
+/* a hint costs points once: reading the same hint again is free */
+$("#hint").onclick = () => { const e = $("#say"); if (e) e.textContent = ""; hintFn(); const t = e ? e.textContent : ""; sfx.pick(); if (!t) return; const id = [S.view, S.kick, S.view === "dark" ? S.pieces.length : "", t].join("|"); if (id === S.hinted) return;
+  S.hinted = id; S.hints++; S.score -= HINT_COST; save(); drawScore(S.score); const [x, y] = mid($("#hint")); put("plus", `<bdi dir="ltr">-${HINT_COST}</bdi>`, 1200, `left:${Math.max(60, x)}px;top:${y + 40}px;color:#ff7a86`); };
 $("#sound").onclick = e => { snd = !snd; e.currentTarget.setAttribute("aria-pressed", snd); e.currentTarget.textContent = snd ? "צליל: פועל" : "צליל: כבוי"; sfx.good(); };
 
 /* prize after a puzzle */
@@ -596,6 +631,12 @@ const MARK = `<svg viewBox="0 0 50 56" aria-hidden="true"><path d="M14 4H36V26H4
 const world = live => `<div class="world">${ROOM}${[[2.5],[34],[65.5]].map(([x]) => `<div class="cone" style="left:${x}%"></div>`).join("")}
   ${OBJ.map(([id, t, x, y, w, h, f]) => live ? `<button class="obj ${status(id)}" data-go="${id}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${f()}<b>${t}${status(id) === "done" ? " ✓" : ""}</b>${status(id) === "todo" ? `<span class="mark">${MARK}</span>` : ""}</button>` : `<div class="obj" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">${f()}</div>`).join("")}
   ${live ? `<button class="toy" id="toy" aria-label="כדור" style="left:21%;top:84%"><svg viewBox="-22 -22 44 44" aria-hidden="true">${BALLG}</svg></button>` + Array.from({length:12}, (_, i) => `<i class="mote" style="left:${(i * 37 + 9) % 96}%;top:${45 + i * 23 % 45}%;animation-delay:-${i * .8}s"></i>`).join("") : ""}</div>`;
+
+/* ---------- goal and robot ---------- */
+const GOAL = `<rect width="1000" height="500" fill="url(#gSky)"/><rect y="60" width="1000" height="200" fill="url(#crowd)"/><rect y="244" width="1000" height="46" fill="#ff7a1a" stroke="${O}" stroke-width="4"/><path d="M0 267H1000" stroke="#c6ff3d" stroke-width="12" stroke-dasharray="80 50"/><rect y="290" width="1000" height="210" fill="url(#gGrass)"/>${[0,1,2,3,4,5].map(i => `<path d="M${i*180-20} 290H${i*180+70}L${i*260-60} 500H${i*260-190}Z" fill="#fff" opacity=".08"/>`).join("")}<path d="M110 330H890L980 500M110 330L20 500" stroke="#fff" stroke-width="7" fill="none" opacity=".8"/>
+      <g id="net"><rect x="200" y="60" width="600" height="240" fill="${O}" opacity=".45"/><path d="${Array.from({length:19},(_,i)=>`M${230+i*30} 60V300`).join("")}${Array.from({length:7},(_,i)=>`M200 ${90+i*30}H800`).join("")}" stroke="#fff" stroke-width="2.2" opacity=".6"/></g><path d="M200 306V60H800V306" fill="none" stroke="${O}" stroke-width="26" stroke-linejoin="round"/><path d="M200 304V60H800V304" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>`;
+const ROBOT = (eye, chest) => `<ellipse cy="140" rx="70" ry="10" fill="#000" opacity=".35"/><g ${G}><path d="M-52 40L-96 4M52 40L96 4" stroke-width="22"/><path d="M-52 40L-96 4M52 40L96 4" stroke="#a5b4cc" stroke-width="13"/><circle cx="-100" cy="0" r="17" fill="url(#gSun)"/><circle cx="100" cy="0" r="17" fill="url(#gSun)"/><path d="M-24 104v30M24 104v30" stroke-width="20"/><rect x="-56" y="16" width="112" height="92" rx="20" fill="url(#gOwl)"/>${chest || `<circle cy="60" r="20" fill="url(#gSun)"/>`}<rect x="-46" y="-54" width="92" height="70" rx="20" fill="url(#gGrey)"/><rect x="-34" y="-38" width="68" height="28" rx="12" fill="#0c2747"/><circle cx="-15" cy="-24" r="8" fill="${eye}" stroke="none"/><circle cx="15" cy="-24" r="8" fill="${eye}" stroke="none"/><path d="M-14 4h28M0-54v-16"/><circle cx="0" cy="-74" r="8" fill="url(#gRed)"/></g>`;
+const SIGN = `<g transform="rotate(-6 0 60)"><rect x="-44" y="36" width="88" height="46" rx="8" fill="url(#gRed)"/><text y="71" ${T9} font-size="34" fill="#fff" stroke="none">חרם</text></g>`, LOVE = `<path transform="translate(-24 36) scale(1.2)" d="M20 36C6 26 3 19 3 13 3 7 8 3 12.500 3 16 3 19 5 20 9 21 5 24 3 27.500 3 32 3 37 7 37 13 37 19 34 26 20 36Z" fill="url(#gRed)"/>`;
 
 /* ---------- views ---------- */
 const STRIPS = ["לקבוצה שלי,", "ביום ראשון בחרתם קבוצות, ונשארתי אחרון.", "ביום שני ביקשתי את הכדור, ואף אחד לא מסר לי.",
@@ -652,6 +693,7 @@ const BRIEF = {
   board: ["bear","","לוח הטקטיקה","קיפוד כתב שאף אחד לא מסר לו. על הלוח יש תרגיל שעובד רק כשכולם משתתפים.","מסרו את הכדור לכל השחקנים, ורק אז בעטו לשער."],
   bench: ["frog","","ספסל השחקנים","קיפוד מרגיש שאין לו מקום בקבוצה. המאמן דווקא השאיר פתק, ובו מקום לכל שחקן.","קראו את הפתק, והושיבו כל שחקן במקום שלו."],
   radio: ["hog","sad","קיפוד מאחורי הדלת","עכשיו אתם יודעים מה קרה לקיפוד. הוא עומד בחוץ, ושומע אתכם במכשיר הקשר.","בחרו מה להגיד לו, כדי שירצה לחזור לקבוצה."],
+  final: ["hog","","הגמר הגדול","יצאתם מהחדר, והגמר מתחיל! בשער עומד רובוט החרם. הוא עוצר כל מי שמשחק לבד.","חמש בעיטות, וכל אחת אחרת. נצחו את החרם ביחד, והשעון ייעצר!"],
   door: ["hog","","הקבוצה שוב שלמה","קיפוד חזר! נשאר רק לפתוח את הדלת ולצאת לגמר.","סדרו את חמש החולצות למילה שפותחת את הדלת."]
 };
 function brief(id) { if (!BRIEF[id] || S.seen[id]) return; const [n, m, t, a, b] = BRIEF[id];
@@ -664,7 +706,7 @@ const VIEW = {
   start() {
     const old = S.pieces.length > 0 || Object.keys(S.done).length;
     main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-    <div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
+    <a class="btn sm" id="lb" href="#board" target="_blank" rel="noopener">${CUP(CUPS[0])}<span>לוח המנצחים</span></a><div class="start"><h1 style="line-height:0"><svg class="logo" viewBox="0 0 900 300" role="img" aria-label="חדר ההלבשה הנעול"><g ${T9} stroke-linejoin="round"><g transform="rotate(-3 450 150)"><text x="450" y="128" font-size="118" fill="${O}" stroke="${O}" stroke-width="44">חדר ההלבשה</text><text x="450" y="270" font-size="158" fill="${O}" stroke="${O}" stroke-width="46">הנעול</text><text x="450" y="124" font-size="118" fill="#fff" stroke="#1e86dc" stroke-width="16" paint-order="stroke">חדר ההלבשה</text><text x="450" y="264" font-size="158" fill="url(#gSun)" stroke="#f04e00" stroke-width="18" paint-order="stroke">הנעול</text></g></g></svg></h1>
       <div class="team">${["owl","frog","fox"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35}s">${figure(n)}</div>`).join("")}<div class="qm"><div class="gone">${figure("hog")}</div></div>${["bear","rabbit"].map((n, i) => `<div class="bob" style="animation-delay:-${i*.35+1}s">${figure(n)}</div>`).join("")}</div>
       <div class="story" id="story">הגמר מתחיל עוד מעט, אבל <b>קיפוד לא הגיע</b>. גלו מה קרה לו, החזירו אותו לקבוצה, וצאו מהחדר הנעול. <b>השעון רץ!</b></div>
       ${old ? "" : `<label class="row" style="gap:10px;margin-top:4px"><input class="field" id="nm" maxlength="18" autocomplete="off" placeholder="שם פרטי או שם קבוצה" aria-label="שם פרטי או שם קבוצה"></label>${RESULTS ? `<p style="font-size:16px;font-weight:600;text-shadow:0 1px 4px #04101f">השם והזמן יופיעו על לוח התוצאות של הכיתה</p>` : ""}`}<div class="row" style="margin-top:4px">${old ? `<button class="btn big" id="cont">ממשיכים${S.name ? ": " + esc(S.name) : " לשחק"}</button><button class="btn blue" id="new">מתחילים מהתחלה</button>` : `<button class="btn big" id="new">מתחילים!</button>`}${speakBtn("#story")}</div></div>`;
@@ -672,7 +714,7 @@ const VIEW = {
       const f = $("#nm"), v = f.value.trim(); if (!v) { sfx.bad(); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); f.placeholder = "קודם כותבים שם"; return f.focus(); }
       const n = S.run; S = fresh(); S.run = n; S.name = v; sfx.good(); go("tale"); };
     const n0 = S.done.letter; $("#new").onclick = begin; if (!old) $("#nm").onkeydown = e => { if (e.key === "Enter") begin(); };
-    if (old) $("#cont").onclick = () => { sfx.click(); go(S.done.door ? "end" : S.done.letter ? "room" : S.pieces.length === 6 ? "letter" : "dark"); };
+    if (old) $("#cont").onclick = () => { sfx.click(); go(S.time ? "end" : S.done.door ? "final" : S.done.letter ? "room" : S.pieces.length === 6 ? "letter" : "dark"); };
   },
 
   tale() {
@@ -681,7 +723,7 @@ const VIEW = {
       [() => `${stadium()}<div class="team">${five.map((n, i) => row(n, i, true)).join("")}</div>`, "זאת הקבוצה שלכם. היום משחקים ב<b>גמר הגדול</b>!"],
       [() => `${ROOM}<div class="team six">${row("owl", 0)}${row("frog", 1)}${row("fox", 2)}<div class="qm"><div class="gone">${figure("hog")}</div></div>${row("bear", 3)}${row("rabbit", 4)}</div>`, "רגע, מישהו חסר! <b>קיפוד</b>, חולצה מספר 7, לא הגיע. אף אחד לא מוכן להגיד למה."],
       [() => `<svg viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1050" height="500" fill="#020816"/><path d="M525 0L250 500H800Z" fill="#ff3d4f" opacity=".22"/><svg x="385" y="14" width="280" height="500" viewBox="0 0 280 500">${DOOR().replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></svg>`, "טראח! האור נכבה, והדלת ננעלה. כתוב עליה: <b>נפתחת רק לקבוצה שלמה</b>."],
-      [() => `<div class="steps"><div>${head("hog", "sad")}<span>1. מגלים למה קיפוד לא בא</span></div><div>${shirt(0)}<span>2. פותרים 5 חידות ואוספים 5 חולצות</span></div><div>${DOOR()}<span>3. מחזירים את קיפוד ופותחים את הדלת</span></div></div>`, "<b>המשימה שלכם:</b> להחזיר את קיפוד לקבוצה, ולצאת לגמר!"]
+      [() => `<div class="steps"><div>${head("hog", "sad")}<span>1. מגלים למה קיפוד לא בא</span></div><div>${shirt(0)}<span>2. פותרים 5 חידות ואוספים 5 חולצות</span></div><div>${DOOR()}<span>3. פותחים את הדלת ומנצחים בגמר</span></div></div>`, "<b>המשימה שלכם:</b> להחזיר את קיפוד לקבוצה, ולנצח בגמר! כל רמז מוריד 50 נקודות."]
     ]; let k = 0;
     const draw = () => { main.innerHTML = `<div class="tale"><div class="cell">${PAGES[k][0]()}</div><div class="cap" id="cap">${PAGES[k][1]}</div><div class="row"><button class="btn big" id="nx">${k < 3 ? "ממשיכים" : "נכנסים לחדר"}</button>${speakBtn("#cap")}</div></div>`; $("#nx").focus({preventScroll: true});
       if (k === 0) { sfx.cheer(); confetti(); } if (k === 1) tone(300, 0, .5, "triangle", .12, 160); if (k === 2) { sfx.slam(); shake(); } if (k === 3) sfx.good();
@@ -845,35 +887,116 @@ const VIEW = {
       main.innerHTML = `<div class="prize"><h2>קיפוד מושך מבחוץ. דחפו חזק מבפנים!</h2><div class="push" style="margin-top:12px"><div class="leaf l"></div><div class="leaf r"></div><div class="word">${[..."קבוצה"].map((c, i) => `<i style="animation-delay:${i * .12}s">${c}</i>`).join("")}</div></div><div class="power"><i style="width:0"></i></div><button class="btn big" id="out">לוחצים מהר!</button></div>`;
       $("#out").focus({preventScroll: true});
       $("#out").onclick = () => { if (n >= N) return; n++; sfx.step(n); sfx.kick(); shake(); $(".power i").style.width = n / N * 100 + "%"; $(".leaf.l").style.transform = `translateX(${-n * 2.4}%)`; $(".leaf.r").style.transform = `translateX(${n * 2.4}%)`; const [x, y] = mid($(".push")); burst(x, y, 14, {c: ["#fff3a6","#ffd23f","#fff"], k: "o", v: 10});
-        if (n === N) { S.done.door = 1; S.time = Math.max(1000, Date.now() - S.t0); showClock(); award(200, $("#out")); sfx.boom(); sfx.cheer(); $(".leaf.l").style.cssText = "transition:transform .6s;transform:translateX(-100%)"; $(".leaf.r").style.cssText = "transition:transform .6s;transform:translateX(100%)"; flash(); confetti(); later(() => { flash(); swap("end"); }, 900); } }; };
+        if (n === N) { S.done.door = 1; award(200, $("#out")); sfx.boom(); sfx.cheer(); $(".leaf.l").style.cssText = "transition:transform .6s;transform:translateX(-100%)"; $(".leaf.r").style.cssText = "transition:transform .6s;transform:translateX(100%)"; flash(); confetti(); later(() => { flash(); swap("final"); }, 900); } }; };
     draw(); hintFn = () => say("מתחילים מימין בחולצה מספר 1, וממשיכים עד 5.", "hint");
+  },
+
+  final() {
+    const V = ["עידוד","תגובה","מסירה","אומץ","ביחד"];
+    const rob = {x: 0, to: 0, v: .22, sway: 0, ph: 0}, b = {x: 500, y: 446, s: 1.5, r: 0}; let fl = null, id, last = performance.now(), busy = false;
+    main.innerHTML = `<div class="row" style="gap:20px"><h2 id="ti" style="font-size:29px"></h2><div class="vals" id="vl"></div></div><p class="cue" id="cu" aria-live="polite"></p>
+      <div class="goalbox fin" id="gb"><svg viewBox="0 0 1000 500" aria-hidden="true">${GOAL}<g id="kp"></g><g id="act"></g><g id="bl"><circle id="aura" r="0" fill="#ffd23f" opacity=".45"/><g>${BALLG}</g></g></svg><div class="ov" id="ov"></div></div><div class="ctl" id="ct"></div>${SAY}`;
+    const ov = $("#ov"), ct = $("#ct"), bot = (e = "#ff3d4f", c = SIGN) => $("#kp").innerHTML = `<g id="rb">${ROBOT(e, c)}</g>`;
+    const man = (n, x, w = 120, m, cls = "", foot = 496) => `<g class="${cls}"><svg x="${x - w / 2}" y="${foot - w * 1.5625}" width="${w}" height="${w * 1.5625}" viewBox="0 0 160 250">${figure(n, false, m).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></g>`;
+    const place = (x, y, s = 1.5) => { fl = null; Object.assign(b, {x, y, s, r: 0}); };
+    const fly = (x, y, s, d, arc, cb) => { fl = {x0: b.x, y0: b.y, s0: b.s, x, y, s, d, arc, t: 0, cb}; sfx.kick(); };
+    const px = (x, y) => { const q = $("#gb").getBoundingClientRect(); return [q.left + x / 1000 * q.width, q.top + y / 500 * q.height]; };
+    const add = (tag, cls, css, html, f) => { const e = document.createElement(tag); e.className = cls; e.style.cssText = css; e.innerHTML = html; if (f) e.onclick = f; ov.append(e); return e; };
+    const cue = t => $("#cu").textContent = t;
+    const loop = now => { const dt = Math.max(0, Math.min(50, now - last)); last = now;
+      if (rob.sway) { rob.ph += dt * .0019; rob.x = Math.sin(rob.ph) * 190; } else rob.x += Math.sign(rob.to - rob.x) * Math.min(Math.abs(rob.to - rob.x), dt * rob.v);
+      if (fl) { const f = fl; f.t = Math.min(1, f.t + dt / f.d); b.x = f.x0 + (f.x - f.x0) * f.t; b.y = f.y0 + (f.y - f.y0) * f.t - Math.sin(f.t * 3.14) * f.arc; b.s = f.s0 + (f.s - f.s0) * f.t; b.r += dt * .9; if (f.t === 1) { fl = null; f.cb(); } }
+      const k = $("#kp"); if (k) { k.setAttribute("transform", `translate(${500 + rob.x} 166)`); $("#bl").setAttribute("transform", `translate(${b.x} ${b.y}) scale(${b.s}) rotate(${b.r})`); } id = requestAnimationFrame(loop); };
+    const goal = (word = "גוווול!", wait = 1700) => { const n = $("#net"), [x, y] = px(b.x, b.y); n.classList.remove("netgo"); void n.getBoundingClientRect(); n.classList.add("netgo"); sfx.cheer(); shake(); shout(word); burst(x, y, 70, {v: 13}); confetti(); award(80, [x, y]); S.kick++; save(); vals(); ct.innerHTML = ""; ov.innerHTML = ""; later(next, wait); };
+    const vals = () => $("#vl").innerHTML = V.map((v, i) => `<span class="${i < S.kick ? "won1" : i === S.kick ? "now" : ""}">${v}</span>`).join("");
+    const open = (label, f) => { const e = add("button", "hot lit", "left:21%;top:13%;width:58%;height:46%", "", () => { if (busy) return; busy = true; e.classList.remove("lit"); f(); }); e.setAttribute("aria-label", label); return e; };
+
+    const KICKS = [
+      /* 1: encouragement, not pressure */
+      () => { cue("קיפוד מתרגש. לחצו על משפטים שמעודדים אותו, ולא על משפטים שמלחיצים!"); rob.sway = 1; place(560, 456);
+        const good = ["אתה מסוגל!","אנחנו איתך!","קדימה קיפוד!","גם אם תפספס, אתה איתנו","קח את הזמן","איזה כיף שחזרת!","נהנים, וזה הכי חשוב"], bad = ["רק אל תפספס!","אם תפספס, הפסדנו בגללך","תן למישהו אחר לבעוט"];
+        const slot = [[14,30],[86,30],[15,68],[85,68]]; let G1 = shuffle(good), B1 = shuffle(bad), n = 0, top = 0; const N = 5;
+        const face = () => $("#act").innerHTML = man("hog", 460, 135, n < 3 ? "sad" : "", n < N ? "quake" : "");
+        const bar = () => ct.innerHTML = `<b>אומץ</b><div class="voice" style="height:32px"><i style="width:${n / N * 100}%;background:linear-gradient(90deg,var(--sun),var(--lime));transition:width .3s"></i></div>`;
+        const pop = (k, isBad) => { if (isBad ? !B1.length : !G1.length) { if (isBad) B1 = shuffle(bad); else G1 = shuffle(good); } const t = (isBad ? B1 : G1).pop();
+          add("button", "bub", `left:${slot[k][0]}%;top:${slot[k][1]}%`, t, ev => { const e = ev.currentTarget; if (n >= N) return; const m = mid(e); e.remove();
+            if (isBad) { n = Math.max(0, n - 1); wrong(); say("זה מלחיץ את קיפוד. מה היה עוזר לכם?", "no"); } else { n++; if (n > top) { top = n; right(ov, 5); } else combo++; burst(m[0], m[1], 24, {k: "o", c: ["#ff3d4f","#ffd23f","#fff"], g: -.04}); sfx.step(n * 2); say(""); }
+            face(); bar(); if (n < N) { const q = ov.querySelectorAll("[data-bad]").length; return pop(k, !q || q < 2 && Math.random() < .3); }
+            ov.innerHTML = ""; $("#aura").setAttribute("r", 34); say("קיפוד מוכן!", "ok"); cue("עכשיו לחצו על השער, וקיפוד בועט!"); open("בועטים לשער", () => { rob.sway = 0; rob.to = rob.x > 0 ? 200 : -200; const z = rob.x > 0 ? 280 : 720; fly(z, 120, .9, 480, 46, () => { $("#aura").setAttribute("r", 0); say("קיפוד הבקיע, כי האמינו בו!", "ok"); goal("קיפווווד!"); }); }); }).toggleAttribute("data-bad", isBad); };
+        face(); bar(); [0,1,2,3].forEach(k => pop(k, k === 1 || k === 2 && Math.random() < .5));
+        hintFn = () => say("משפט מעודד לא מאיים, ולא אומר מה יקרה אם יפספסו.", "hint"); },
+      /* 2: answers that break a wall of hurtful words */
+      () => { cue("קיר של מילים פוגעות חוסם את השער. בחרו תשובה ששוברת אותו!"); rob.to = 0; $("#act").innerHTML = man("bear", 455, 130); place(550, 456);
+        const W = [["אתה לא משחק איתנו!","בוא אליי, יש לנו מקום","נכון, תמצא משחק אחר"],["מי שמדבר איתה, גם בחוץ!","אני מדבר עם מי שאני רוצה","טוב, אז לא אדבר איתה"],["זה סתם בצחוק!","זה לא מצחיק כשמישהו נפגע","חחח, ממש מצחיק"]]; let k = 0;
+        const br = W.map((w, i) => add("div", "brick off", `left:${20.8 + i * 19.6}%;top:13%;width:19.2%;height:47%`, w[0]));
+        const ask = () => { busy = false; place(550, 456); br[k].className = "brick on"; ct.innerHTML = shuffle([1, 2]).map(i => `<button class="btn blue" data-w="${i}">${W[k][i]}</button>`).join("");
+          $$("[data-w]").forEach(e => e.onclick = () => { if (busy) return; if (e.dataset.w === "2") { wrong(); e.disabled = true; return say("התשובה הזאת מחזקת את הקיר. נסו את השנייה.", "no"); }
+            busy = true; $$("[data-w]").forEach(q => q.disabled = true); say(""); fly(304 + k * 196, 185, 1, 380, 30, () => { const m = mid(br[k]); sfx.boom(); shake(); burst(m[0], m[1], 60, {c: ["#d2525f","#8d1526","#ff9d94"], v: 12, s: 16}); br[k].remove(); k++; if (k < 3) { award(20, m); return later(ask, 420); } say("המילים שלכם שברו את הקיר!", "ok"); goal(); }); }); };
+        ask(); hintFn = () => say("איזו תשובה עומדת לצד מי שנפגע?", "hint"); },
+      /* 3: one player alone is always stopped, so share the ball */
+      () => { const X = {owl: 110, frog: 300, fox: 500, bear: 700, rabbit: 890}; let cur = "fox", seen = new Set(), v = .165; rob.v = v; rob.to = 0;
+        cue("הרובוט רץ אחרי מי שיש לו כדור. מסרו ל-3 חברים, ואז בעטו מהר!");
+        const cnt = () => ct.innerHTML = `<b>מסירות</b>${[0,1,2].map(i => `<span style="width:34px;height:34px;opacity:${i < seen.size ? 1 : .25}">${STAR}</span>`).join("")}`;
+        $("#act").innerHTML = Object.keys(X).map(n => man(n, X[n], 112)).join(""); place(X.fox + 48, 466, 1.2); cnt();
+        const g = open("בועטים לשער", () => { busy = false; if (fl) return; if (seen.size < 3) { busy = true; fly(500 + rob.x, 190, .9, 380, 30, () => { wrong(); say("הרובוט רואה רק אותך. מסרו קודם לחברים!", "no"); later(() => { place(X[cur] + 48, 466, 1.2); busy = false; }, 500); }); return; }
+          busy = true; const z = X[cur] === 500 ? (rob.x > 0 ? 270 : 730) : X[cur] < 500 ? 270 : 730; fly(z, 150, .9, 430, 40, () => { if (Math.abs(z - 500 - rob.x) < 100) { wrong(); v *= .72; rob.v = v; say("הרובוט הספיק להגיע. מסרו לצד השני, ובעטו מיד!", "no"); return later(() => { place(X[cur] + 48, 466, 1.2); g.classList.add("lit"); busy = false; }, 600); }
+            say("אף אחד לא נשאר לבד, והרובוט לא הספיק!", "ok"); goal("איזו מסירה!"); }); });
+        g.classList.remove("lit");
+        Object.keys(X).forEach(n => { const e = add("button", "hot", `left:${X[n] / 10 - 6}%;top:63%;width:12%;height:37%`, "", () => { if (busy || fl || n === cur) return; busy = true; rob.to = Math.max(-210, Math.min(210, (X[n] - 500) * .9)); fly(X[n] + 48, 466, 1.2, 260, 22, () => { cur = n; if (n !== "fox") seen.add(n); sfx.step(seen.size * 2); const m = px(X[n], 420); burst(m[0], m[1], 14, {k: "o"}); cnt(); busy = false; if (seen.size === 3) { g.classList.add("lit"); say("עכשיו לשער, מהר!", "ok"); } }); }); e.setAttribute("aria-label", `מסירה אל ${NAMES[n]}`); });
+        hintFn = () => say("מסרו לצד הרחוק מהרובוט, ומיד לחצו על השער.", "hint"); },
+      /* 4: speaking up, firm and calm */
+      () => { cue("ינשוף כבר לא שותק! החזיקו את הכפתור, ועזבו כשהקול באזור הירוק."); rob.v = .5; rob.to = 0; $("#act").innerHTML = man("owl", 330, 130) + man("rabbit", 480, 112); place(560, 460);
+        const SAYS = ["די, זה לא בסדר!","מפסיקים עם החרם!","כולם משחקים!"]; let k = 0, v = 0, on = false, lo = 55, hi = 86, miss = 0, bubble;
+        ct.innerHTML = `<b>קול</b><div class="voice"><u id="zn"></u><i id="vo"></i></div><button class="btn green" id="hold" style="touch-action:none;user-select:none">לחצו והחזיקו</button>`;
+        const zone = () => { $("#zn").style.left = lo + "%"; $("#zn").style.width = hi - lo + "%"; }; zone();
+        let t0; const grow = now => { if (!on || !$("#vo")) return; v = Math.min(100, (now - t0) / 15); $("#vo").style.width = v + "%"; requestAnimationFrame(grow); };
+        const down = () => { if (on || k > 2) return; on = true; t0 = performance.now(); v = 0; requestAnimationFrame(grow); };
+        const up = () => { if (!on) return; on = false; v = Math.min(100, (performance.now() - t0) / 15); if (bubble) bubble.remove();
+          if (v < lo || v > hi) { miss++; wrong(); if (miss > 1) { lo = Math.max(35, lo - 8); hi = Math.min(97, hi + 4); zone(); } say(v < lo ? "כמעט לא שמעו. קצת יותר חזק!" : "לא צריך לצרוח. מדברים ברור ורגוע.", "no"); return later(() => { if (!on && $("#vo")) $("#vo").style.width = 0; }, 350); }
+          bubble = add("div", "bub", "left:13%;top:44%", SAYS[k]); k++; sfx.good(); const m = px(330, 330); [0,1,2].forEach(i => later(() => ring(m[0], m[1], ["#c6ff3d","#ffd23f","#fff"][i], 380), i * 110)); shake(); right(ct, 15); rob.to = [140, 280, 440][k - 1]; say(["הרובוט זז!","עוד פעם אחת!","הרובוט ברח מהשער!"][k - 1], "ok"); later(() => { if (!on && $("#vo")) $("#vo").style.width = 0; }, 350);
+          if (k === 3) { cue("השער פנוי. לחצו עליו, וארנבת בועטת!"); ct.innerHTML = ""; open("בועטים לשער", () => fly(500, 170, .9, 460, 46, () => { say("מספיק אחד שמדבר, והכול משתנה.", "ok"); goal(); })); } };
+        const h = $("#hold"); h.onpointerdown = e => { try { h.setPointerCapture(e.pointerId); } catch (x) {} down(); }; h.onpointerup = h.onpointercancel = up; h.oncontextmenu = e => e.preventDefault(); h.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); down(); } }; h.onkeyup = up; h.onblur = up;
+        hintFn = () => say("החזיקו בערך שנייה, ועזבו כשהפס נכנס לאזור הירוק.", "hint"); },
+      /* 5: everyone adds power, and nobody is left out, not even the robot */
+      () => { cue("בעיטה של כולם! לחצו על השחקן שמואר, וכל אחד יוסיף כוח לכדור."); rob.v = .3; rob.sway = 1; const X = {owl: 80, frog: 215, fox: 345, bear: 655, rabbit: 785, hog: 920}; place(500, 440, 1);
+        $("#act").innerHTML = Object.keys(X).map(n => man(n, X[n], 112)).join(""); const Q = [...shuffle(["owl","frog","fox","bear","rabbit"]), "hog"]; let k = 0;
+        const H = {}; Object.keys(X).forEach(n => { H[n] = add("button", "hot", `left:${X[n] / 10 - 6}%;top:62%;width:12%;height:38%`, "", () => { if (k > 5) return; if (n !== Q[k]) return say(`עכשיו התור של ${NAMES[Q[k]]}`); H[n].classList.remove("lit"); k++; const m = px(X[n], 400), c = px(500, 420); burst(m[0], m[1], 22, {k: "o"}); ring(c[0], c[1], "#ffd23f", 60 + k * 25); sfx.step(k * 2); award(10, m); b.s = 1 + k * .33; b.y = 440 - k * 7; $("#aura").setAttribute("r", 20 + k * 2); shake();
+          if (k < 6) return H[Q[k]].classList.add("lit"); ov.innerHTML = ""; cue("כל השישה נתנו כוח. עכשיו יחד!"); ct.innerHTML = `<button class="btn big" id="mega">בעיטה של כולם!</button>`; $("#mega").focus({preventScroll: true}); $("#mega").onclick = mega; }); H[n].setAttribute("aria-label", NAMES[n]); });
+        H[Q[0]].classList.add("lit");
+        const mega = () => { ct.innerHTML = ""; rob.sway = 0; rob.to = 0; rob.v = .8; sfx.whoosh(); fly(500, 180, 2.2, 620, 20, () => { flash(); sfx.boom(); shake(); const [x, y] = px(500, 180); burst(x, y, 140, {v: 17, d: .01, s: 14}); ring(x, y, "#ffd23f", 420); ring(x, y, "#fff", 260); $("#aura").setAttribute("r", 0); place(700, 280, .9); bot("#ffd23f", "<g></g>"); $("#rb").classList.add("dizzy"); sfx.cheer(); shout("שברתם את החרם!"); award(150, [x, y]);
+          later(() => { cue("אבל רגע, הרובוט נשאר לבד..."); add("div", "bub", "left:50%;top:9%", "גם אני רק רציתי שישחקו איתי"); ct.innerHTML = `<button class="btn green big" id="inv">בוא לשחק איתנו!</button>`; $("#inv").focus({preventScroll: true}); $("#inv").onclick = () => { S.time = Math.max(1000, Date.now() - S.t0); S.kick = 5; S.done.final = 1; save(); showClock(); vals(); ov.innerHTML = ct.innerHTML = ""; bot("#c6ff3d", LOVE); const q = px(500, 190); burst(q[0], q[1], 60, {k: "o", c: ["#ff3d4f","#ff9d94","#fff"], g: -.05, s: 16}); sfx.cheer(); shout("כולם בפנים!"); cue("אין חרם, גם לא על רובוט."); confetti(); later(() => go("end"), 1900); }; }, 1500); }); };
+        hintFn = () => say("לחצו על מי שזוהר עכשיו.", "hint"); }
+    ];
+    const next = () => { if (S.kick > 4) S.kick = 4; busy = false; fl = null; Object.assign(rob, {sway: 0, v: .3}); ov.innerHTML = ct.innerHTML = ""; $("#aura").setAttribute("r", 0); bot(); $("#ti").textContent = `בעיטה ${S.kick + 1} מתוך 5`; vals(); say(""); KICKS[S.kick](); };
+    next(); id = requestAnimationFrame(loop); stops.push(() => cancelAnimationFrame(id));
   },
 
   end() {
     main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-    <div class="finish"><h2>יצאתם, וכולם יחד!</h2><div class="row" style="gap:12px"><div class="result"><span>${esc(S.name)}</span><b>${fmt(S.time)}</b></div><div class="result place" id="place" hidden></div><div class="stats"><span>ניקוד <b>${S.score}</b></span><span>רמזים <b>${S.hints}</b></span>${S.run > 1 ? `<span>ניסיון <b>${S.run}</b></span>` : ""}</div></div>
-      <div class="party">${["owl","frog","fox","hog","bear","rabbit"].map((n, i) => `<div class="${n === "hog" ? "mid " : ""}jump" style="animation-delay:-${i * .23}s">${figure(n, true)}</div>`).join("")}</div>
-      <ul class="learn"><li>מי שנשאר בחוץ לא תמיד אומר את זה</li><li>גם "סתם בצחוק" יכול לפגוע</li><li>מי ששותק יכול לבחור לדבר</li><li>סליחה טובה באה בלי "אבל"</li></ul>
-      <p class="sign">עכשיו תורכם: חתמו על האמנה נגד חרמות</p><div class="row" style="margin:0 0 6px"><a class="btn big" href="${PLEDGE}" target="_blank" rel="noopener">חותמים על האמנה</a><button class="btn green" id="pen">בועטים פנדלים</button><button class="btn sm blue" id="again">מתחילים מהתחלה</button></div>
+    <div class="finish"><h2>ניצחתם, וכולם יחד!</h2><div class="row" style="gap:12px"><div class="result"><span>${esc(S.name)}</span><b>${fmt(S.time)}</b></div><div class="result place" id="place" hidden></div><div class="stats"><span>ניקוד <b>${points()}</b></span><span>רמזים <b>${S.hints}</b></span>${S.run > 1 ? `<span>ניסיון <b>${S.run}</b></span>` : ""}</div></div>
+      <div class="party">${["owl","frog","fox","hog","bear","rabbit"].map((n, i) => `<div class="${n === "hog" ? "mid " : ""}jump" style="animation-delay:-${i * .23}s">${figure(n, true)}</div>`).join("")}<div class="jump" style="animation-delay:-.5s"><svg viewBox="-125 -95 250 250" aria-hidden="true">${ROBOT("#c6ff3d", LOVE)}</svg></div></div>
+      <ul class="learn"><li>מי שנשאר בחוץ לא תמיד אומר את זה</li><li>גם "סתם בצחוק" יכול לפגוע</li><li>מי ששותק יכול לבחור לדבר</li><li>סליחה טובה באה בלי "אבל"</li><li>תמיד יש מקום לעוד אחד</li></ul>
+      <p class="sign">עכשיו תורכם: חתמו על האמנה נגד חרמות</p><div class="row" style="margin:0 0 6px"><a class="btn big" href="${PLEDGE}" target="_blank" rel="noopener">חותמים על האמנה</a><button class="btn green" id="pen">פנדלים חופשיים</button><button class="btn sm blue" id="again">מתחילים מהתחלה</button></div>
       <p class="small">קורה לכם או לחבר משהו כזה? ספרו להורה, למורה או למבוגר אחר שאתם סומכים עליו. על פגיעה ברשת אפשר גם להתקשר ל-105.</p></div>`;
     $("#pen").onclick = () => go("bonus"); $("#again").onclick = () => { const n = S.run + 1; S = fresh(); S.run = n; go("start"); };
     if (!calm) { for (let i = 0; i < 9; i++) later(() => { firework(); if (i < 5) sfx.boom(); }, 250 + i * 480); const t = setInterval(firework, 3200); stops.push(() => clearInterval(t)); if (!S.party) confetti(); } S.party = 1; showPlace(); report();
   },
 
-  /* the teacher's board: open the game address with #board at the end. Saved in this browser only */
+  /* the teacher's board: the button on the opening screen, or #board at the end of the address */
   podium() {
-    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
-    const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort((a, b) => a.t - b.t); };
+    const BK = "locker-room-board"; let B = {l: [], hide: []}, R = [], L = [], sure = 0, link = 0, man = !RESULTS, known = null; try { B = Object.assign(B, JSON.parse(localStorage.getItem(BK)) || {}); } catch (e) {}
+    const merge = () => { const m = new Map(); [...B.l, ...R].forEach(x => { if (x && typeof x.n === "string" && x.t > 0 && !B.hide.includes(x.id)) m.set(x.id, x); }); L = [...m.values()].sort(faster); };
     const cheer = k => { sfx.cheer(); confetti(); shout(["גביע זהב!","גביע כסף!","גביע ארד!"][k]); for (let i = 0; i < 4; i++) later(firework, 300 + i * 350); };
     const keep = () => { try { localStorage.setItem(BK, JSON.stringify(B)); } catch (e) {} };
     const draw = () => { merge(); const vals = ["#bn","#bm","#bs"].map(q => $(q) ? $(q).value : ""), foc = document.activeElement && document.activeElement.id;
       main.innerHTML = `<div class="hero">${stadium()}<div class="beam" style="left:-4%"></div><div class="beam" style="left:33%;animation-delay:-3s"></div><div class="beam" style="left:70%;animation-delay:-1.5s"></div></div>
-      <div class="podium"><h1>אלופי הבריחה</h1><div class="stand">${[1, 0, 2].map(i => { const x = L[i]; return `<div class="p${i + 1} ${x ? "full" : ""}"><div class="cup" ${x ? "" : `style="opacity:.28"`}>${CUP(CUPS[i])}</div><div class="block"><span class="pl">${PLACES[i]}</span><span class="nm">${x ? `<button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button>` : "?"}</span><span class="tm">${x ? fmt(x.t) : "0:00"}</span></div></div>`; }).join("")}</div>
-      <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. <button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button> <bdi>${fmt(x.t)}</bdi></span>`).join("")}</div>
-      <form class="entry" id="en"><input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><button class="btn sm">מוסיפים ללוח</button>${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח... אפשר גם להוסיף ידנית"}</p>` : ""}</div>`;
-      ["#bn","#bm","#bs"].forEach((q, i) => { $(q).value = vals[i]; if (foc === q.slice(1)) $(q).focus(); });
+      <div class="podium"><h1>אלופי הבריחה</h1><div class="stand">${[1, 0, 2].map(i => { const x = L[i]; return `<div class="p${i + 1} ${x ? "full" : ""}"><div class="cup" ${x ? "" : `style="opacity:.28"`}>${CUP(CUPS[i])}</div><div class="block"><span class="pl">${PLACES[i]}</span><span class="nm">${x ? `<button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button>` : "?"}</span><span class="tm">${x ? fmt(x.t) : "0:00"}</span>${x && scoreOf(x) !== null ? `<span class="sc">${STAR}${scoreOf(x)}</span>` : ""}</div></div>`; }).join("")}</div>
+      <div class="others">${L.slice(3, 24).map((x, i) => `<span>${i + 4}. <button class="rmv" data-x="${esc(x.id)}" title="לחיצה מוחקת מהלוח">${esc(x.n)}</button> <bdi>${fmt(x.t)}</bdi>${scoreOf(x) !== null ? ` · ${scoreOf(x)} נק׳` : ""}</span>`).join("")}</div>
+      <form class="entry" id="en">${man ? `<input class="field" id="bn" maxlength="18" autocomplete="off" placeholder="שם הקבוצה" aria-label="שם הקבוצה"><input class="field num" id="bm" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="דקות" aria-label="דקות"><input class="field num" id="bs" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="שניות" aria-label="שניות"><button class="btn sm">מוסיפים ללוח</button>` : `<button type="button" class="btn sm blue" id="mn">הוספה ידנית</button>`}${L.length ? `<button type="button" class="btn sm redb" id="cl">מנקים הכול</button>` : ""}</form>${RESULTS ? `<p class="small" id="ln">${link ? "הלוח מחובר ומתעדכן לבד" : "מתחבר ללוח... אפשר להוסיף ידנית"}</p>` : ""}</div>`;
+      ["#bn","#bm","#bs"].forEach((q, i) => { if (!$(q)) return; $(q).value = vals[i]; if (foc === q.slice(1)) $(q).focus(); });
       $$("[data-x]").forEach(b => b.onclick = () => { B.hide.push(b.dataset.x); B.l = B.l.filter(x => x.id !== b.dataset.x); keep(); draw(); });
-      $("#en").onsubmit = e => { e.preventDefault(); const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", t = (+m * 60 + +c) * 1000;
+      if ($("#mn")) $("#mn").onclick = () => { man = 1; draw(); $("#bn").focus(); };
+      $("#en").onsubmit = e => { e.preventDefault(); if (!man) return; const n = $("#bn").value.trim(), m = $("#bm").value.trim() || "0", c = $("#bs").value.trim() || "0", t = (+m * 60 + +c) * 1000;
         const bad = !n ? "#bn" : !/^\d+$/.test(m) ? "#bm" : !/^\d+$/.test(c) || +c > 59 || !t ? "#bs" : ""; if (bad) { sfx.bad(); const f = $(bad); f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); return f.focus(); }
         const x = {n, t, a: Date.now(), id: "m" + Date.now()}; B.l.push(x); keep(); ["#bn","#bm","#bs"].forEach(q => $(q).value = ""); draw(); if (known) known.add(x.id); const k = L.findIndex(y => y.id === x.id); if (k >= 0 && k < 3) cheer(k); else sfx.good(); $("#bn").focus(); };
       if (L.length) $("#cl").onclick = e => { if (!sure) { sure = 1; e.currentTarget.textContent = "בטוחים? לחצו שוב"; return later(() => { sure = 0; if ($("#cl")) $("#cl").textContent = "מנקים הכול"; }, 3000); } sure = 0; B = {l: [], hide: [...B.hide, ...R.map(x => x.id)].slice(-400)}; keep(); draw(); }; };
@@ -886,9 +1009,8 @@ const VIEW = {
   bonus() {
     const T = ["hog","fox","bear","rabbit","owl","frog"], N = 12; let k = 0, goals = 0, streak = 0, busy = false, kx = 0, id, last = performance.now(), ph = 0, fly = null;
     main.innerHTML = `<div class="row" style="gap:22px;margin-bottom:8px"><h2 id="who" style="font-size:28px"></h2><div class="tally" id="tl" role="img">${"<i></i>".repeat(N)}</div></div>
-      <div class="goalbox"><svg viewBox="0 0 1000 500" aria-hidden="true"><rect width="1000" height="500" fill="url(#gSky)"/><rect y="60" width="1000" height="200" fill="url(#crowd)"/><rect y="244" width="1000" height="46" fill="#ff7a1a" stroke="${O}" stroke-width="4"/><path d="M0 267H1000" stroke="#c6ff3d" stroke-width="12" stroke-dasharray="80 50"/><rect y="290" width="1000" height="210" fill="url(#gGrass)"/>${[0,1,2,3,4,5].map(i => `<path d="M${i*180-20} 290H${i*180+70}L${i*260-60} 500H${i*260-190}Z" fill="#fff" opacity=".08"/>`).join("")}<path d="M110 330H890L980 500M110 330L20 500" stroke="#fff" stroke-width="7" fill="none" opacity=".8"/>
-      <g id="net"><rect x="200" y="60" width="600" height="240" fill="${O}" opacity=".45"/><path d="${Array.from({length:19},(_,i)=>`M${230+i*30} 60V300`).join("")}${Array.from({length:7},(_,i)=>`M200 ${90+i*30}H800`).join("")}" stroke="#fff" stroke-width="2.2" opacity=".6"/></g><path d="M200 306V60H800V306" fill="none" stroke="${O}" stroke-width="26" stroke-linejoin="round"/><path d="M200 304V60H800V304" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
-      <g id="kp"><ellipse cy="140" rx="70" ry="10" fill="#000" opacity=".35"/><g ${G}><path d="M-52 40L-96 4M52 40L96 4" stroke-width="22"/><path d="M-52 40L-96 4M52 40L96 4" stroke="#a5b4cc" stroke-width="13"/><circle cx="-100" cy="0" r="17" fill="url(#gSun)"/><circle cx="100" cy="0" r="17" fill="url(#gSun)"/><path d="M-24 104v30M24 104v30" stroke-width="20"/><rect x="-56" y="16" width="112" height="92" rx="20" fill="url(#gOwl)"/><circle cy="60" r="20" fill="url(#gSun)"/><rect x="-46" y="-54" width="92" height="70" rx="20" fill="url(#gGrey)"/><rect x="-34" y="-38" width="68" height="28" rx="12" fill="#0c2747"/><circle cx="-15" cy="-24" r="8" fill="#c6ff3d" stroke="none"/><circle cx="15" cy="-24" r="8" fill="#c6ff3d" stroke="none"/><path d="M-14 4h28M0-54v-16"/><circle cx="0" cy="-74" r="8" fill="url(#gRed)"/></g></g>
+      <div class="goalbox"><svg viewBox="0 0 1000 500" aria-hidden="true">${GOAL}
+      <g id="kp">${ROBOT("#c6ff3d")}</g>
       <g id="kick"></g><g id="bl"><g>${BALLG}</g></g></svg><div class="zones">${["שמאל למעלה","אמצע למעלה","ימין למעלה","שמאל למטה","אמצע למטה","ימין למטה"].map((t, i) => `<button data-z="${i}" aria-label="${t}"></button>`).join("")}</div></div>${SAY}`;
     const ball = (x, y, s, r = 0) => $("#bl").setAttribute("transform", `translate(${x} ${y}) scale(${s}) rotate(${r})`);
     const setup = () => { busy = false; ball(500, 446, 1.5); $("#kick").innerHTML = `<svg x="330" y="272" width="140" height="220" viewBox="0 0 160 250">${figure(T[k % 6]).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`; $("#who").textContent = `בתור: ${NAMES[T[k % 6]]}`; $("#tl").setAttribute("aria-label", `${goals} גולים אחרי ${k} בעיטות`); };
